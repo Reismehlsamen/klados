@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Tests and tools
+*.alignments
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Builds
+# Translations are built from the .ts file (tools/update_translations.py).
+gui/translations/*.qm
+*.spec
+Output/
+installer/*.exe
+
+# Real plasmid and sequencing data stay local; tests/reference/ holds synthetic and public
+# sequences only.
+data/
+# Except the data that come with the program.
+!core/annotation/data/
+!core/analysis/data/
+*.ab1
+*.dna

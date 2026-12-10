@@ -1,0 +1,9531 @@
+{
+ "format": "klados-enzymes",
+ "version": 1,
+ "source": "REBASE version 611, Oct 29 2026",
+ "citation": "Roberts, R.J., Vincze, T., Posfai, J., Macelis, D. (2023) REBASE in 2023: a database for DNA restriction and modification: enzymes, genes and genomes. Nucleic Acids Res. 51, D629-D630. doi:10.1093/nar/gkac975",
+ "suppliers": {
+  "B": "Thermo Fisher Scientific",
+  "E": "Agilent Technologies",
+  "I": "SibEnzyme Ltd.",
+  "J": "Nippon Gene Co., Ltd.",
+  "K": "Takara Bio Inc.",
+  "M": "Roche Custom Biotech",
+  "N": "New England Biolabs",
+  "O": "Toyobo Biochemicals",
+  "Q": "Molecular Biology Resources - CHIMERx",
+  "R": "Promega Corporation",
+  "S": "Sigma Chemical Corporation",
+  "V": "Vivantis Technologies",
+  "X": "EURx Ltd.",
+  "Z": "Enzynomics"
+ },
+ "enzymes": [
+  {
+   "name": "AanI",
+   "site": "TTATAA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Arthrobacter aurescens RFL2",
+   "prototype": false
+  },
+  {
+   "name": "AarI",
+   "site": "CACCTGC",
+   "cuts": [
+    [
+     11,
+     15
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Arthrobacter aurescens SS2-322",
+   "prototype": true
+  },
+  {
+   "name": "AatII",
+   "site": "GACGTC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "BINRVZ",
+   "organism": "Acetobacter aceti IFO 3281",
+   "prototype": true
+  },
+  {
+   "name": "AbsI",
+   "site": "CCTCGAGG",
+   "cuts": [
+    [
+     2,
+     6
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Arthrobacter species 7M06",
+   "prototype": true
+  },
+  {
+   "name": "Acc16I",
+   "site": "TGCGCA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Acinetobacter calcoaceticus 16",
+   "prototype": false
+  },
+  {
+   "name": "Acc36I",
+   "site": "ACCTGC",
+   "cuts": [
+    [
+     10,
+     14
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Acinetobacter calcoaceticus 36",
+   "prototype": false
+  },
+  {
+   "name": "Acc65I",
+   "site": "GGTACC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BINRV",
+   "organism": "Acinetobacter calcoaceticus 65",
+   "prototype": false
+  },
+  {
+   "name": "AccB1I",
+   "site": "GGYRCC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Acinetobacter calcoaceticus B1",
+   "prototype": false
+  },
+  {
+   "name": "AccB7I",
+   "site": "CCANNNNNTGG",
+   "cuts": [
+    [
+     7,
+     4
+    ]
+   ],
+   "suppliers": "IRV",
+   "organism": "Acinetobacter calcoaceticus B7",
+   "prototype": false
+  },
+  {
+   "name": "AccBSI",
+   "site": "CCGCTC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Acinetobacter calcoaceticus BS",
+   "prototype": false
+  },
+  {
+   "name": "AccI",
+   "site": "GTMKAC",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "JNQRVXZ",
+   "organism": "Acinetobacter calcoaceticus",
+   "prototype": true
+  },
+  {
+   "name": "AccII",
+   "site": "CGCG",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "J",
+   "organism": "Acinetobacter calcoaceticus",
+   "prototype": false
+  },
+  {
+   "name": "AccIII",
+   "site": "TCCGGA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "JRZ",
+   "organism": "Acinetobacter calcoaceticus",
+   "prototype": false
+  },
+  {
+   "name": "AceIII",
+   "site": "CAGCTC",
+   "cuts": [
+    [
+     13,
+     17
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Anabaena cedrorum",
+   "prototype": true
+  },
+  {
+   "name": "AciI",
+   "site": "CCGC",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Arthrobacter citreus",
+   "prototype": true
+  },
+  {
+   "name": "AclI",
+   "site": "AACGTT",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "INVZ",
+   "organism": "Acinetobacter calcoaceticus M4",
+   "prototype": true
+  },
+  {
+   "name": "AclWI",
+   "site": "GGATC",
+   "cuts": [
+    [
+     9,
+     10
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Acinetobacter calcoaceticus W2131",
+   "prototype": false
+  },
+  {
+   "name": "AcoI",
+   "site": "YGGCCR",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Acinetobacter calcoaceticus",
+   "prototype": false
+  },
+  {
+   "name": "AcsI",
+   "site": "RAATTY",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Arthrobacter citreus 310",
+   "prototype": false
+  },
+  {
+   "name": "AcuI",
+   "site": "CTGAAG",
+   "cuts": [
+    [
+     22,
+     20
+    ]
+   ],
+   "suppliers": "INZ",
+   "organism": "Acinetobacter calcoaceticus SRW4",
+   "prototype": false
+  },
+  {
+   "name": "AcvI",
+   "site": "CACGTG",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "QX",
+   "organism": "Aeromonas caviae",
+   "prototype": false
+  },
+  {
+   "name": "AcyI",
+   "site": "GRCGYC",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "JV",
+   "organism": "Anabaena cylindrica",
+   "prototype": true
+  },
+  {
+   "name": "AdeI",
+   "site": "CACNNNGTG",
+   "cuts": [
+    [
+     6,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Alcaligenes denitrificans Ss 3-028",
+   "prototype": false
+  },
+  {
+   "name": "AfeI",
+   "site": "AGCGCT",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IN",
+   "organism": "Alcaligenes faecalis T2774",
+   "prototype": false
+  },
+  {
+   "name": "AfiI",
+   "site": "CCNNNNNNNGG",
+   "cuts": [
+    [
+     7,
+     4
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Anoxybacillus flavithermus",
+   "prototype": false
+  },
+  {
+   "name": "AflII",
+   "site": "CTTAAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "JNZ",
+   "organism": "Anabaena flos-aquae",
+   "prototype": true
+  },
+  {
+   "name": "AflIII",
+   "site": "ACRYGT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Anabaena flos-aquae",
+   "prototype": true
+  },
+  {
+   "name": "AgeI",
+   "site": "ACCGGT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "JNRSVZ",
+   "organism": "Agrobacterium gelatinovorum",
+   "prototype": true
+  },
+  {
+   "name": "AgsI",
+   "site": "TTSAA",
+   "cuts": [
+    [
+     3,
+     2
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Agrococcus species 25",
+   "prototype": true
+  },
+  {
+   "name": "AhaIII",
+   "site": "TTTAAA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Aphanothece halophytica",
+   "prototype": true
+  },
+  {
+   "name": "AhdI",
+   "site": "GACNNNNNGTC",
+   "cuts": [
+    [
+     6,
+     5
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Aeromonas hydrophila",
+   "prototype": false
+  },
+  {
+   "name": "AhlI",
+   "site": "ACTAGT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Alteromonas haloplanktis SP",
+   "prototype": false
+  },
+  {
+   "name": "AjiI",
+   "site": "CACGTC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Acinetobacter johnsonii RFL47",
+   "prototype": false
+  },
+  {
+   "name": "AjnI",
+   "site": "CCWGG",
+   "cuts": [
+    [
+     0,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Acinetobacter johnsonii R2",
+   "prototype": false
+  },
+  {
+   "name": "AjuI",
+   "site": "GAANNNNNNNTTGG",
+   "cuts": [
+    [
+     -7,
+     -12
+    ],
+    [
+     25,
+     20
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Acinetobacter junii RFL46",
+   "prototype": true
+  },
+  {
+   "name": "AleI",
+   "site": "CACNNNNGTG",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "IN",
+   "organism": "Aureobacterium liquefaciens",
+   "prototype": false
+  },
+  {
+   "name": "AlfI",
+   "site": "GCANNNNNNTGC",
+   "cuts": [
+    [
+     -10,
+     -12
+    ],
+    [
+     24,
+     22
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Acinetobacter lwoffi BH 32.",
+   "prototype": true
+  },
+  {
+   "name": "AloI",
+   "site": "GAACNNNNNNTCC",
+   "cuts": [
+    [
+     -7,
+     -12
+    ],
+    [
+     25,
+     20
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Acinetobacter lwoffi Ks 4-8",
+   "prototype": true
+  },
+  {
+   "name": "AluBI",
+   "site": "AGCT",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Arthrobacter luteus B",
+   "prototype": false
+  },
+  {
+   "name": "AluI",
+   "site": "AGCT",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "BIJNQRVX",
+   "organism": "Arthrobacter luteus",
+   "prototype": true
+  },
+  {
+   "name": "Alw21I",
+   "site": "GWGCWC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Acinetobacter lwoffi RFL21",
+   "prototype": false
+  },
+  {
+   "name": "Alw26I",
+   "site": "GTCTC",
+   "cuts": [
+    [
+     6,
+     10
+    ]
+   ],
+   "suppliers": "BVZ",
+   "organism": "Acinetobacter lwoffi RFL26",
+   "prototype": false
+  },
+  {
+   "name": "Alw44I",
+   "site": "GTGCAC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BJRV",
+   "organism": "Acinetobacter lwoffi RFL44",
+   "prototype": false
+  },
+  {
+   "name": "AlwI",
+   "site": "GGATC",
+   "cuts": [
+    [
+     9,
+     10
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Acinetobacter lwoffi",
+   "prototype": false
+  },
+  {
+   "name": "AlwNI",
+   "site": "CAGNNNCTG",
+   "cuts": [
+    [
+     6,
+     3
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Acinetobacter lwoffi",
+   "prototype": true
+  },
+  {
+   "name": "Ama87I",
+   "site": "CYCGRG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Alteromonas macleodii 87",
+   "prototype": false
+  },
+  {
+   "name": "AmaCSI",
+   "site": "GCTCCA",
+   "cuts": [
+    [
+     17,
+     15
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Arthrospira maxima CS-328",
+   "prototype": true
+  },
+  {
+   "name": "Aor13HI",
+   "site": "TCCGGA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Acidiphilium organovorum 13H",
+   "prototype": false
+  },
+  {
+   "name": "AoxI",
+   "site": "GGCC",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Arthrobacter oxydans 25K",
+   "prototype": true
+  },
+  {
+   "name": "ApaBI",
+   "site": "GCANNNNNTGC",
+   "cuts": [
+    [
+     8,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Acetobacter pasteurianus B",
+   "prototype": true
+  },
+  {
+   "name": "ApaI",
+   "site": "GGGCCC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "BIJNQRVXZ",
+   "organism": "Acetobacter pasteurianus sub. pasteurianus",
+   "prototype": true
+  },
+  {
+   "name": "ApaLI",
+   "site": "GTGCAC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NSVZ",
+   "organism": "Acetobacter pasteurianus",
+   "prototype": true
+  },
+  {
+   "name": "ApeKI",
+   "site": "GCWGC",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Aeropyrum pernix K1",
+   "prototype": false
+  },
+  {
+   "name": "ApoI",
+   "site": "RAATTY",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NVZ",
+   "organism": "Arthrobacter protophormiae",
+   "prototype": true
+  },
+  {
+   "name": "ApyPI",
+   "site": "ATCGAC",
+   "cuts": [
+    [
+     26,
+     24
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Arcanobacterium pyogenes",
+   "prototype": true
+  },
+  {
+   "name": "AquII",
+   "site": "GCCGNAC",
+   "cuts": [
+    [
+     27,
+     25
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Agmenellum quadruplicatum PR-6",
+   "prototype": true
+  },
+  {
+   "name": "AquIII",
+   "site": "GAGGAG",
+   "cuts": [
+    [
+     26,
+     24
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Agmenellum quadruplicatum PR-6",
+   "prototype": false
+  },
+  {
+   "name": "AquIV",
+   "site": "GRGGAAG",
+   "cuts": [
+    [
+     26,
+     24
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Agmenellum quadruplicatum PR-6",
+   "prototype": true
+  },
+  {
+   "name": "ArsI",
+   "site": "GACNNNNNNTTYG",
+   "cuts": [
+    [
+     -8,
+     -13
+    ],
+    [
+     24,
+     19
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Arthrobacter species NTS",
+   "prototype": true
+  },
+  {
+   "name": "AscI",
+   "site": "GGCGCGCC",
+   "cuts": [
+    [
+     2,
+     6
+    ]
+   ],
+   "suppliers": "NSZ",
+   "organism": "Arthrobacter species",
+   "prototype": true
+  },
+  {
+   "name": "AseI",
+   "site": "ATTAAT",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "JNV",
+   "organism": "Aquaspirillum serpens",
+   "prototype": false
+  },
+  {
+   "name": "Asi256I",
+   "site": "GATC",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Arthrobacter species strain Ck256",
+   "prototype": false
+  },
+  {
+   "name": "AsiGI",
+   "site": "ACCGGT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Arthrobacter species G",
+   "prototype": false
+  },
+  {
+   "name": "AsiSI",
+   "site": "GCGATCGC",
+   "cuts": [
+    [
+     5,
+     3
+    ]
+   ],
+   "suppliers": "IN",
+   "organism": "Arthrobacter species S",
+   "prototype": false
+  },
+  {
+   "name": "AspA2I",
+   "site": "CCTAGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Arthrobacter species A2",
+   "prototype": false
+  },
+  {
+   "name": "AspBHI",
+   "site": "YSCNS",
+   "cuts": [
+    [
+     13,
+     17
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Azoarcus species BH72",
+   "prototype": true
+  },
+  {
+   "name": "AspEI",
+   "site": "GACNNNNNGTC",
+   "cuts": [
+    [
+     6,
+     5
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Aureobacterium species",
+   "prototype": false
+  },
+  {
+   "name": "AspLEI",
+   "site": "GCGC",
+   "cuts": [
+    [
+     3,
+     1
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Arthrobacter species LE3860",
+   "prototype": false
+  },
+  {
+   "name": "AspS9I",
+   "site": "GGNCC",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Arthrobacter species S9",
+   "prototype": false
+  },
+  {
+   "name": "AsuC2I",
+   "site": "CCSGG",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Actinobacillus suis C2",
+   "prototype": false
+  },
+  {
+   "name": "AsuHPI",
+   "site": "GGTGA",
+   "cuts": [
+    [
+     13,
+     12
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Actinobacillus suis HP",
+   "prototype": false
+  },
+  {
+   "name": "AsuI",
+   "site": "GGNCC",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Anabaena subcylindrica",
+   "prototype": true
+  },
+  {
+   "name": "AsuII",
+   "site": "TTCGAA",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Anabaena subcylindrica",
+   "prototype": true
+  },
+  {
+   "name": "AsuNHI",
+   "site": "GCTAGC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Actinobacillus suis NH",
+   "prototype": false
+  },
+  {
+   "name": "AvaI",
+   "site": "CYCGRG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "JNQRVXZ",
+   "organism": "Anabaena variabilis ATCC 27893",
+   "prototype": true
+  },
+  {
+   "name": "AvaII",
+   "site": "GGWCC",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "JNRVXZ",
+   "organism": "Anabaena variabilis ATCC 27893",
+   "prototype": true
+  },
+  {
+   "name": "AviII",
+   "site": "TGCGCA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Anabaena variabilis (halle)",
+   "prototype": false
+  },
+  {
+   "name": "AvrII",
+   "site": "CCTAGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NSVXZ",
+   "organism": "Anabaena variabilis uw",
+   "prototype": true
+  },
+  {
+   "name": "AxyI",
+   "site": "CCTNAGG",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "J",
+   "organism": "Acetobacter xylinus",
+   "prototype": false
+  },
+  {
+   "name": "BaeGI",
+   "site": "GKGCMC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus aestuarii GG790",
+   "prototype": false
+  },
+  {
+   "name": "BaeI",
+   "site": "ACNNNNGTAYC",
+   "cuts": [
+    [
+     -10,
+     -15
+    ],
+    [
+     23,
+     18
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus sphaericus",
+   "prototype": true
+  },
+  {
+   "name": "BalI",
+   "site": "TGGCCA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "JQRVXZ",
+   "organism": "Brevibacterium albidum",
+   "prototype": true
+  },
+  {
+   "name": "BamHI",
+   "site": "GGATCC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BIJNQRSVXZ",
+   "organism": "Bacillus amyloliquefaciens H",
+   "prototype": true
+  },
+  {
+   "name": "BanI",
+   "site": "GGYRCC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NRV",
+   "organism": "Bacillus aneurinolyticus",
+   "prototype": false
+  },
+  {
+   "name": "BanII",
+   "site": "GRGCYC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "NRVX",
+   "organism": "Bacillus aneurinolyticus",
+   "prototype": false
+  },
+  {
+   "name": "BarI",
+   "site": "GAAGNNNNNNTAC",
+   "cuts": [
+    [
+     -7,
+     -12
+    ],
+    [
+     25,
+     20
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus sphaericus Bar",
+   "prototype": true
+  },
+  {
+   "name": "BauI",
+   "site": "CACGAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus aquaemaris RFL1",
+   "prototype": false
+  },
+  {
+   "name": "BbrPI",
+   "site": "CACGTG",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Bacillus brevis",
+   "prototype": false
+  },
+  {
+   "name": "BbsI",
+   "site": "GAAGAC",
+   "cuts": [
+    [
+     8,
+     12
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Bacillus brevis",
+   "prototype": false
+  },
+  {
+   "name": "BbuI",
+   "site": "GCATGC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "R",
+   "organism": "Bacillus circulans",
+   "prototype": false
+  },
+  {
+   "name": "Bbv12I",
+   "site": "GWGCWC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus brevis 12",
+   "prototype": false
+  },
+  {
+   "name": "BbvCI",
+   "site": "CCTCAGC",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Bacillus brevis",
+   "prototype": true
+  },
+  {
+   "name": "BbvI",
+   "site": "GCAGC",
+   "cuts": [
+    [
+     13,
+     17
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Bacillus brevis",
+   "prototype": true
+  },
+  {
+   "name": "BbvII",
+   "site": "GAAGAC",
+   "cuts": [
+    [
+     8,
+     12
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus brevis 80",
+   "prototype": true
+  },
+  {
+   "name": "BccI",
+   "site": "CCATC",
+   "cuts": [
+    [
+     9,
+     10
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacteroides caccae",
+   "prototype": true
+  },
+  {
+   "name": "Bce83I",
+   "site": "CTTGAG",
+   "cuts": [
+    [
+     22,
+     20
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus cereus 83",
+   "prototype": true
+  },
+  {
+   "name": "BceAI",
+   "site": "ACGGC",
+   "cuts": [
+    [
+     17,
+     19
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus cereus 1315",
+   "prototype": false
+  },
+  {
+   "name": "BcefI",
+   "site": "ACGGC",
+   "cuts": [
+    [
+     17,
+     18
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus cereus sub. fluorescens",
+   "prototype": true
+  },
+  {
+   "name": "BceSIV",
+   "site": "GCAGC",
+   "cuts": [
+    [
+     -7,
+     -5
+    ],
+    [
+     14,
+     16
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus cereus ATCC 10987",
+   "prototype": false
+  },
+  {
+   "name": "BcgI",
+   "site": "CGANNNNNNTGC",
+   "cuts": [
+    [
+     -10,
+     -12
+    ],
+    [
+     24,
+     22
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus coagulans",
+   "prototype": true
+  },
+  {
+   "name": "BciVI",
+   "site": "GTATCC",
+   "cuts": [
+    [
+     12,
+     11
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus circulans",
+   "prototype": true
+  },
+  {
+   "name": "BclI",
+   "site": "TGATCA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BJNRSVZ",
+   "organism": "Bacillus caldolyticus",
+   "prototype": true
+  },
+  {
+   "name": "BcnI",
+   "site": "CCSGG",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus centrosporus RFL1",
+   "prototype": false
+  },
+  {
+   "name": "BcoDI",
+   "site": "GTCTC",
+   "cuts": [
+    [
+     6,
+     10
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacteroides coprocola DSM 17136",
+   "prototype": false
+  },
+  {
+   "name": "BcuI",
+   "site": "ACTAGT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus coagulans Vs 29-022",
+   "prototype": false
+  },
+  {
+   "name": "BdaI",
+   "site": "TGANNNNNNTCA",
+   "cuts": [
+    [
+     -10,
+     -12
+    ],
+    [
+     24,
+     22
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Brevundimonas diminuta RFL2",
+   "prototype": true
+  },
+  {
+   "name": "BetI",
+   "site": "WCCGGW",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Brevibacterium acetyliticum",
+   "prototype": true
+  },
+  {
+   "name": "BfaI",
+   "site": "CTAG",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacteroides fragilis",
+   "prototype": false
+  },
+  {
+   "name": "BfiI",
+   "site": "ACTGGG",
+   "cuts": [
+    [
+     11,
+     10
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus firmus S8120",
+   "prototype": true
+  },
+  {
+   "name": "BfmI",
+   "site": "CTRYAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus firmus S8-336",
+   "prototype": false
+  },
+  {
+   "name": "BfuAI",
+   "site": "ACCTGC",
+   "cuts": [
+    [
+     10,
+     14
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus fusiformis 1083",
+   "prototype": false
+  },
+  {
+   "name": "BfuI",
+   "site": "GTATCC",
+   "cuts": [
+    [
+     12,
+     11
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus firmus Auk 22-m21",
+   "prototype": false
+  },
+  {
+   "name": "BglI",
+   "site": "GCCNNNNNGGC",
+   "cuts": [
+    [
+     7,
+     4
+    ]
+   ],
+   "suppliers": "BIJNQRXZ",
+   "organism": "Bacillus globigii",
+   "prototype": true
+  },
+  {
+   "name": "BglII",
+   "site": "AGATCT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BIJNQRSXZ",
+   "organism": "Bacillus globigii",
+   "prototype": true
+  },
+  {
+   "name": "BinI",
+   "site": "GGATC",
+   "cuts": [
+    [
+     9,
+     10
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bifidobacterium infantis 659",
+   "prototype": true
+  },
+  {
+   "name": "BisI",
+   "site": "GCNGC",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus subtilis T30",
+   "prototype": true
+  },
+  {
+   "name": "BlpI",
+   "site": "GCTNAGC",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Bacillus species lp",
+   "prototype": false
+  },
+  {
+   "name": "BlsI",
+   "site": "GCNGC",
+   "cuts": [
+    [
+     3,
+     2
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus simplex 23",
+   "prototype": false
+  },
+  {
+   "name": "BmcAI",
+   "site": "AGTACT",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Bacillus macroides",
+   "prototype": false
+  },
+  {
+   "name": "Bme1390I",
+   "site": "CCNGG",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus megaterium RFL1390",
+   "prototype": false
+  },
+  {
+   "name": "Bme18I",
+   "site": "GGWCC",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus megaterium 18",
+   "prototype": false
+  },
+  {
+   "name": "BmeDI",
+   "site": "C",
+   "cuts": [
+    [
+     3,
+     1
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus megaterium",
+   "prototype": false
+  },
+  {
+   "name": "BmeRI",
+   "site": "GACNNNNNGTC",
+   "cuts": [
+    [
+     6,
+     5
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Bacillus megaterium",
+   "prototype": false
+  },
+  {
+   "name": "BmgBI",
+   "site": "CACGTC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus thermoglucosidasius BmgB",
+   "prototype": false
+  },
+  {
+   "name": "BmiI",
+   "site": "GGNNCC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Bacillus megaterium",
+   "prototype": false
+  },
+  {
+   "name": "BmrFI",
+   "site": "CCNGG",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Bacillus megaterium F",
+   "prototype": false
+  },
+  {
+   "name": "BmrI",
+   "site": "ACTGGG",
+   "cuts": [
+    [
+     11,
+     10
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus megaterium GC subgroup A",
+   "prototype": false
+  },
+  {
+   "name": "BmtI",
+   "site": "GCTAGC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "INV",
+   "organism": "Bacillus megaterium S2",
+   "prototype": false
+  },
+  {
+   "name": "BmuI",
+   "site": "ACTGGG",
+   "cuts": [
+    [
+     11,
+     10
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus megaterium S87",
+   "prototype": false
+  },
+  {
+   "name": "BmyI",
+   "site": "GDGCHC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Bacillus mycoides",
+   "prototype": false
+  },
+  {
+   "name": "BoxI",
+   "site": "GACNNNNGTC",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Brevibacterium oxydans Iti 12-025",
+   "prototype": false
+  },
+  {
+   "name": "BpiI",
+   "site": "GAAGAC",
+   "cuts": [
+    [
+     8,
+     12
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus pumilus sw 4-3",
+   "prototype": false
+  },
+  {
+   "name": "BplI",
+   "site": "GAGNNNNNCTC",
+   "cuts": [
+    [
+     -8,
+     -13
+    ],
+    [
+     24,
+     19
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus pumilus",
+   "prototype": true
+  },
+  {
+   "name": "BpmI",
+   "site": "CTGGAG",
+   "cuts": [
+    [
+     22,
+     20
+    ]
+   ],
+   "suppliers": "IN",
+   "organism": "Bacillus pumilus",
+   "prototype": false
+  },
+  {
+   "name": "Bpu10I",
+   "site": "CCTNAGC",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "BINV",
+   "organism": "Bacillus pumilus 10",
+   "prototype": true
+  },
+  {
+   "name": "Bpu1102I",
+   "site": "GCTNAGC",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus pumilus RFL1102",
+   "prototype": false
+  },
+  {
+   "name": "Bpu14I",
+   "site": "TTCGAA",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus pumilus 14",
+   "prototype": false
+  },
+  {
+   "name": "BpuEI",
+   "site": "CTTGAG",
+   "cuts": [
+    [
+     22,
+     20
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus pumilus 2187a",
+   "prototype": false
+  },
+  {
+   "name": "BpuMI",
+   "site": "CCSGG",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Bacillus pumilus",
+   "prototype": false
+  },
+  {
+   "name": "Bsa29I",
+   "site": "ATCGAT",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus species 29",
+   "prototype": false
+  },
+  {
+   "name": "BsaAI",
+   "site": "YACGTR",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Bacillus stearothermophilus G668",
+   "prototype": true
+  },
+  {
+   "name": "BsaBI",
+   "site": "GATNNNNATC",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Bacillus stearothermophilus B674",
+   "prototype": true
+  },
+  {
+   "name": "BsaHI",
+   "site": "GRCGYC",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Bacillus stearothermophilus CPW11",
+   "prototype": false
+  },
+  {
+   "name": "BsaI",
+   "site": "GGTCTC",
+   "cuts": [
+    [
+     7,
+     11
+    ]
+   ],
+   "suppliers": "NSVZ",
+   "organism": "Bacillus stearothermophilus 6-55",
+   "prototype": false
+  },
+  {
+   "name": "BsaJI",
+   "site": "CCNNGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus stearothermophilus J695",
+   "prototype": false
+  },
+  {
+   "name": "BsaMI",
+   "site": "GAATGC",
+   "cuts": [
+    [
+     7,
+     5
+    ]
+   ],
+   "suppliers": "RV",
+   "organism": "Bacillus stearothermophilus M293",
+   "prototype": false
+  },
+  {
+   "name": "BsaWI",
+   "site": "WCCGGW",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Bacillus stearothermophilus W1718",
+   "prototype": false
+  },
+  {
+   "name": "BsaXI",
+   "site": "ACNNNNNCTCC",
+   "cuts": [
+    [
+     -9,
+     -12
+    ],
+    [
+     21,
+     18
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus stearothermophilus Cpw230",
+   "prototype": true
+  },
+  {
+   "name": "BsbI",
+   "site": "CAACAC",
+   "cuts": [
+    [
+     27,
+     25
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus species",
+   "prototype": true
+  },
+  {
+   "name": "Bsc4I",
+   "site": "CCNNNNNNNGG",
+   "cuts": [
+    [
+     7,
+     4
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus schlegelii 4",
+   "prototype": false
+  },
+  {
+   "name": "BscAI",
+   "site": "GCATC",
+   "cuts": [
+    [
+     9,
+     11
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus schlegelii S3",
+   "prototype": false
+  },
+  {
+   "name": "BscXI",
+   "site": "GCAGGC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus species N3536",
+   "prototype": true
+  },
+  {
+   "name": "Bse118I",
+   "site": "RCCGGY",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus species 118",
+   "prototype": false
+  },
+  {
+   "name": "Bse1I",
+   "site": "ACTGG",
+   "cuts": [
+    [
+     6,
+     4
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus 1",
+   "prototype": false
+  },
+  {
+   "name": "Bse21I",
+   "site": "CCTNAGG",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus species 21",
+   "prototype": false
+  },
+  {
+   "name": "Bse3DI",
+   "site": "GCAATG",
+   "cuts": [
+    [
+     8,
+     6
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus 3D",
+   "prototype": false
+  },
+  {
+   "name": "Bse8I",
+   "site": "GATNNNNATC",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus species 8",
+   "prototype": false
+  },
+  {
+   "name": "BseBI",
+   "site": "CCWGG",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Bacillus stearothermophilus",
+   "prototype": false
+  },
+  {
+   "name": "BseDI",
+   "site": "CCNNGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus stearothermophilus RFL1434",
+   "prototype": false
+  },
+  {
+   "name": "BseGI",
+   "site": "GGATG",
+   "cuts": [
+    [
+     7,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus stearothermophilus Vs 34-031",
+   "prototype": false
+  },
+  {
+   "name": "BseJI",
+   "site": "GATNNNNATC",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus stearothermophilus Tsp5",
+   "prototype": false
+  },
+  {
+   "name": "BseLI",
+   "site": "CCNNNNNNNGG",
+   "cuts": [
+    [
+     7,
+     4
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus stearothermophilus LK3-551",
+   "prototype": false
+  },
+  {
+   "name": "BseMI",
+   "site": "GCAATG",
+   "cuts": [
+    [
+     8,
+     6
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus stearothermophilus Isl 15-111",
+   "prototype": false
+  },
+  {
+   "name": "BseMII",
+   "site": "CTCAG",
+   "cuts": [
+    [
+     15,
+     13
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus stearothermophilus Isl 15-111",
+   "prototype": true
+  },
+  {
+   "name": "BseNI",
+   "site": "ACTGG",
+   "cuts": [
+    [
+     6,
+     4
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus species N",
+   "prototype": false
+  },
+  {
+   "name": "BsePI",
+   "site": "GCGCGC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus P6",
+   "prototype": true
+  },
+  {
+   "name": "BseRI",
+   "site": "GAGGAG",
+   "cuts": [
+    [
+     16,
+     14
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus species R",
+   "prototype": true
+  },
+  {
+   "name": "BseSI",
+   "site": "GKGCMC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus stearothermophilus Jo-553",
+   "prototype": true
+  },
+  {
+   "name": "BseX3I",
+   "site": "CGGCCG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus X3",
+   "prototype": false
+  },
+  {
+   "name": "BseXI",
+   "site": "GCAGC",
+   "cuts": [
+    [
+     13,
+     17
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus stearothermophilus Ra 3-212",
+   "prototype": false
+  },
+  {
+   "name": "BseYI",
+   "site": "CCCAGC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus species 2521",
+   "prototype": true
+  },
+  {
+   "name": "BsgI",
+   "site": "GTGCAG",
+   "cuts": [
+    [
+     22,
+     20
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus sphaericus GC subgroup",
+   "prototype": true
+  },
+  {
+   "name": "Bsh1236I",
+   "site": "CGCG",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus sphaericus RFL1236",
+   "prototype": false
+  },
+  {
+   "name": "Bsh1285I",
+   "site": "CGRYCG",
+   "cuts": [
+    [
+     4,
+     2
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus sphaericus RFL1285",
+   "prototype": false
+  },
+  {
+   "name": "BshNI",
+   "site": "GGYRCC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus sphaericus TK-45",
+   "prototype": false
+  },
+  {
+   "name": "BshTI",
+   "site": "ACCGGT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus sphaericus Jo22-024",
+   "prototype": false
+  },
+  {
+   "name": "BshVI",
+   "site": "ATCGAT",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Bacillus sphaericus CKJ18",
+   "prototype": false
+  },
+  {
+   "name": "BsiEI",
+   "site": "CGRYCG",
+   "cuts": [
+    [
+     4,
+     2
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Bacillus species BsiE",
+   "prototype": false
+  },
+  {
+   "name": "BsiHKAI",
+   "site": "GWGCWC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Bacillus stearothermophilus",
+   "prototype": false
+  },
+  {
+   "name": "BsiHKCI",
+   "site": "CYCGRG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "QX",
+   "organism": "Bacillus species HKC",
+   "prototype": false
+  },
+  {
+   "name": "BsiI",
+   "site": "CACGAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus sphaericus Bsi",
+   "prototype": true
+  },
+  {
+   "name": "BsiWI",
+   "site": "CGTACG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Bacillus species BsiW",
+   "prototype": false
+  },
+  {
+   "name": "BsiYI",
+   "site": "CCNNNNNNNGG",
+   "cuts": [
+    [
+     7,
+     4
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus species BsiY",
+   "prototype": true
+  },
+  {
+   "name": "BslFI",
+   "site": "GGGAC",
+   "cuts": [
+    [
+     15,
+     19
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus FI",
+   "prototype": false
+  },
+  {
+   "name": "BslI",
+   "site": "CCNNNNNNNGG",
+   "cuts": [
+    [
+     7,
+     4
+    ]
+   ],
+   "suppliers": "NVZ",
+   "organism": "Bacillus species",
+   "prototype": false
+  },
+  {
+   "name": "BsmAI",
+   "site": "GTCTC",
+   "cuts": [
+    [
+     6,
+     10
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Bacillus stearothermophilus A664",
+   "prototype": true
+  },
+  {
+   "name": "BsmBI",
+   "site": "CGTCTC",
+   "cuts": [
+    [
+     7,
+     11
+    ]
+   ],
+   "suppliers": "NSZ",
+   "organism": "Bacillus stearothermophilus B61",
+   "prototype": false
+  },
+  {
+   "name": "BsmFI",
+   "site": "GGGAC",
+   "cuts": [
+    [
+     15,
+     19
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus stearothermophilus F",
+   "prototype": false
+  },
+  {
+   "name": "BsmI",
+   "site": "GAATGC",
+   "cuts": [
+    [
+     7,
+     5
+    ]
+   ],
+   "suppliers": "JNV",
+   "organism": "Bacillus stearothermophilus NUB36",
+   "prototype": true
+  },
+  {
+   "name": "BsnI",
+   "site": "GGCC",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Bacillus species SJN7",
+   "prototype": false
+  },
+  {
+   "name": "Bso31I",
+   "site": "GGTCTC",
+   "cuts": [
+    [
+     7,
+     11
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus E31",
+   "prototype": false
+  },
+  {
+   "name": "BsoBI",
+   "site": "CYCGRG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Bacillus stearothermophilus JN2091",
+   "prototype": false
+  },
+  {
+   "name": "Bsp119I",
+   "site": "TTCGAA",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus species RFL119",
+   "prototype": false
+  },
+  {
+   "name": "Bsp120I",
+   "site": "GGGCCC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus species RFL120",
+   "prototype": false
+  },
+  {
+   "name": "Bsp1286I",
+   "site": "GDGCHC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "JNR",
+   "organism": "Bacillus sphaericus",
+   "prototype": false
+  },
+  {
+   "name": "Bsp13I",
+   "site": "TCCGGA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus species 13",
+   "prototype": false
+  },
+  {
+   "name": "Bsp1407I",
+   "site": "TGTACA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus stearothermophilus RFL1407",
+   "prototype": true
+  },
+  {
+   "name": "Bsp143I",
+   "site": "GATC",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Bacillus species RFL143",
+   "prototype": false
+  },
+  {
+   "name": "Bsp1720I",
+   "site": "GCTNAGC",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus species 1720",
+   "prototype": false
+  },
+  {
+   "name": "Bsp19I",
+   "site": "CCATGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus species 19",
+   "prototype": false
+  },
+  {
+   "name": "Bsp24I",
+   "site": "GACNNNNNNTGG",
+   "cuts": [
+    [
+     -8,
+     -13
+    ],
+    [
+     24,
+     19
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus species 24",
+   "prototype": true
+  },
+  {
+   "name": "Bsp68I",
+   "site": "TCGCGA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus species RFL68",
+   "prototype": false
+  },
+  {
+   "name": "BspACI",
+   "site": "CCGC",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus species AC",
+   "prototype": false
+  },
+  {
+   "name": "BspCNI",
+   "site": "CTCAG",
+   "cuts": [
+    [
+     14,
+     12
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus species 1310",
+   "prototype": false
+  },
+  {
+   "name": "BspD6I",
+   "site": "GAGTC",
+   "cuts": [
+    [
+     9,
+     11
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus species D6",
+   "prototype": false
+  },
+  {
+   "name": "BspDI",
+   "site": "ATCGAT",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus species",
+   "prototype": false
+  },
+  {
+   "name": "BspEI",
+   "site": "TCCGGA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NVZ",
+   "organism": "Bacillus species",
+   "prototype": false
+  },
+  {
+   "name": "BspFNI",
+   "site": "CGCG",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus FN",
+   "prototype": false
+  },
+  {
+   "name": "BspHI",
+   "site": "TCATGA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NXZ",
+   "organism": "Bacillus species H",
+   "prototype": true
+  },
+  {
+   "name": "BspLI",
+   "site": "GGNNCC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus species RJ3-212",
+   "prototype": false
+  },
+  {
+   "name": "BspLU11I",
+   "site": "ACATGT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus species LU11",
+   "prototype": true
+  },
+  {
+   "name": "BspMI",
+   "site": "ACCTGC",
+   "cuts": [
+    [
+     10,
+     14
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus species M",
+   "prototype": true
+  },
+  {
+   "name": "BspMII",
+   "site": "TCCGGA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus species M",
+   "prototype": true
+  },
+  {
+   "name": "BspOI",
+   "site": "GCTAGC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus sphaericus RFL3",
+   "prototype": false
+  },
+  {
+   "name": "BspPI",
+   "site": "GGATC",
+   "cuts": [
+    [
+     9,
+     10
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus species d 1-34",
+   "prototype": false
+  },
+  {
+   "name": "BspQI",
+   "site": "GCTCTTC",
+   "cuts": [
+    [
+     8,
+     11
+    ]
+   ],
+   "suppliers": "KNZ",
+   "organism": "Bacillus sphaericus",
+   "prototype": false
+  },
+  {
+   "name": "BspTI",
+   "site": "CTTAAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus species RFL1265",
+   "prototype": false
+  },
+  {
+   "name": "BsrBI",
+   "site": "CCGCTC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Bacillus stearothermophilus CPW193",
+   "prototype": true
+  },
+  {
+   "name": "BsrDI",
+   "site": "GCAATG",
+   "cuts": [
+    [
+     8,
+     6
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Bacillus stearothermophilus D70",
+   "prototype": true
+  },
+  {
+   "name": "BsrFI",
+   "site": "RCCGGY",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Bacillus stearothermophilus CPW16",
+   "prototype": false
+  },
+  {
+   "name": "BsrGI",
+   "site": "TGTACA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NS",
+   "organism": "Bacillus stearothermophilus GR75",
+   "prototype": false
+  },
+  {
+   "name": "BsrI",
+   "site": "ACTGG",
+   "cuts": [
+    [
+     6,
+     4
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Bacillus stearothermophilus NEB 447",
+   "prototype": true
+  },
+  {
+   "name": "BsrSI",
+   "site": "ACTGG",
+   "cuts": [
+    [
+     6,
+     4
+    ]
+   ],
+   "suppliers": "R",
+   "organism": "Bacillus stearothermophilus CPW19",
+   "prototype": false
+  },
+  {
+   "name": "BssECI",
+   "site": "CCNNGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus EC",
+   "prototype": false
+  },
+  {
+   "name": "BssHII",
+   "site": "GCGCGC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "JNQRVX",
+   "organism": "Bacillus stearothermophilus H3",
+   "prototype": false
+  },
+  {
+   "name": "BssMI",
+   "site": "GATC",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Bacillus species",
+   "prototype": false
+  },
+  {
+   "name": "BssNAI",
+   "site": "GTATAC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus NA",
+   "prototype": false
+  },
+  {
+   "name": "BssNI",
+   "site": "GRCGYC",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Bacillus sphaericus KTN",
+   "prototype": false
+  },
+  {
+   "name": "BssSI",
+   "site": "CACGAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus stearothermophilus 27S",
+   "prototype": false
+  },
+  {
+   "name": "BssT1I",
+   "site": "CCWWGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus T1",
+   "prototype": false
+  },
+  {
+   "name": "Bst1107I",
+   "site": "GTATAC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Bacillus stearothermophilus RFL1107",
+   "prototype": false
+  },
+  {
+   "name": "Bst2BI",
+   "site": "CACGAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus 2B",
+   "prototype": false
+  },
+  {
+   "name": "Bst2UI",
+   "site": "CCWGG",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus 2U",
+   "prototype": false
+  },
+  {
+   "name": "Bst4CI",
+   "site": "ACNGT",
+   "cuts": [
+    [
+     3,
+     2
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus 4C",
+   "prototype": false
+  },
+  {
+   "name": "Bst6I",
+   "site": "CTCTTC",
+   "cuts": [
+    [
+     7,
+     10
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus 6",
+   "prototype": false
+  },
+  {
+   "name": "Bst98I",
+   "site": "CTTAAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "RV",
+   "organism": "Bacillus stearothermophilus C98",
+   "prototype": false
+  },
+  {
+   "name": "BstACI",
+   "site": "GRCGYC",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus AC",
+   "prototype": false
+  },
+  {
+   "name": "BstAFI",
+   "site": "CTTAAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus AF",
+   "prototype": false
+  },
+  {
+   "name": "BstAPI",
+   "site": "GCANNNNNTGC",
+   "cuts": [
+    [
+     7,
+     4
+    ]
+   ],
+   "suppliers": "IN",
+   "organism": "Bacillus stearothermophilus AP",
+   "prototype": false
+  },
+  {
+   "name": "BstAUI",
+   "site": "TGTACA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus AU",
+   "prototype": false
+  },
+  {
+   "name": "BstBAI",
+   "site": "YACGTR",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus BA",
+   "prototype": false
+  },
+  {
+   "name": "BstBI",
+   "site": "TTCGAA",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "NS",
+   "organism": "Bacillus stearothermophilus B225",
+   "prototype": false
+  },
+  {
+   "name": "BstC8I",
+   "site": "GCNNGC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus C8",
+   "prototype": false
+  },
+  {
+   "name": "BstDEI",
+   "site": "CTNAG",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus DE",
+   "prototype": false
+  },
+  {
+   "name": "BstDSI",
+   "site": "CCRYGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus DS",
+   "prototype": false
+  },
+  {
+   "name": "BstEII",
+   "site": "GGTNACC",
+   "cuts": [
+    [
+     1,
+     6
+    ]
+   ],
+   "suppliers": "JNRSV",
+   "organism": "Bacillus stearothermophilus ET",
+   "prototype": true
+  },
+  {
+   "name": "BstENI",
+   "site": "CCTNNNNNAGG",
+   "cuts": [
+    [
+     5,
+     6
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus EN",
+   "prototype": false
+  },
+  {
+   "name": "BstF5I",
+   "site": "GGATG",
+   "cuts": [
+    [
+     7,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus F5",
+   "prototype": false
+  },
+  {
+   "name": "BstFI",
+   "site": "AAGCTT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Bacillus stearothermophilus FH58 plasmid",
+   "prototype": false
+  },
+  {
+   "name": "BstFNI",
+   "site": "CGCG",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus",
+   "prototype": false
+  },
+  {
+   "name": "BstH2I",
+   "site": "RGCGCY",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus H2",
+   "prototype": false
+  },
+  {
+   "name": "BstHHI",
+   "site": "GCGC",
+   "cuts": [
+    [
+     3,
+     1
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus HH",
+   "prototype": false
+  },
+  {
+   "name": "BstKTI",
+   "site": "GATC",
+   "cuts": [
+    [
+     3,
+     1
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus KT",
+   "prototype": false
+  },
+  {
+   "name": "BstMAI",
+   "site": "GTCTC",
+   "cuts": [
+    [
+     6,
+     10
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus MA",
+   "prototype": false
+  },
+  {
+   "name": "BstMBI",
+   "site": "GATC",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus MB",
+   "prototype": false
+  },
+  {
+   "name": "BstMCI",
+   "site": "CGRYCG",
+   "cuts": [
+    [
+     4,
+     2
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus MC",
+   "prototype": false
+  },
+  {
+   "name": "BstMWI",
+   "site": "GCNNNNNNNGC",
+   "cuts": [
+    [
+     7,
+     4
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus MW",
+   "prototype": false
+  },
+  {
+   "name": "BstNI",
+   "site": "CCWGG",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Bacillus stearothermophilus",
+   "prototype": false
+  },
+  {
+   "name": "BstNSI",
+   "site": "RCATGY",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus 1161NS",
+   "prototype": false
+  },
+  {
+   "name": "BstOI",
+   "site": "CCWGG",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "R",
+   "organism": "Bacillus stearothermophilus O22",
+   "prototype": false
+  },
+  {
+   "name": "BstPAI",
+   "site": "GACNNNNGTC",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus PA",
+   "prototype": false
+  },
+  {
+   "name": "BstSCI",
+   "site": "CCNGG",
+   "cuts": [
+    [
+     0,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus SC",
+   "prototype": false
+  },
+  {
+   "name": "BstSFI",
+   "site": "CTRYAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus SF",
+   "prototype": false
+  },
+  {
+   "name": "BstSLI",
+   "site": "GKGCMC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus SL",
+   "prototype": false
+  },
+  {
+   "name": "BstSNI",
+   "site": "TACGTA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus SN",
+   "prototype": false
+  },
+  {
+   "name": "BstUI",
+   "site": "CGCG",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Bacillus stearothermophilus U458",
+   "prototype": false
+  },
+  {
+   "name": "BstV1I",
+   "site": "GCAGC",
+   "cuts": [
+    [
+     13,
+     17
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus V1",
+   "prototype": false
+  },
+  {
+   "name": "BstV2I",
+   "site": "GAAGAC",
+   "cuts": [
+    [
+     8,
+     12
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus V2",
+   "prototype": false
+  },
+  {
+   "name": "BstX2I",
+   "site": "RGATCY",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Bacillus stearothermophilus X2",
+   "prototype": false
+  },
+  {
+   "name": "BstXI",
+   "site": "CCANNNNNNTGG",
+   "cuts": [
+    [
+     8,
+     4
+    ]
+   ],
+   "suppliers": "BIJNQRVX",
+   "organism": "Bacillus stearothermophilus X1",
+   "prototype": true
+  },
+  {
+   "name": "BstYI",
+   "site": "RGATCY",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Bacillus stearothermophilus Y406",
+   "prototype": false
+  },
+  {
+   "name": "BstZ17I",
+   "site": "GTATAC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus stearothermophilus 38M",
+   "prototype": false
+  },
+  {
+   "name": "BstZI",
+   "site": "CGGCCG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "R",
+   "organism": "Bacillus stearothermophilus Z130",
+   "prototype": false
+  },
+  {
+   "name": "Bsu15I",
+   "site": "ATCGAT",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Bacillus subtilis 15",
+   "prototype": false
+  },
+  {
+   "name": "Bsu36I",
+   "site": "CCTNAGG",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "NR",
+   "organism": "Bacillus subtilis 36",
+   "prototype": false
+  },
+  {
+   "name": "BsuI",
+   "site": "GTATCC",
+   "cuts": [
+    [
+     12,
+     11
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus sphaericus Bsu",
+   "prototype": false
+  },
+  {
+   "name": "BsuRI",
+   "site": "GGCC",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "BIV",
+   "organism": "Bacillus subtilis strain R",
+   "prototype": false
+  },
+  {
+   "name": "BtgI",
+   "site": "CCRYGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus thermoglucosidasius Btg",
+   "prototype": false
+  },
+  {
+   "name": "BtgZI",
+   "site": "GCGATG",
+   "cuts": [
+    [
+     16,
+     20
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus thermoglucosidasius BtgZ",
+   "prototype": true
+  },
+  {
+   "name": "BthCI",
+   "site": "GCNGC",
+   "cuts": [
+    [
+     4,
+     1
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Bacillus thuringiensis 2294",
+   "prototype": false
+  },
+  {
+   "name": "BtrI",
+   "site": "CACGTC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Bacillus stearothermophilus SE-U62",
+   "prototype": true
+  },
+  {
+   "name": "BtsCI",
+   "site": "GGATG",
+   "cuts": [
+    [
+     7,
+     5
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Bacillus thermosphaericus",
+   "prototype": false
+  },
+  {
+   "name": "BtsI",
+   "site": "GCAGTG",
+   "cuts": [
+    [
+     8,
+     6
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus thermoglucosidasius",
+   "prototype": true
+  },
+  {
+   "name": "BtsIMutI",
+   "site": "CAGTG",
+   "cuts": [
+    [
+     7,
+     5
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Bacillus thermoglucosidasius",
+   "prototype": true
+  },
+  {
+   "name": "BtuMI",
+   "site": "TCGCGA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Brevibacillus thermoruber",
+   "prototype": false
+  },
+  {
+   "name": "BveI",
+   "site": "ACCTGC",
+   "cuts": [
+    [
+     10,
+     14
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Brevundimonas vesicularis RFL1",
+   "prototype": false
+  },
+  {
+   "name": "Cac8I",
+   "site": "GCNNGC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Clostridium acetobutylicum ABKn8",
+   "prototype": true
+  },
+  {
+   "name": "CaiI",
+   "site": "CAGNNNCTG",
+   "cuts": [
+    [
+     6,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Comamonas acidovarans Iti19-021",
+   "prototype": false
+  },
+  {
+   "name": "CauII",
+   "site": "CCSGG",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Chloroflexus aurantiacus",
+   "prototype": true
+  },
+  {
+   "name": "CchII",
+   "site": "GGARGA",
+   "cuts": [
+    [
+     17,
+     15
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Chlorobium chlorochromatii CaD3",
+   "prototype": true
+  },
+  {
+   "name": "CchIII",
+   "site": "CCCAAG",
+   "cuts": [
+    [
+     26,
+     24
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Chlorobium chlorochromatii CaD3",
+   "prototype": true
+  },
+  {
+   "name": "CciI",
+   "site": "TCATGA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Curtobacterium citreus",
+   "prototype": false
+  },
+  {
+   "name": "CciNI",
+   "site": "GCGGCCGC",
+   "cuts": [
+    [
+     2,
+     6
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Curtobacterium citreum N",
+   "prototype": false
+  },
+  {
+   "name": "CdiI",
+   "site": "CATCG",
+   "cuts": [
+    [
+     4,
+     4
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Clostridium difficile CD3",
+   "prototype": true
+  },
+  {
+   "name": "CdpI",
+   "site": "GCGGAG",
+   "cuts": [
+    [
+     26,
+     24
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Corynebacterium diphtheriae",
+   "prototype": true
+  },
+  {
+   "name": "CelII",
+   "site": "GCTNAGC",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Coccochloris elabens 17a",
+   "prototype": false
+  },
+  {
+   "name": "CfoI",
+   "site": "GCGC",
+   "cuts": [
+    [
+     3,
+     1
+    ]
+   ],
+   "suppliers": "R",
+   "organism": "Clostridium formicoaceticum",
+   "prototype": false
+  },
+  {
+   "name": "Cfr10I",
+   "site": "RCCGGY",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BVZ",
+   "organism": "Citrobacter freundii RFL10",
+   "prototype": true
+  },
+  {
+   "name": "Cfr13I",
+   "site": "GGNCC",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Citrobacter freundii RFL13",
+   "prototype": false
+  },
+  {
+   "name": "Cfr42I",
+   "site": "CCGCGG",
+   "cuts": [
+    [
+     4,
+     2
+    ]
+   ],
+   "suppliers": "BVZ",
+   "organism": "Citrobacter freundii RFL42",
+   "prototype": false
+  },
+  {
+   "name": "Cfr9I",
+   "site": "CCCGGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BZ",
+   "organism": "Citrobacter freundii",
+   "prototype": false
+  },
+  {
+   "name": "CfrI",
+   "site": "YGGCCR",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Citrobacter freundii RFL2",
+   "prototype": true
+  },
+  {
+   "name": "ChaI",
+   "site": "GATC",
+   "cuts": [
+    [
+     4,
+     0
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Corynebacterium halofytica",
+   "prototype": false
+  },
+  {
+   "name": "CjeI",
+   "site": "CCANNNNNNGT",
+   "cuts": [
+    [
+     -8,
+     -14
+    ],
+    [
+     26,
+     20
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Campylobacter jejuni P37",
+   "prototype": true
+  },
+  {
+   "name": "CjeNIII",
+   "site": "GKAAYG",
+   "cuts": [
+    [
+     25,
+     23
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Campylobacter jejuni 11168",
+   "prototype": true
+  },
+  {
+   "name": "CjePI",
+   "site": "CCANNNNNNNTC",
+   "cuts": [
+    [
+     -7,
+     -13
+    ],
+    [
+     26,
+     20
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Campylobacter jejuni P116",
+   "prototype": true
+  },
+  {
+   "name": "ClaI",
+   "site": "ATCGAT",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "NQRSVXZ",
+   "organism": "Caryophanon latum L",
+   "prototype": true
+  },
+  {
+   "name": "CpoI",
+   "site": "CGGWCCG",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Caseobacter polymorphus",
+   "prototype": false
+  },
+  {
+   "name": "CseI",
+   "site": "GACGC",
+   "cuts": [
+    [
+     10,
+     15
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Chryseobacterium species RFL1",
+   "prototype": false
+  },
+  {
+   "name": "Csp45I",
+   "site": "TTCGAA",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "R",
+   "organism": "Clostridium sporogenes",
+   "prototype": false
+  },
+  {
+   "name": "Csp6I",
+   "site": "GTAC",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Corynebacterium species RFL6",
+   "prototype": false
+  },
+  {
+   "name": "CspCI",
+   "site": "CAANNNNNGTGG",
+   "cuts": [
+    [
+     -11,
+     -13
+    ],
+    [
+     24,
+     22
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Citrobacter species 2144",
+   "prototype": true
+  },
+  {
+   "name": "CspI",
+   "site": "CGGWCCG",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "R",
+   "organism": "Corynebacterium species",
+   "prototype": false
+  },
+  {
+   "name": "CstMI",
+   "site": "AAGGAG",
+   "cuts": [
+    [
+     26,
+     24
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Corynebacterium striatum M82B",
+   "prototype": true
+  },
+  {
+   "name": "CviAI",
+   "site": "GATC",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "Z",
+   "organism": "Chlorella virus NC64A (PBCV-1)",
+   "prototype": false
+  },
+  {
+   "name": "CviAII",
+   "site": "CATG",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Chlorella virus NC64A (PBCV-1)",
+   "prototype": false
+  },
+  {
+   "name": "CviJI",
+   "site": "RGCY",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "QX",
+   "organism": "Chlorella virus IL-3A",
+   "prototype": true
+  },
+  {
+   "name": "CviKI-1",
+   "site": "RGCY",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Chlorella virus CA-1A",
+   "prototype": false
+  },
+  {
+   "name": "CviQI",
+   "site": "GTAC",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Chlorella virus NY-2A",
+   "prototype": false
+  },
+  {
+   "name": "CviRI",
+   "site": "TGCA",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Chlorella virus XZ-6E",
+   "prototype": true
+  },
+  {
+   "name": "DdeI",
+   "site": "CTNAG",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "NQRVXZ",
+   "organism": "Desulfovibrio desulfuricans Norway strain",
+   "prototype": true
+  },
+  {
+   "name": "DinI",
+   "site": "GGCGCC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Deinococcus indicus",
+   "prototype": false
+  },
+  {
+   "name": "DpnI",
+   "site": "GATC",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "BENOQRSXZ",
+   "organism": "Diplococcus pneumoniae",
+   "prototype": true
+  },
+  {
+   "name": "DpnII",
+   "site": "GATC",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "NSZ",
+   "organism": "Diplococcus pneumoniae",
+   "prototype": false
+  },
+  {
+   "name": "DraI",
+   "site": "TTTAAA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "BIJNQRSVXZ",
+   "organism": "Deinococcus radiophilus",
+   "prototype": false
+  },
+  {
+   "name": "DraII",
+   "site": "RGGNCCY",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Deinococcus radiophilus",
+   "prototype": true
+  },
+  {
+   "name": "DraIII",
+   "site": "CACNNNGTG",
+   "cuts": [
+    [
+     6,
+     3
+    ]
+   ],
+   "suppliers": "INV",
+   "organism": "Deinococcus radiophilus",
+   "prototype": true
+  },
+  {
+   "name": "DraRI",
+   "site": "CAAGNAC",
+   "cuts": [
+    [
+     27,
+     25
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Deinococcus radiophilus R1",
+   "prototype": true
+  },
+  {
+   "name": "DrdI",
+   "site": "GACNNNNNNGTC",
+   "cuts": [
+    [
+     7,
+     5
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Deinococcus radiodurans",
+   "prototype": true
+  },
+  {
+   "name": "DrdIV",
+   "site": "TACGAC",
+   "cuts": [
+    [
+     26,
+     24
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Deinococcus radiodurans",
+   "prototype": true
+  },
+  {
+   "name": "DrdV",
+   "site": "CATGNAC",
+   "cuts": [
+    [
+     17,
+     15
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Deinococcus radiodurans",
+   "prototype": true
+  },
+  {
+   "name": "DriI",
+   "site": "GACNNNNNGTC",
+   "cuts": [
+    [
+     6,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Deinococcus radiodurans EA",
+   "prototype": false
+  },
+  {
+   "name": "DsaI",
+   "site": "CCRYGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Dactylococcopsis salina",
+   "prototype": true
+  },
+  {
+   "name": "DseDI",
+   "site": "GACNNNNNNGTC",
+   "cuts": [
+    [
+     7,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Deinococcus species Dx",
+   "prototype": false
+  },
+  {
+   "name": "EaeI",
+   "site": "YGGCCR",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Enterobacter aerogenes NEB390",
+   "prototype": false
+  },
+  {
+   "name": "EagI",
+   "site": "CGGCCG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NSVZ",
+   "organism": "Enterobacter agglomerans",
+   "prototype": false
+  },
+  {
+   "name": "Eam1104I",
+   "site": "CTCTTC",
+   "cuts": [
+    [
+     7,
+     10
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Enterobacter amnigenus RFL1104",
+   "prototype": false
+  },
+  {
+   "name": "Eam1105I",
+   "site": "GACNNNNNGTC",
+   "cuts": [
+    [
+     6,
+     5
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Enterobacter amnigenus RFL1105",
+   "prototype": true
+  },
+  {
+   "name": "EarI",
+   "site": "CTCTTC",
+   "cuts": [
+    [
+     7,
+     10
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Enterobacter aerogenes",
+   "prototype": false
+  },
+  {
+   "name": "EciI",
+   "site": "GGCGGA",
+   "cuts": [
+    [
+     17,
+     15
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Escherichia coli",
+   "prototype": true
+  },
+  {
+   "name": "Ecl136II",
+   "site": "GAGCTC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Enterobacter cloacae RFL136",
+   "prototype": false
+  },
+  {
+   "name": "EclHKI",
+   "site": "GACNNNNNGTC",
+   "cuts": [
+    [
+     6,
+     5
+    ]
+   ],
+   "suppliers": "R",
+   "organism": "Enterobacter cloacae",
+   "prototype": false
+  },
+  {
+   "name": "Eco105I",
+   "site": "TACGTA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Escherichia coli RFL105",
+   "prototype": false
+  },
+  {
+   "name": "Eco130I",
+   "site": "CCWWGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Escherichia coli RFL130",
+   "prototype": false
+  },
+  {
+   "name": "Eco147I",
+   "site": "AGGCCT",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Escherichia coli RFL147",
+   "prototype": false
+  },
+  {
+   "name": "Eco24I",
+   "site": "GRGCYC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Escherichia coli RFL24",
+   "prototype": false
+  },
+  {
+   "name": "Eco31I",
+   "site": "GGTCTC",
+   "cuts": [
+    [
+     7,
+     11
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Escherichia coli RFL31",
+   "prototype": true
+  },
+  {
+   "name": "Eco32I",
+   "site": "GATATC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Escherichia coli RFL32",
+   "prototype": false
+  },
+  {
+   "name": "Eco47I",
+   "site": "GGWCC",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "BZ",
+   "organism": "Escherichia coli RFL47",
+   "prototype": false
+  },
+  {
+   "name": "Eco47III",
+   "site": "AGCGCT",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "BRS",
+   "organism": "Escherichia coli RFL47",
+   "prototype": true
+  },
+  {
+   "name": "Eco52I",
+   "site": "CGGCCG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Escherichia coli RFL52",
+   "prototype": false
+  },
+  {
+   "name": "Eco53kI",
+   "site": "GAGCTC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Escherichia coli 53k",
+   "prototype": false
+  },
+  {
+   "name": "Eco57I",
+   "site": "CTGAAG",
+   "cuts": [
+    [
+     22,
+     20
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Escherichia coli RFL57",
+   "prototype": true
+  },
+  {
+   "name": "Eco57MI",
+   "site": "CTGRAG",
+   "cuts": [
+    [
+     22,
+     20
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Escherichia coli RFL57M",
+   "prototype": true
+  },
+  {
+   "name": "Eco72I",
+   "site": "CACGTG",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Escherichia coli RFL72",
+   "prototype": false
+  },
+  {
+   "name": "Eco81I",
+   "site": "CCTNAGG",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Escherichia coli RFL81",
+   "prototype": false
+  },
+  {
+   "name": "Eco88I",
+   "site": "CYCGRG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Escherichia coli RFL88",
+   "prototype": false
+  },
+  {
+   "name": "Eco91I",
+   "site": "GGTNACC",
+   "cuts": [
+    [
+     1,
+     6
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Escherichia coli RFL91",
+   "prototype": false
+  },
+  {
+   "name": "EcoBLMcrX",
+   "site": "RCSRC",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Escherichia coli BL21(DE3)",
+   "prototype": true
+  },
+  {
+   "name": "EcoHI",
+   "site": "CCSGG",
+   "cuts": [
+    [
+     0,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Escherichia coli H1",
+   "prototype": false
+  },
+  {
+   "name": "EcoICRI",
+   "site": "GAGCTC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IRV",
+   "organism": "Escherichia coli 2bT",
+   "prototype": false
+  },
+  {
+   "name": "EcoNI",
+   "site": "CCTNNNNNAGG",
+   "cuts": [
+    [
+     5,
+     6
+    ]
+   ],
+   "suppliers": "NVZ",
+   "organism": "Escherichia coli",
+   "prototype": true
+  },
+  {
+   "name": "EcoO109I",
+   "site": "RGGNCCY",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "BJNZ",
+   "organism": "Escherichia coli H709c",
+   "prototype": false
+  },
+  {
+   "name": "EcoO157SI",
+   "site": "C",
+   "cuts": [
+    [
+     15,
+     13
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Escherichia coli O157",
+   "prototype": false
+  },
+  {
+   "name": "EcoRI",
+   "site": "GAATTC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BIJNQRSVXZ",
+   "organism": "Escherichia coli RY13",
+   "prototype": true
+  },
+  {
+   "name": "EcoRII",
+   "site": "CCWGG",
+   "cuts": [
+    [
+     0,
+     5
+    ]
+   ],
+   "suppliers": "BJSV",
+   "organism": "Escherichia coli R245",
+   "prototype": true
+  },
+  {
+   "name": "EcoRV",
+   "site": "GATATC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IJNQRSVXZ",
+   "organism": "Escherichia coli J62 pLG74",
+   "prototype": true
+  },
+  {
+   "name": "EcoT38I",
+   "site": "GRGCYC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "JZ",
+   "organism": "Escherichia coli TH38",
+   "prototype": false
+  },
+  {
+   "name": "EgeI",
+   "site": "GGCGCC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Enterobacter gergoviae NA",
+   "prototype": false
+  },
+  {
+   "name": "EheI",
+   "site": "GGCGCC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Erwinia herbicola 9/5",
+   "prototype": false
+  },
+  {
+   "name": "ErhI",
+   "site": "CCWWGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Erwinia rhapontici",
+   "prototype": false
+  },
+  {
+   "name": "EsaBC3I",
+   "site": "TCGA",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Environmental sample BC3",
+   "prototype": false
+  },
+  {
+   "name": "Esp3I",
+   "site": "CGTCTC",
+   "cuts": [
+    [
+     7,
+     11
+    ]
+   ],
+   "suppliers": "BNSZ",
+   "organism": "Erwinia species RFL3",
+   "prototype": true
+  },
+  {
+   "name": "EspI",
+   "site": "GCTNAGC",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Eucapsis species",
+   "prototype": true
+  },
+  {
+   "name": "FaeI",
+   "site": "CATG",
+   "cuts": [
+    [
+     4,
+     0
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Flavobacterium aquatile N3",
+   "prototype": false
+  },
+  {
+   "name": "FaiI",
+   "site": "YATR",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Flavobacterium aquatile B15",
+   "prototype": true
+  },
+  {
+   "name": "FalI",
+   "site": "AAGNNNNNCTT",
+   "cuts": [
+    [
+     -8,
+     -13
+    ],
+    [
+     24,
+     19
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Flavobacterium aquatile Ob10",
+   "prototype": true
+  },
+  {
+   "name": "FaqI",
+   "site": "GGGAC",
+   "cuts": [
+    [
+     15,
+     19
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Flavobacterium aquatile RFL1",
+   "prototype": false
+  },
+  {
+   "name": "FatI",
+   "site": "CATG",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "IN",
+   "organism": "Flavobacterium aquatile NL3",
+   "prototype": false
+  },
+  {
+   "name": "FauI",
+   "site": "CCCGC",
+   "cuts": [
+    [
+     9,
+     11
+    ]
+   ],
+   "suppliers": "IN",
+   "organism": "Flavobacterium aquatile",
+   "prototype": true
+  },
+  {
+   "name": "FauNDI",
+   "site": "CATATG",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Flavobacterium aquatile ND",
+   "prototype": false
+  },
+  {
+   "name": "FblI",
+   "site": "GTMKAC",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Flavobacterium balustinum",
+   "prototype": false
+  },
+  {
+   "name": "FmuI",
+   "site": "GGNCC",
+   "cuts": [
+    [
+     4,
+     1
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Flavobacterium multivorum",
+   "prototype": false
+  },
+  {
+   "name": "Fnu4HI",
+   "site": "GCNGC",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Fusobacterium nucleatum 4H",
+   "prototype": true
+  },
+  {
+   "name": "FnuDII",
+   "site": "CGCG",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Fusobacterium nucleatum D",
+   "prototype": true
+  },
+  {
+   "name": "FokI",
+   "site": "GGATG",
+   "cuts": [
+    [
+     14,
+     18
+    ]
+   ],
+   "suppliers": "IJNVXZ",
+   "organism": "Flavobacterium okeanokoites",
+   "prototype": true
+  },
+  {
+   "name": "FriOI",
+   "site": "GRGCYC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Flavobacterium species O9",
+   "prototype": false
+  },
+  {
+   "name": "FseI",
+   "site": "GGCCGGCC",
+   "cuts": [
+    [
+     6,
+     2
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Frankia species Eul1b",
+   "prototype": true
+  },
+  {
+   "name": "Fsp4HI",
+   "site": "GCNGC",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Flavobacterium species 4H",
+   "prototype": false
+  },
+  {
+   "name": "FspAI",
+   "site": "RTGCGCAY",
+   "cuts": [
+    [
+     4,
+     4
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Flexibacter species Tv-m21K",
+   "prototype": true
+  },
+  {
+   "name": "FspBI",
+   "site": "CTAG",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Flavobacterium species RFLI",
+   "prototype": false
+  },
+  {
+   "name": "FspEI",
+   "site": "CC",
+   "cuts": [
+    [
+     14,
+     18
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Frankia species EAN1pec",
+   "prototype": true
+  },
+  {
+   "name": "FspI",
+   "site": "TGCGCA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "JNSZ",
+   "organism": "Fischerella species",
+   "prototype": false
+  },
+  {
+   "name": "GdiII",
+   "site": "CGGCCR",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Gluconobacter dioxyacetonicus",
+   "prototype": true
+  },
+  {
+   "name": "GlaI",
+   "site": "GCGC",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Glacial ice bacterium GL29",
+   "prototype": true
+  },
+  {
+   "name": "GluI",
+   "site": "GCNGC",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Glacial ice bacterium GL24",
+   "prototype": false
+  },
+  {
+   "name": "GsaI",
+   "site": "CCCAGC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Geobacillus stearothermophilus Y",
+   "prototype": false
+  },
+  {
+   "name": "GsuI",
+   "site": "CTGGAG",
+   "cuts": [
+    [
+     22,
+     20
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Gluconobacter suboxydans H-15T",
+   "prototype": true
+  },
+  {
+   "name": "HaeI",
+   "site": "WGGCCW",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Haemophilus aegyptius",
+   "prototype": true
+  },
+  {
+   "name": "HaeII",
+   "site": "RGCGCY",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "JNRVZ",
+   "organism": "Haemophilus aegyptius",
+   "prototype": true
+  },
+  {
+   "name": "HaeIII",
+   "site": "GGCC",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "IJNQRVXZ",
+   "organism": "Haemophilus aegyptius",
+   "prototype": true
+  },
+  {
+   "name": "HaeIV",
+   "site": "GAYNNNNNRTC",
+   "cuts": [
+    [
+     -7,
+     -13
+    ],
+    [
+     25,
+     20
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Haemophilus aegyptius",
+   "prototype": true
+  },
+  {
+   "name": "HauII",
+   "site": "TGGCCA",
+   "cuts": [
+    [
+     17,
+     15
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Herpetosiphon aurantiacus",
+   "prototype": false
+  },
+  {
+   "name": "HgaI",
+   "site": "GACGC",
+   "cuts": [
+    [
+     10,
+     15
+    ]
+   ],
+   "suppliers": "INZ",
+   "organism": "Haemophilus gallinarum",
+   "prototype": true
+  },
+  {
+   "name": "HgiAI",
+   "site": "GWGCWC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Herpetosiphon giganteus HP1023",
+   "prototype": true
+  },
+  {
+   "name": "HgiCI",
+   "site": "GGYRCC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Herpetosiphon giganteus Hpg9",
+   "prototype": true
+  },
+  {
+   "name": "HgiJII",
+   "site": "GRGCYC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Herpetosiphon giganteus HFS101",
+   "prototype": true
+  },
+  {
+   "name": "HhaI",
+   "site": "GCGC",
+   "cuts": [
+    [
+     3,
+     1
+    ]
+   ],
+   "suppliers": "BJNQRVX",
+   "organism": "Haemophilus haemolyticus",
+   "prototype": true
+  },
+  {
+   "name": "Hin1I",
+   "site": "GRCGYC",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Haemophilus influenzae RFL1",
+   "prototype": false
+  },
+  {
+   "name": "Hin1II",
+   "site": "CATG",
+   "cuts": [
+    [
+     4,
+     0
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Haemophilus influenzae RFL1",
+   "prototype": false
+  },
+  {
+   "name": "Hin4I",
+   "site": "GAYNNNNNVTC",
+   "cuts": [
+    [
+     -8,
+     -13
+    ],
+    [
+     24,
+     19
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Haemophilus influenzae RFL4",
+   "prototype": true
+  },
+  {
+   "name": "Hin4II",
+   "site": "CCTTC",
+   "cuts": [
+    [
+     11,
+     10
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Haemophilus influenzae RFL4",
+   "prototype": true
+  },
+  {
+   "name": "Hin6I",
+   "site": "GCGC",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Haemophilus influenzae RFL6",
+   "prototype": false
+  },
+  {
+   "name": "HincII",
+   "site": "GTYRAC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "BJNQRVXZ",
+   "organism": "Haemophilus influenzae Rc",
+   "prototype": false
+  },
+  {
+   "name": "HindII",
+   "site": "GTYRAC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IZ",
+   "organism": "Haemophilus influenzae Rd",
+   "prototype": true
+  },
+  {
+   "name": "HindIII",
+   "site": "AAGCTT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BIJNQRSVXZ",
+   "organism": "Haemophilus influenzae Rd",
+   "prototype": true
+  },
+  {
+   "name": "HinfI",
+   "site": "GANTC",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "BIJNQRSVXZ",
+   "organism": "Haemophilus influenzae Rf (strain Dingles)",
+   "prototype": true
+  },
+  {
+   "name": "HinP1I",
+   "site": "GCGC",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Haemophilus influenzae P1",
+   "prototype": false
+  },
+  {
+   "name": "HpaI",
+   "site": "GTTAAC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IJNQRSVXZ",
+   "organism": "Haemophilus parainfluenzae",
+   "prototype": true
+  },
+  {
+   "name": "HpaII",
+   "site": "CCGG",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "BINQRSVXZ",
+   "organism": "Haemophilus parainfluenzae",
+   "prototype": true
+  },
+  {
+   "name": "HphI",
+   "site": "GGTGA",
+   "cuts": [
+    [
+     13,
+     12
+    ]
+   ],
+   "suppliers": "BNVZ",
+   "organism": "Haemophilus parahaemolyticus",
+   "prototype": true
+  },
+  {
+   "name": "Hpy166II",
+   "site": "GTNNAC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Helicobacter pylori J166",
+   "prototype": false
+  },
+  {
+   "name": "Hpy178III",
+   "site": "TCNNGA",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Helicobacter pylori J178",
+   "prototype": true
+  },
+  {
+   "name": "Hpy188I",
+   "site": "TCNGA",
+   "cuts": [
+    [
+     3,
+     2
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Helicobacter pylori J188",
+   "prototype": true
+  },
+  {
+   "name": "Hpy188III",
+   "site": "TCNNGA",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Helicobacter pylori J188",
+   "prototype": false
+  },
+  {
+   "name": "Hpy8I",
+   "site": "GTNNAC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Helicobacter pylori A 8-5",
+   "prototype": false
+  },
+  {
+   "name": "Hpy99I",
+   "site": "CGWCG",
+   "cuts": [
+    [
+     5,
+     0
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Helicobacter pylori J99",
+   "prototype": true
+  },
+  {
+   "name": "HpyAV",
+   "site": "CCTTC",
+   "cuts": [
+    [
+     11,
+     10
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Helicobacter pylori 26695",
+   "prototype": false
+  },
+  {
+   "name": "HpyCH4III",
+   "site": "ACNGT",
+   "cuts": [
+    [
+     3,
+     2
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Helicobacter pylori CH4",
+   "prototype": false
+  },
+  {
+   "name": "HpyCH4IV",
+   "site": "ACGT",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Helicobacter pylori CH4",
+   "prototype": false
+  },
+  {
+   "name": "HpyCH4V",
+   "site": "TGCA",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Helicobacter pylori CH4",
+   "prototype": false
+  },
+  {
+   "name": "HpyF10VI",
+   "site": "GCNNNNNNNGC",
+   "cuts": [
+    [
+     7,
+     4
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Helicobacter pylori RFL10",
+   "prototype": false
+  },
+  {
+   "name": "HpyF3I",
+   "site": "CTNAG",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Helicobacter pylori RFL3",
+   "prototype": false
+  },
+  {
+   "name": "HpySE526I",
+   "site": "ACGT",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Helicobacter pylori SE526",
+   "prototype": false
+  },
+  {
+   "name": "HsoII",
+   "site": "CAYNNNNNRTG",
+   "cuts": [
+    [
+     -8,
+     -14
+    ],
+    [
+     25,
+     19
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Haemophilus somnus 2336",
+   "prototype": false
+  },
+  {
+   "name": "Hsp92I",
+   "site": "GRCGYC",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "R",
+   "organism": "Haemophilus species 92",
+   "prototype": false
+  },
+  {
+   "name": "Hsp92II",
+   "site": "CATG",
+   "cuts": [
+    [
+     4,
+     0
+    ]
+   ],
+   "suppliers": "R",
+   "organism": "Haemophilus species 92",
+   "prototype": false
+  },
+  {
+   "name": "HspAI",
+   "site": "GCGC",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Haemophilus species A",
+   "prototype": false
+  },
+  {
+   "name": "KasI",
+   "site": "GGCGCC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Kluyvera ascorbata",
+   "prototype": false
+  },
+  {
+   "name": "Kpn2I",
+   "site": "TCCGGA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BZ",
+   "organism": "Klebsiella pneumoniae RFL2",
+   "prototype": false
+  },
+  {
+   "name": "KpnI",
+   "site": "GGTACC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "BIJNQRSVXZ",
+   "organism": "Klebsiella pneumoniae OK8",
+   "prototype": true
+  },
+  {
+   "name": "KroI",
+   "site": "GCCGGC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Kocurea rosea 307",
+   "prototype": true
+  },
+  {
+   "name": "KroNI",
+   "site": "GCCGGC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Kocurea rosea 56",
+   "prototype": false
+  },
+  {
+   "name": "Ksp22I",
+   "site": "TGATCA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Kurthia species 22",
+   "prototype": false
+  },
+  {
+   "name": "Ksp632I",
+   "site": "CTCTTC",
+   "cuts": [
+    [
+     7,
+     10
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Kluyvera species 632",
+   "prototype": true
+  },
+  {
+   "name": "KspAI",
+   "site": "GTTAAC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Kurthia species N88",
+   "prototype": false
+  },
+  {
+   "name": "KspI",
+   "site": "CCGCGG",
+   "cuts": [
+    [
+     4,
+     2
+    ]
+   ],
+   "suppliers": "S",
+   "organism": "Kluyvera species",
+   "prototype": false
+  },
+  {
+   "name": "Kzo9I",
+   "site": "GATC",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Kurthia zopfii 9",
+   "prototype": false
+  },
+  {
+   "name": "LguI",
+   "site": "GCTCTTC",
+   "cuts": [
+    [
+     8,
+     11
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Lysobacter gummosus RFL1",
+   "prototype": false
+  },
+  {
+   "name": "LmnI",
+   "site": "GCTCC",
+   "cuts": [
+    [
+     6,
+     4
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Lysinibacillus manganicus An22",
+   "prototype": true
+  },
+  {
+   "name": "LpnI",
+   "site": "RGCGCY",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Legionella pneumophila Philadelphia 1",
+   "prototype": false
+  },
+  {
+   "name": "LpnPI",
+   "site": "CCG",
+   "cuts": [
+    [
+     14,
+     18
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Legionella pneumophila subsp. pneumophila Philadelphia 1",
+   "prototype": true
+  },
+  {
+   "name": "Lsp1109I",
+   "site": "GCAGC",
+   "cuts": [
+    [
+     13,
+     17
+    ]
+   ],
+   "suppliers": "BZ",
+   "organism": "Listeria species RFL1109",
+   "prototype": false
+  },
+  {
+   "name": "LweI",
+   "site": "GCATC",
+   "cuts": [
+    [
+     10,
+     14
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Listeria welshimeri RFL 131",
+   "prototype": false
+  },
+  {
+   "name": "MabI",
+   "site": "ACCWGGT",
+   "cuts": [
+    [
+     1,
+     6
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Microbacterium arborescens SE",
+   "prototype": false
+  },
+  {
+   "name": "MaeI",
+   "site": "CTAG",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Methanococcus aeolicus PL-15/H",
+   "prototype": true
+  },
+  {
+   "name": "MaeII",
+   "site": "ACGT",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Methanococcus aeolicus PL-15/H",
+   "prototype": true
+  },
+  {
+   "name": "MaeIII",
+   "site": "GTNAC",
+   "cuts": [
+    [
+     0,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Methanococcus aeolicus PL-15/H",
+   "prototype": true
+  },
+  {
+   "name": "MalI",
+   "site": "GATC",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Marinococus albus I",
+   "prototype": false
+  },
+  {
+   "name": "MamI",
+   "site": "GATNNNNATC",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Microbacterium ammoniaphilum",
+   "prototype": false
+  },
+  {
+   "name": "MaqI",
+   "site": "CRTTGAC",
+   "cuts": [
+    [
+     28,
+     26
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Marinobacter aquaeolei VT8",
+   "prototype": true
+  },
+  {
+   "name": "MauBI",
+   "site": "CGCGCGCG",
+   "cuts": [
+    [
+     2,
+     6
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Microbacterium aurum RFL2",
+   "prototype": true
+  },
+  {
+   "name": "MbiI",
+   "site": "CCGCTC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Moraxella bovis Fr1-022",
+   "prototype": false
+  },
+  {
+   "name": "MboI",
+   "site": "GATC",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "BNQRVXZ",
+   "organism": "Moraxella bovis ATCC 10900",
+   "prototype": true
+  },
+  {
+   "name": "MboII",
+   "site": "GAAGA",
+   "cuts": [
+    [
+     13,
+     12
+    ]
+   ],
+   "suppliers": "BIJNQRVXZ",
+   "organism": "Moraxella bovis ATCC 10900",
+   "prototype": true
+  },
+  {
+   "name": "McaTI",
+   "site": "GCGCGC",
+   "cuts": [
+    [
+     4,
+     2
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Methylococcus capsulatus str. Bath",
+   "prototype": false
+  },
+  {
+   "name": "McrI",
+   "site": "CGRYCG",
+   "cuts": [
+    [
+     4,
+     2
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Micrococcus cryophilus",
+   "prototype": true
+  },
+  {
+   "name": "MfeI",
+   "site": "CAATTG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IN",
+   "organism": "Mycoplasma fermentans",
+   "prototype": true
+  },
+  {
+   "name": "MhlI",
+   "site": "GDGCHC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Micrococcus halobius SD",
+   "prototype": false
+  },
+  {
+   "name": "MlsI",
+   "site": "TGGCCA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Micrococcus luteus Ng 16-122",
+   "prototype": false
+  },
+  {
+   "name": "MluCI",
+   "site": "AATT",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Micrococcus luteus",
+   "prototype": false
+  },
+  {
+   "name": "MluI",
+   "site": "ACGCGT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BIJNQRSVXZ",
+   "organism": "Micrococcus luteus",
+   "prototype": true
+  },
+  {
+   "name": "Mly113I",
+   "site": "GGCGCC",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Micrococcus lylae 113",
+   "prototype": false
+  },
+  {
+   "name": "MlyI",
+   "site": "GAGTC",
+   "cuts": [
+    [
+     10,
+     10
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Micrococcus lylae",
+   "prototype": false
+  },
+  {
+   "name": "MmeI",
+   "site": "TCCRAC",
+   "cuts": [
+    [
+     26,
+     24
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Methylophilus methylotrophus",
+   "prototype": true
+  },
+  {
+   "name": "MnlI",
+   "site": "CCTC",
+   "cuts": [
+    [
+     11,
+     10
+    ]
+   ],
+   "suppliers": "BINQSVXZ",
+   "organism": "Moraxella nonliquefaciens",
+   "prototype": true
+  },
+  {
+   "name": "Mox20I",
+   "site": "TGGCCA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Microbacterium oxydans 20",
+   "prototype": false
+  },
+  {
+   "name": "Mph1103I",
+   "site": "ATGCAT",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Moraxella phenylpyruvica RFL1103",
+   "prototype": false
+  },
+  {
+   "name": "MreI",
+   "site": "CGCCGGCG",
+   "cuts": [
+    [
+     2,
+     6
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Micromonospora rhodorangea RFL1",
+   "prototype": false
+  },
+  {
+   "name": "MroI",
+   "site": "TCCGGA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Micrococcus roseus",
+   "prototype": false
+  },
+  {
+   "name": "MroNI",
+   "site": "GCCGGC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Micrococcus roseus N",
+   "prototype": false
+  },
+  {
+   "name": "MroXI",
+   "site": "GAANNNNTTC",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Micrococcus roseus XM",
+   "prototype": false
+  },
+  {
+   "name": "MscI",
+   "site": "TGGCCA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Micrococcus species",
+   "prototype": false
+  },
+  {
+   "name": "MseI",
+   "site": "TTAA",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "NVZ",
+   "organism": "Micrococcus species",
+   "prototype": true
+  },
+  {
+   "name": "MslI",
+   "site": "CAYNNNNRTG",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Moraxella osloensis",
+   "prototype": true
+  },
+  {
+   "name": "Msp20I",
+   "site": "TGGCCA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Micrococcus species",
+   "prototype": false
+  },
+  {
+   "name": "MspA1I",
+   "site": "CMGCKG",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "INRVZ",
+   "organism": "Moraxella species A1",
+   "prototype": false
+  },
+  {
+   "name": "MspGI",
+   "site": "GCCGGC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Microbacterium species Gd 4-13",
+   "prototype": false
+  },
+  {
+   "name": "MspI",
+   "site": "CCGG",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "BIJNQRSVXZ",
+   "organism": "Moraxella species ATCC 49670",
+   "prototype": false
+  },
+  {
+   "name": "MspJI",
+   "site": "CNNR",
+   "cuts": [
+    [
+     13,
+     17
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Mycobacterium species JLS",
+   "prototype": true
+  },
+  {
+   "name": "MspR9I",
+   "site": "CCNGG",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Micrococcus species R9",
+   "prototype": false
+  },
+  {
+   "name": "MssI",
+   "site": "GTTTAAAC",
+   "cuts": [
+    [
+     4,
+     4
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Methylobacterium species Dd 5-732",
+   "prototype": false
+  },
+  {
+   "name": "MstI",
+   "site": "TGCGCA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Microcoleus species",
+   "prototype": true
+  },
+  {
+   "name": "MteI",
+   "site": "GCGCNGCGC",
+   "cuts": [
+    [
+     4,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Microbacterium testaceum 17B",
+   "prototype": true
+  },
+  {
+   "name": "MunI",
+   "site": "CAATTG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BZ",
+   "organism": "Mycoplasma species",
+   "prototype": false
+  },
+  {
+   "name": "Mva1269I",
+   "site": "GAATGC",
+   "cuts": [
+    [
+     7,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Micrococcus varians RFL1269",
+   "prototype": false
+  },
+  {
+   "name": "MvaI",
+   "site": "CCWGG",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Micrococcus varians RFL19",
+   "prototype": false
+  },
+  {
+   "name": "MwoI",
+   "site": "GCNNNNNNNGC",
+   "cuts": [
+    [
+     7,
+     4
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Methanobacterium wolfei",
+   "prototype": true
+  },
+  {
+   "name": "NaeI",
+   "site": "GCCGGC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "NRZ",
+   "organism": "Nocardia aerocolonigenes",
+   "prototype": true
+  },
+  {
+   "name": "NarI",
+   "site": "GGCGCC",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "JNQRVX",
+   "organism": "Nocardia argentinensis",
+   "prototype": true
+  },
+  {
+   "name": "NciI",
+   "site": "CCSGG",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "JNRV",
+   "organism": "Neisseria cinerea",
+   "prototype": false
+  },
+  {
+   "name": "NcoI",
+   "site": "CCATGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BJNQRSVXZ",
+   "organism": "Nocardia corallina",
+   "prototype": true
+  },
+  {
+   "name": "NdeI",
+   "site": "CATATG",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "BJNQRSVXZ",
+   "organism": "Neisseria denitrificans",
+   "prototype": true
+  },
+  {
+   "name": "NdeII",
+   "site": "GATC",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "JR",
+   "organism": "Neisseria denitrificans",
+   "prototype": false
+  },
+  {
+   "name": "NgoAVII",
+   "site": "GCCGC",
+   "cuts": [
+    [
+     12,
+     12
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Neisseria gonorrhoeae FA 1090",
+   "prototype": true
+  },
+  {
+   "name": "NgoAVIII",
+   "site": "GACNNNNNTGA",
+   "cuts": [
+    [
+     -12,
+     -14
+    ],
+    [
+     24,
+     22
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Neisseria gonorrhoeae FA 1090",
+   "prototype": true
+  },
+  {
+   "name": "NgoMIV",
+   "site": "GCCGGC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Neisseria gonorrhoeae MS11",
+   "prototype": false
+  },
+  {
+   "name": "NheI",
+   "site": "GCTAGC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BJNQRVXZ",
+   "organism": "Neisseria mucosa",
+   "prototype": true
+  },
+  {
+   "name": "NlaCI",
+   "site": "CATCAC",
+   "cuts": [
+    [
+     25,
+     23
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Neisseria lactamica 020-06",
+   "prototype": true
+  },
+  {
+   "name": "NlaIII",
+   "site": "CATG",
+   "cuts": [
+    [
+     4,
+     0
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Neisseria lactamica",
+   "prototype": true
+  },
+  {
+   "name": "NlaIV",
+   "site": "GGNNCC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "NVZ",
+   "organism": "Neisseria lactamica",
+   "prototype": true
+  },
+  {
+   "name": "Nli3877I",
+   "site": "CYCGRG",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Nostoc linckia",
+   "prototype": false
+  },
+  {
+   "name": "NmeA6CIII",
+   "site": "GCCGAC",
+   "cuts": [
+    [
+     27,
+     25
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Neisseria meningitidis Z2491",
+   "prototype": true
+  },
+  {
+   "name": "NmeAIII",
+   "site": "GCCGAG",
+   "cuts": [
+    [
+     27,
+     25
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Neisseria meningitidis Z2491",
+   "prototype": true
+  },
+  {
+   "name": "NmeDI",
+   "site": "RCCGGY",
+   "cuts": [
+    [
+     -12,
+     -7
+    ],
+    [
+     13,
+     18
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Neisseria meningitidis 2120",
+   "prototype": false
+  },
+  {
+   "name": "NmuCI",
+   "site": "GTSAC",
+   "cuts": [
+    [
+     0,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Neisseria mucosa C9-2",
+   "prototype": false
+  },
+  {
+   "name": "NotI",
+   "site": "GCGGCCGC",
+   "cuts": [
+    [
+     2,
+     6
+    ]
+   ],
+   "suppliers": "BJNQRSVXZ",
+   "organism": "Nocardia otitidis-caviarum",
+   "prototype": true
+  },
+  {
+   "name": "NruI",
+   "site": "TCGCGA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IJNQRSVXZ",
+   "organism": "Nocardia rubra ATCC 15906",
+   "prototype": true
+  },
+  {
+   "name": "NsbI",
+   "site": "TGCGCA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Neisseria subflava Va-1",
+   "prototype": false
+  },
+  {
+   "name": "NsiI",
+   "site": "ATGCAT",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "JNQRSVX",
+   "organism": "Neisseria sicca",
+   "prototype": false
+  },
+  {
+   "name": "NspBII",
+   "site": "CMGCKG",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Nostoc species",
+   "prototype": true
+  },
+  {
+   "name": "NspI",
+   "site": "RCATGY",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Nostoc species C",
+   "prototype": true
+  },
+  {
+   "name": "NspV",
+   "site": "TTCGAA",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "J",
+   "organism": "Nostoc species C",
+   "prototype": false
+  },
+  {
+   "name": "OliI",
+   "site": "CACNNNNGTG",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Oceanospirillum linum 4-5D",
+   "prototype": true
+  },
+  {
+   "name": "PabI",
+   "site": "GTAC",
+   "cuts": [
+    [
+     3,
+     1
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Pyrococcus abyssi",
+   "prototype": false
+  },
+  {
+   "name": "PacI",
+   "site": "TTAATTAA",
+   "cuts": [
+    [
+     5,
+     3
+    ]
+   ],
+   "suppliers": "BNS",
+   "organism": "Pseudomonas alcaligenes",
+   "prototype": true
+  },
+  {
+   "name": "PaeI",
+   "site": "GCATGC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Pseudomonas aeruginosa",
+   "prototype": false
+  },
+  {
+   "name": "PaeR7I",
+   "site": "CTCGAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NVZ",
+   "organism": "Pseudomonas aeruginosa",
+   "prototype": false
+  },
+  {
+   "name": "PagI",
+   "site": "TCATGA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Pseudomonas alcaligenes Sau 14-027",
+   "prototype": false
+  },
+  {
+   "name": "PalAI",
+   "site": "GGCGCGCC",
+   "cuts": [
+    [
+     2,
+     6
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Pseudomonas alcaligenes BS17",
+   "prototype": false
+  },
+  {
+   "name": "PaqCI",
+   "site": "CACCTGC",
+   "cuts": [
+    [
+     11,
+     15
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Paucibacter aquatile CR182",
+   "prototype": false
+  },
+  {
+   "name": "PasI",
+   "site": "CCCWGGG",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Pseudomonas anguilliseptica RFL1",
+   "prototype": true
+  },
+  {
+   "name": "PauI",
+   "site": "GCGCGC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Paracoccus alcaliphilus ZVK3-3",
+   "prototype": false
+  },
+  {
+   "name": "PceI",
+   "site": "AGGCCT",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Planococcus citreus 55",
+   "prototype": false
+  },
+  {
+   "name": "PciI",
+   "site": "ACATGT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IN",
+   "organism": "Planococcus citreus SE-F45",
+   "prototype": false
+  },
+  {
+   "name": "PciSI",
+   "site": "GCTCTTC",
+   "cuts": [
+    [
+     8,
+     11
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Planococcus citreus S",
+   "prototype": false
+  },
+  {
+   "name": "PcsI",
+   "site": "WCGNNNNNNNCGW",
+   "cuts": [
+    [
+     7,
+     6
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Paracoccus carotinifaciens 3K",
+   "prototype": true
+  },
+  {
+   "name": "PctI",
+   "site": "GAATGC",
+   "cuts": [
+    [
+     7,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Planococcus citreus SM",
+   "prototype": false
+  },
+  {
+   "name": "PdiI",
+   "site": "GCCGGC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Pseudomonas diminuta Mck 33-321",
+   "prototype": false
+  },
+  {
+   "name": "PdmI",
+   "site": "GAANNNNTTC",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Pseudomonas diminuta Auk 5-324",
+   "prototype": false
+  },
+  {
+   "name": "PecI",
+   "site": "TTATAA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Paracoccus species 12",
+   "prototype": false
+  },
+  {
+   "name": "PfeI",
+   "site": "GAWTC",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Psychrobacter faecalis RFL1",
+   "prototype": false
+  },
+  {
+   "name": "Pfl23II",
+   "site": "CGTACG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Pseudomonas fluorescens RFL23",
+   "prototype": false
+  },
+  {
+   "name": "Pfl8569I",
+   "site": "GCNNGC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Pseudomonas fluorescens strain DSM8569",
+   "prototype": true
+  },
+  {
+   "name": "PflFI",
+   "site": "GACNNNGTC",
+   "cuts": [
+    [
+     4,
+     5
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Pseudomonas fluorescens biotype F",
+   "prototype": false
+  },
+  {
+   "name": "PflMI",
+   "site": "CCANNNNNTGG",
+   "cuts": [
+    [
+     7,
+     4
+    ]
+   ],
+   "suppliers": "NVZ",
+   "organism": "Pseudomonas fluorescens",
+   "prototype": true
+  },
+  {
+   "name": "PfoI",
+   "site": "TCCNGGA",
+   "cuts": [
+    [
+     1,
+     6
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Pseudomonas fluorescens biovar 126",
+   "prototype": true
+  },
+  {
+   "name": "PinAI",
+   "site": "ACCGGT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "QVX",
+   "organism": "Pseudomonas inequalis",
+   "prototype": false
+  },
+  {
+   "name": "PkrI",
+   "site": "GCNGC",
+   "cuts": [
+    [
+     3,
+     2
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Planomicrobium koreense 78k",
+   "prototype": false
+  },
+  {
+   "name": "PlaDI",
+   "site": "CATCAG",
+   "cuts": [
+    [
+     27,
+     25
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Parvibaculum lavamentivorans DS-1",
+   "prototype": false
+  },
+  {
+   "name": "Ple19I",
+   "site": "CGATCG",
+   "cuts": [
+    [
+     4,
+     2
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Pseudomonas lemoignei 19",
+   "prototype": false
+  },
+  {
+   "name": "PleI",
+   "site": "GAGTC",
+   "cuts": [
+    [
+     9,
+     10
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Pseudomonas lemoignei",
+   "prototype": true
+  },
+  {
+   "name": "PluTI",
+   "site": "GGCGCC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Photorhabdus luminescens",
+   "prototype": false
+  },
+  {
+   "name": "PmaCI",
+   "site": "CACGTG",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Pseudomonas maltophilia CB50P",
+   "prototype": true
+  },
+  {
+   "name": "PmeI",
+   "site": "GTTTAAAC",
+   "cuts": [
+    [
+     4,
+     4
+    ]
+   ],
+   "suppliers": "NS",
+   "organism": "Pseudomonas mendocina",
+   "prototype": true
+  },
+  {
+   "name": "PmlI",
+   "site": "CACGTG",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Pseudomonas maltophilia",
+   "prototype": false
+  },
+  {
+   "name": "PpiI",
+   "site": "GAACNNNNNCTC",
+   "cuts": [
+    [
+     -7,
+     -12
+    ],
+    [
+     25,
+     20
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Pseudomonas putida Jo 4-731",
+   "prototype": true
+  },
+  {
+   "name": "PpsI",
+   "site": "GAGTC",
+   "cuts": [
+    [
+     9,
+     10
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Pseudomonas pseudoalcaligenes PL",
+   "prototype": false
+  },
+  {
+   "name": "Ppu10I",
+   "site": "ATGCAT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Pseudomonas putida RFL10",
+   "prototype": false
+  },
+  {
+   "name": "Ppu21I",
+   "site": "YACGTR",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Pseudomonas putida RFL21",
+   "prototype": false
+  },
+  {
+   "name": "PpuMI",
+   "site": "RGGWCCY",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Pseudomonas putida M",
+   "prototype": true
+  },
+  {
+   "name": "PscI",
+   "site": "ACATGT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Paracoccus species RFL1",
+   "prototype": false
+  },
+  {
+   "name": "Pse31I",
+   "site": "GGTCTC",
+   "cuts": [
+    [
+     7,
+     11
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Peribacillus species 31",
+   "prototype": false
+  },
+  {
+   "name": "PshAI",
+   "site": "GACNNNNGTC",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Plesiomonas shigelloides 319-73",
+   "prototype": true
+  },
+  {
+   "name": "PsiI",
+   "site": "TTATAA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IN",
+   "organism": "Pseudomonas species SE-G49",
+   "prototype": true
+  },
+  {
+   "name": "Psp03I",
+   "site": "GGWCC",
+   "cuts": [
+    [
+     4,
+     1
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Phormidium species",
+   "prototype": false
+  },
+  {
+   "name": "Psp124BI",
+   "site": "GAGCTC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Pseudomonas species 124B",
+   "prototype": false
+  },
+  {
+   "name": "Psp1406I",
+   "site": "AACGTT",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Pseudomonas pseudoalcaligenes RFL1406",
+   "prototype": false
+  },
+  {
+   "name": "Psp5II",
+   "site": "RGGWCCY",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Pseudomonas species RFL5",
+   "prototype": false
+  },
+  {
+   "name": "Psp6I",
+   "site": "CCWGG",
+   "cuts": [
+    [
+     0,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Pseudomonas species B6",
+   "prototype": false
+  },
+  {
+   "name": "PspCI",
+   "site": "CACGTG",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Pseudomonas species C",
+   "prototype": false
+  },
+  {
+   "name": "PspEI",
+   "site": "GGTNACC",
+   "cuts": [
+    [
+     1,
+     6
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Pseudomonas species E",
+   "prototype": false
+  },
+  {
+   "name": "PspGI",
+   "site": "CCWGG",
+   "cuts": [
+    [
+     0,
+     5
+    ]
+   ],
+   "suppliers": "NSZ",
+   "organism": "Pyrococcus species G1H",
+   "prototype": false
+  },
+  {
+   "name": "PspLI",
+   "site": "CGTACG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Pseudomonas species L",
+   "prototype": false
+  },
+  {
+   "name": "PspN4I",
+   "site": "GGNNCC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Pseudomonas species N4",
+   "prototype": false
+  },
+  {
+   "name": "PspOMI",
+   "site": "GGGCCC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "INV",
+   "organism": "Pseudomonas species OM2164",
+   "prototype": false
+  },
+  {
+   "name": "PspOMII",
+   "site": "CGCCCAR",
+   "cuts": [
+    [
+     27,
+     25
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Pseudomonas species OM2164",
+   "prototype": true
+  },
+  {
+   "name": "PspPPI",
+   "site": "RGGWCCY",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Pseudomonas species PP",
+   "prototype": false
+  },
+  {
+   "name": "PspPRI",
+   "site": "CCYCAG",
+   "cuts": [
+    [
+     21,
+     19
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Psychrobacter species PRwf-1",
+   "prototype": true
+  },
+  {
+   "name": "PspXI",
+   "site": "VCTCGAGB",
+   "cuts": [
+    [
+     2,
+     6
+    ]
+   ],
+   "suppliers": "IN",
+   "organism": "Pseudomonas species A1-1",
+   "prototype": true
+  },
+  {
+   "name": "PsrI",
+   "site": "GAACNNNNNNTAC",
+   "cuts": [
+    [
+     -7,
+     -12
+    ],
+    [
+     25,
+     20
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Pseudomonas stutzeri N2",
+   "prototype": true
+  },
+  {
+   "name": "PssI",
+   "site": "RGGNCCY",
+   "cuts": [
+    [
+     5,
+     2
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Pseudomonas species",
+   "prototype": false
+  },
+  {
+   "name": "PstI",
+   "site": "CTGCAG",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "BIJNQRSVXZ",
+   "organism": "Providencia stuartii 164",
+   "prototype": true
+  },
+  {
+   "name": "PstNI",
+   "site": "CAGNNNCTG",
+   "cuts": [
+    [
+     6,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Pseudomonas stutzeri 217",
+   "prototype": false
+  },
+  {
+   "name": "PsuI",
+   "site": "RGATCY",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Pseudomonas stutzeri Mck 28-pH52",
+   "prototype": false
+  },
+  {
+   "name": "PsyI",
+   "site": "GACNNNGTC",
+   "cuts": [
+    [
+     4,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Pseudomonas syringae Lki 1-pH124",
+   "prototype": false
+  },
+  {
+   "name": "PvuI",
+   "site": "CGATCG",
+   "cuts": [
+    [
+     4,
+     2
+    ]
+   ],
+   "suppliers": "BNQRXZ",
+   "organism": "Proteus vulgaris",
+   "prototype": true
+  },
+  {
+   "name": "PvuII",
+   "site": "CAGCTG",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "BIJNQRSVXZ",
+   "organism": "Proteus vulgaris",
+   "prototype": true
+  },
+  {
+   "name": "RceI",
+   "site": "CATCGAC",
+   "cuts": [
+    [
+     27,
+     25
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Rhodospirillum centenum SW",
+   "prototype": true
+  },
+  {
+   "name": "RdeGBII",
+   "site": "ACCCAG",
+   "cuts": [
+    [
+     26,
+     24
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Rothia dentocariosa",
+   "prototype": true
+  },
+  {
+   "name": "RdeGBIII",
+   "site": "TGRYCA",
+   "cuts": [
+    [
+     -9,
+     -11
+    ],
+    [
+     17,
+     15
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Rothia dentocariosa",
+   "prototype": true
+  },
+  {
+   "name": "RgaI",
+   "site": "GCGATCGC",
+   "cuts": [
+    [
+     5,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Rhizobium galegae",
+   "prototype": false
+  },
+  {
+   "name": "RigI",
+   "site": "GGCCGGCC",
+   "cuts": [
+    [
+     6,
+     2
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Rhizobium yangligense",
+   "prototype": false
+  },
+  {
+   "name": "RlaII",
+   "site": "ACACAG",
+   "cuts": [
+    [
+     26,
+     24
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Ruminococcus lactaris ATCC 29176",
+   "prototype": true
+  },
+  {
+   "name": "RleAI",
+   "site": "CCCACA",
+   "cuts": [
+    [
+     18,
+     15
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Rhizobium leguminosarum",
+   "prototype": true
+  },
+  {
+   "name": "RpaB5I",
+   "site": "CGRGGAC",
+   "cuts": [
+    [
+     27,
+     25
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Rhodopseudomonas palustris BisB5",
+   "prototype": true
+  },
+  {
+   "name": "RpaBI",
+   "site": "CCCGCAG",
+   "cuts": [
+    [
+     27,
+     25
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Rhodopseudomonas palustris BisB18",
+   "prototype": true
+  },
+  {
+   "name": "RpaI",
+   "site": "GTYGGAG",
+   "cuts": [
+    [
+     18,
+     16
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Rhodopseudomonas palustris CGA009",
+   "prototype": true
+  },
+  {
+   "name": "RsaI",
+   "site": "GTAC",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "BIJNQRVXZ",
+   "organism": "Rhodopseudomonas sphaeroides",
+   "prototype": true
+  },
+  {
+   "name": "RsaNI",
+   "site": "GTAC",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Rhodopseudomonas sphaeroides N",
+   "prototype": false
+  },
+  {
+   "name": "RseI",
+   "site": "CAYNNNNRTG",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Riemerella species RFL1",
+   "prototype": false
+  },
+  {
+   "name": "Rsr2I",
+   "site": "CGGWCCG",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Rhodobacter sphaeroides SE-I2",
+   "prototype": false
+  },
+  {
+   "name": "RsrII",
+   "site": "CGGWCCG",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "NQX",
+   "organism": "Rhodobacter sphaeroides strain 630",
+   "prototype": true
+  },
+  {
+   "name": "SacI",
+   "site": "GAGCTC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "BJNQRSVXZ",
+   "organism": "Streptomyces achromogenes",
+   "prototype": true
+  },
+  {
+   "name": "SacII",
+   "site": "CCGCGG",
+   "cuts": [
+    [
+     4,
+     2
+    ]
+   ],
+   "suppliers": "JQRSVXZ",
+   "organism": "Streptomyces achromogenes",
+   "prototype": true
+  },
+  {
+   "name": "SalI",
+   "site": "GTCGAC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BIJNQRSVXZ",
+   "organism": "Streptomyces albus G",
+   "prototype": true
+  },
+  {
+   "name": "SanDI",
+   "site": "GGGWCCC",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Streptomyces species",
+   "prototype": true
+  },
+  {
+   "name": "SapI",
+   "site": "GCTCTTC",
+   "cuts": [
+    [
+     8,
+     11
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Saccharopolyspora species",
+   "prototype": true
+  },
+  {
+   "name": "SatI",
+   "site": "GCNGC",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Staphylococcus arlettae RFL 832",
+   "prototype": false
+  },
+  {
+   "name": "Sau3AI",
+   "site": "GATC",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "JNRVX",
+   "organism": "Staphylococcus aureus 3A",
+   "prototype": false
+  },
+  {
+   "name": "Sau96I",
+   "site": "GGNCC",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "JNVZ",
+   "organism": "Staphylococcus aureus PS96",
+   "prototype": false
+  },
+  {
+   "name": "SauI",
+   "site": "CCTNAGG",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Streptomyces aureofaciens IKA 18/4",
+   "prototype": true
+  },
+  {
+   "name": "SbfI",
+   "site": "CCTGCAGG",
+   "cuts": [
+    [
+     6,
+     2
+    ]
+   ],
+   "suppliers": "INSVZ",
+   "organism": "Streptomyces species Bf-61",
+   "prototype": false
+  },
+  {
+   "name": "ScaI",
+   "site": "AGTACT",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "BJNQRVXZ",
+   "organism": "Streptomyces caespitosus",
+   "prototype": true
+  },
+  {
+   "name": "SchI",
+   "site": "GAGTC",
+   "cuts": [
+    [
+     10,
+     10
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Staphylococcus cohnii Lki 19-320",
+   "prototype": false
+  },
+  {
+   "name": "SciI",
+   "site": "CTCGAG",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Streptoverticillium cinnamoneum",
+   "prototype": false
+  },
+  {
+   "name": "ScrFI",
+   "site": "CCNGG",
+   "cuts": [
+    [
+     2,
+     3
+    ]
+   ],
+   "suppliers": "JNVX",
+   "organism": "Streptococcus cremoris F",
+   "prototype": true
+  },
+  {
+   "name": "SdaI",
+   "site": "CCTGCAGG",
+   "cuts": [
+    [
+     6,
+     2
+    ]
+   ],
+   "suppliers": "BVZ",
+   "organism": "Streptomyces diastaticus Ng7-324",
+   "prototype": false
+  },
+  {
+   "name": "SdeAI",
+   "site": "CAGRAG",
+   "cuts": [
+    [
+     27,
+     25
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Sulfurimonas denitrificans DSM 1251",
+   "prototype": true
+  },
+  {
+   "name": "SdeOSI",
+   "site": "GACNNNNRTGA",
+   "cuts": [
+    [
+     -11,
+     -13
+    ],
+    [
+     23,
+     21
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Shewanella denitrificans OS217",
+   "prototype": true
+  },
+  {
+   "name": "SduI",
+   "site": "GDGCHC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Streptococcus durans RFL3",
+   "prototype": true
+  },
+  {
+   "name": "SecI",
+   "site": "CCNNGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Synechocystis species 6701",
+   "prototype": true
+  },
+  {
+   "name": "SelI",
+   "site": "CGCG",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Synechococcus elongatus",
+   "prototype": false
+  },
+  {
+   "name": "SetI",
+   "site": "ASST",
+   "cuts": [
+    [
+     4,
+     0
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Streptomyces werraensis",
+   "prototype": true
+  },
+  {
+   "name": "SexAI",
+   "site": "ACCWGGT",
+   "cuts": [
+    [
+     1,
+     6
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Streptomyces exfoliatus",
+   "prototype": true
+  },
+  {
+   "name": "SfaAI",
+   "site": "GCGATCGC",
+   "cuts": [
+    [
+     5,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Sphingomonas faenia RFL1",
+   "prototype": false
+  },
+  {
+   "name": "SfaNI",
+   "site": "GCATC",
+   "cuts": [
+    [
+     10,
+     14
+    ]
+   ],
+   "suppliers": "INV",
+   "organism": "Streptococcus faecalis ND547",
+   "prototype": true
+  },
+  {
+   "name": "SfcI",
+   "site": "CTRYAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Streptococcus faecium",
+   "prototype": false
+  },
+  {
+   "name": "SfeI",
+   "site": "CTRYAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Streptococcus faecalis",
+   "prototype": true
+  },
+  {
+   "name": "SfiI",
+   "site": "GGCCNNNNNGGCC",
+   "cuts": [
+    [
+     8,
+     5
+    ]
+   ],
+   "suppliers": "BIJNQRSVXZ",
+   "organism": "Streptomyces fimbriatus",
+   "prototype": true
+  },
+  {
+   "name": "SfoI",
+   "site": "GGCGCC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "NV",
+   "organism": "Serratia fonticola",
+   "prototype": false
+  },
+  {
+   "name": "Sfr274I",
+   "site": "CTCGAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Streptomyces fradiae 274",
+   "prototype": false
+  },
+  {
+   "name": "Sfr303I",
+   "site": "CCGCGG",
+   "cuts": [
+    [
+     4,
+     2
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Streptomyces fradiae 303",
+   "prototype": false
+  },
+  {
+   "name": "SfuI",
+   "site": "TTCGAA",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Streptomyces fulvissimus",
+   "prototype": false
+  },
+  {
+   "name": "SgeI",
+   "site": "CNNG",
+   "cuts": [
+    [
+     13,
+     17
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Streptomyces griseoflavus RFL11",
+   "prototype": true
+  },
+  {
+   "name": "SgfI",
+   "site": "GCGATCGC",
+   "cuts": [
+    [
+     5,
+     3
+    ]
+   ],
+   "suppliers": "R",
+   "organism": "Streptomyces griseoruber",
+   "prototype": true
+  },
+  {
+   "name": "SgrAI",
+   "site": "CRCCGGYG",
+   "cuts": [
+    [
+     2,
+     6
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Streptomyces griseus",
+   "prototype": true
+  },
+  {
+   "name": "SgrDI",
+   "site": "CGTCGACG",
+   "cuts": [
+    [
+     2,
+     6
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Streptomyces griseus RFL6",
+   "prototype": true
+  },
+  {
+   "name": "SgrTI",
+   "site": "CCDS",
+   "cuts": [
+    [
+     14,
+     18
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Streptomyces griseoflavus Tu4000",
+   "prototype": true
+  },
+  {
+   "name": "SgsI",
+   "site": "GGCGCGCC",
+   "cuts": [
+    [
+     2,
+     6
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Streptomyces griseus RFL5",
+   "prototype": false
+  },
+  {
+   "name": "SimI",
+   "site": "GGGTC",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Staphylococcus intermedius 6H",
+   "prototype": true
+  },
+  {
+   "name": "SinI",
+   "site": "GGWCC",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "R",
+   "organism": "Salmonella infantis",
+   "prototype": false
+  },
+  {
+   "name": "SmaI",
+   "site": "CCCGGG",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "BIJNQRSVXZ",
+   "organism": "Serratia marcescens Sb",
+   "prototype": true
+  },
+  {
+   "name": "SmiI",
+   "site": "ATTTAAAT",
+   "cuts": [
+    [
+     4,
+     4
+    ]
+   ],
+   "suppliers": "BIV",
+   "organism": "Streptococcus milleri S",
+   "prototype": false
+  },
+  {
+   "name": "SmiMI",
+   "site": "CAYNNNNRTG",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Sphingobacterium mizutae M",
+   "prototype": false
+  },
+  {
+   "name": "SmlI",
+   "site": "CTYRAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Stenotrophomonas maltophilia",
+   "prototype": true
+  },
+  {
+   "name": "SmoI",
+   "site": "CTYRAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Stenotrophomonas maltophilia RFL1",
+   "prototype": false
+  },
+  {
+   "name": "SnaBI",
+   "site": "TACGTA",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "NRZ",
+   "organism": "Sphaerotilus natans",
+   "prototype": true
+  },
+  {
+   "name": "SpeI",
+   "site": "ACTAGT",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "JNQRVXZ",
+   "organism": "Sphaerotilus natans",
+   "prototype": true
+  },
+  {
+   "name": "SphI",
+   "site": "GCATGC",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "IJNQRSVXZ",
+   "organism": "Streptomyces phaeochromogenes",
+   "prototype": true
+  },
+  {
+   "name": "SplI",
+   "site": "CGTACG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Spirulina platensis",
+   "prototype": true
+  },
+  {
+   "name": "SrfI",
+   "site": "GCCCGGGC",
+   "cuts": [
+    [
+     4,
+     4
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Streptomyces species Srf",
+   "prototype": true
+  },
+  {
+   "name": "Sse232I",
+   "site": "CGCCGGCG",
+   "cuts": [
+    [
+     2,
+     6
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Streptomyces species RH232",
+   "prototype": true
+  },
+  {
+   "name": "Sse8387I",
+   "site": "CCTGCAGG",
+   "cuts": [
+    [
+     6,
+     2
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Streptomyces species 8387",
+   "prototype": true
+  },
+  {
+   "name": "Sse8647I",
+   "site": "AGGWCCT",
+   "cuts": [
+    [
+     2,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Streptomyces species",
+   "prototype": true
+  },
+  {
+   "name": "Sse9I",
+   "site": "AATT",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "IVZ",
+   "organism": "Sporosarcina species 9",
+   "prototype": false
+  },
+  {
+   "name": "SsiI",
+   "site": "CCGC",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Staphylococcus sciuri RFL1",
+   "prototype": false
+  },
+  {
+   "name": "SspD5I",
+   "site": "GGTGA",
+   "cuts": [
+    [
+     13,
+     13
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Staphylococcus species D5",
+   "prototype": false
+  },
+  {
+   "name": "SspDI",
+   "site": "GGCGCC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Sphingomonas species RFL1",
+   "prototype": false
+  },
+  {
+   "name": "SspI",
+   "site": "AATATT",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "BIJNQRSVXZ",
+   "organism": "Sphaerotilus species",
+   "prototype": true
+  },
+  {
+   "name": "SspMI",
+   "site": "CTAG",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Sporosarcina species M",
+   "prototype": false
+  },
+  {
+   "name": "SstE37I",
+   "site": "CGAAGAC",
+   "cuts": [
+    [
+     27,
+     25
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Sagittula stellata E-37",
+   "prototype": true
+  },
+  {
+   "name": "Sth132I",
+   "site": "CCCG",
+   "cuts": [
+    [
+     8,
+     12
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Streptococcus thermophilus",
+   "prototype": true
+  },
+  {
+   "name": "Sth302II",
+   "site": "CCGG",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Streptococcus thermophilus CNRZ302",
+   "prototype": false
+  },
+  {
+   "name": "StsI",
+   "site": "GGATG",
+   "cuts": [
+    [
+     15,
+     19
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Streptococcus sanguis 54",
+   "prototype": false
+  },
+  {
+   "name": "StuI",
+   "site": "AGGCCT",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "JNQRSXZ",
+   "organism": "Streptomyces tubercidicus",
+   "prototype": true
+  },
+  {
+   "name": "StyD4I",
+   "site": "CCNGG",
+   "cuts": [
+    [
+     0,
+     5
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Salmonella typhi D4",
+   "prototype": false
+  },
+  {
+   "name": "StyI",
+   "site": "CCWWGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "JNR",
+   "organism": "Salmonella typhi 27",
+   "prototype": true
+  },
+  {
+   "name": "SwaI",
+   "site": "ATTTAAAT",
+   "cuts": [
+    [
+     4,
+     4
+    ]
+   ],
+   "suppliers": "JNZ",
+   "organism": "Staphylococcus warneri",
+   "prototype": true
+  },
+  {
+   "name": "TaaI",
+   "site": "ACNGT",
+   "cuts": [
+    [
+     3,
+     2
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Thermus aquaticus Vn 4-311",
+   "prototype": false
+  },
+  {
+   "name": "TagI",
+   "site": "ACGT",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Thermocrispum agreste",
+   "prototype": true
+  },
+  {
+   "name": "TaiI",
+   "site": "ACGT",
+   "cuts": [
+    [
+     4,
+     0
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Thermus aquaticus cs1-331",
+   "prototype": false
+  },
+  {
+   "name": "TaqI",
+   "site": "TCGA",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "BIJNQRVXZ",
+   "organism": "Thermus aquaticus YTI",
+   "prototype": true
+  },
+  {
+   "name": "TaqII",
+   "site": "GACCGA",
+   "cuts": [
+    [
+     17,
+     15
+    ]
+   ],
+   "suppliers": "QX",
+   "organism": "Thermus aquaticus YTI",
+   "prototype": true
+  },
+  {
+   "name": "TaqIII",
+   "site": "CACCCA",
+   "cuts": [
+    [
+     17,
+     15
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Thermus aquaticus YTI",
+   "prototype": true
+  },
+  {
+   "name": "TasI",
+   "site": "AATT",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Thermus aquaticus Vn 4-211",
+   "prototype": false
+  },
+  {
+   "name": "TatI",
+   "site": "WGTACW",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Thermus aquaticus CBA1-331",
+   "prototype": true
+  },
+  {
+   "name": "TauI",
+   "site": "GCSGC",
+   "cuts": [
+    [
+     4,
+     1
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Thermus aquaticus Ma2 3-1",
+   "prototype": true
+  },
+  {
+   "name": "TfiI",
+   "site": "GAWTC",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Thermus filiformis",
+   "prototype": true
+  },
+  {
+   "name": "TkoI",
+   "site": "GTGAAG",
+   "cuts": [
+    [
+     26,
+     24
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Thermococcus kodakaraensis KOD1",
+   "prototype": false
+  },
+  {
+   "name": "TkoII",
+   "site": "TTCAAG",
+   "cuts": [
+    [
+     16,
+     14
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Thermococcus kodakaraensis KOD1",
+   "prototype": true
+  },
+  {
+   "name": "Tru1I",
+   "site": "TTAA",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Thermus ruber RFL1",
+   "prototype": false
+  },
+  {
+   "name": "Tru9I",
+   "site": "TTAA",
+   "cuts": [
+    [
+     1,
+     3
+    ]
+   ],
+   "suppliers": "IRV",
+   "organism": "Thermus ruber 9",
+   "prototype": false
+  },
+  {
+   "name": "TscAI",
+   "site": "CASTG",
+   "cuts": [
+    [
+     7,
+     -2
+    ]
+   ],
+   "suppliers": "B",
+   "organism": "Thermus scotoductus RFL5",
+   "prototype": false
+  },
+  {
+   "name": "TseFI",
+   "site": "GTSAC",
+   "cuts": [
+    [
+     0,
+     5
+    ]
+   ],
+   "suppliers": "I",
+   "organism": "Thermus species F35",
+   "prototype": false
+  },
+  {
+   "name": "TseI",
+   "site": "GCWGC",
+   "cuts": [
+    [
+     1,
+     4
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Thermus species 93170",
+   "prototype": true
+  },
+  {
+   "name": "TsoI",
+   "site": "TARCCA",
+   "cuts": [
+    [
+     17,
+     15
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Thermus scotoductus",
+   "prototype": true
+  },
+  {
+   "name": "Tsp45I",
+   "site": "GTSAC",
+   "cuts": [
+    [
+     0,
+     5
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Thermus species strain YS45",
+   "prototype": true
+  },
+  {
+   "name": "Tsp4CI",
+   "site": "ACNGT",
+   "cuts": [
+    [
+     3,
+     2
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Thermus species 4C",
+   "prototype": true
+  },
+  {
+   "name": "TspDTI",
+   "site": "ATGAA",
+   "cuts": [
+    [
+     16,
+     14
+    ]
+   ],
+   "suppliers": "QX",
+   "organism": "Thermus species DT",
+   "prototype": true
+  },
+  {
+   "name": "TspEI",
+   "site": "AATT",
+   "cuts": [
+    [
+     0,
+     4
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Thermus species strain 1E",
+   "prototype": true
+  },
+  {
+   "name": "TspGWI",
+   "site": "ACGGA",
+   "cuts": [
+    [
+     16,
+     14
+    ]
+   ],
+   "suppliers": "QX",
+   "organism": "Thermus species GW",
+   "prototype": true
+  },
+  {
+   "name": "TspMI",
+   "site": "CCCGGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Thermophilic strain M",
+   "prototype": false
+  },
+  {
+   "name": "TspRI",
+   "site": "CASTG",
+   "cuts": [
+    [
+     7,
+     -2
+    ]
+   ],
+   "suppliers": "N",
+   "organism": "Thermus species strain R",
+   "prototype": true
+  },
+  {
+   "name": "TstI",
+   "site": "CACNNNNNNTCC",
+   "cuts": [
+    [
+     -8,
+     -13
+    ],
+    [
+     24,
+     19
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Thermus scotoductus RFL1",
+   "prototype": true
+  },
+  {
+   "name": "Tth111I",
+   "site": "GACNNNGTC",
+   "cuts": [
+    [
+     4,
+     5
+    ]
+   ],
+   "suppliers": "INQRVXZ",
+   "organism": "Thermus thermophilus strain 111",
+   "prototype": true
+  },
+  {
+   "name": "Tth111II",
+   "site": "CAARCA",
+   "cuts": [
+    [
+     17,
+     15
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Thermus thermophilus strain 111",
+   "prototype": true
+  },
+  {
+   "name": "UcoMSI",
+   "site": "GAGCTC",
+   "cuts": [
+    [
+     -7,
+     -5
+    ],
+    [
+     11,
+     13
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Unknown contaminant",
+   "prototype": false
+  },
+  {
+   "name": "UnbI",
+   "site": "GGNCC",
+   "cuts": [
+    [
+     0,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Unidentified bacterium strain #8",
+   "prototype": false
+  },
+  {
+   "name": "UpaP162I",
+   "site": "CATG",
+   "cuts": [
+    [
+     2,
+     2
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Ureaplasma parvum serovar 3 OMC-P162",
+   "prototype": false
+  },
+  {
+   "name": "Van91I",
+   "site": "CCANNNNNTGG",
+   "cuts": [
+    [
+     7,
+     4
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Vibrio anguillarum RFL91",
+   "prototype": false
+  },
+  {
+   "name": "Vha464I",
+   "site": "CTTAAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Vibrio harveyi 464",
+   "prototype": false
+  },
+  {
+   "name": "VneI",
+   "site": "GTGCAC",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Vibrio nereis 18",
+   "prototype": false
+  },
+  {
+   "name": "VpaK11AI",
+   "site": "GGWCC",
+   "cuts": [
+    [
+     0,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Vibrio parahaemolyticus 1743",
+   "prototype": false
+  },
+  {
+   "name": "VspI",
+   "site": "ATTAAT",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "BIRV",
+   "organism": "Vibrio species 343",
+   "prototype": true
+  },
+  {
+   "name": "WviI",
+   "site": "CACRAG",
+   "cuts": [
+    [
+     27,
+     25
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Weeksella virosa",
+   "prototype": true
+  },
+  {
+   "name": "XagI",
+   "site": "CCTNNNNNAGG",
+   "cuts": [
+    [
+     5,
+     6
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Xanthobacter agilis Vs 18-132",
+   "prototype": false
+  },
+  {
+   "name": "XapI",
+   "site": "RAATTY",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Xanthomonas ampelina Slo51-021",
+   "prototype": false
+  },
+  {
+   "name": "XbaI",
+   "site": "TCTAGA",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BIJMNQRSVXZ",
+   "organism": "Xanthomonas badrii",
+   "prototype": true
+  },
+  {
+   "name": "XceI",
+   "site": "RCATGY",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Xanthomonas campestris Ast 40-024",
+   "prototype": false
+  },
+  {
+   "name": "XcmI",
+   "site": "CCANNNNNNNNNTGG",
+   "cuts": [
+    [
+     8,
+     7
+    ]
+   ],
+   "suppliers": "NZ",
+   "organism": "Xanthomonas campestris",
+   "prototype": true
+  },
+  {
+   "name": "XhoI",
+   "site": "CTCGAG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BJNQRVXZ",
+   "organism": "Xanthomonas holcicola",
+   "prototype": true
+  },
+  {
+   "name": "XhoII",
+   "site": "RGATCY",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "RV",
+   "organism": "Xanthomonas holcicola",
+   "prototype": true
+  },
+  {
+   "name": "XmaCI",
+   "site": "CCCGGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Xanthomonas malvacearum strain C",
+   "prototype": false
+  },
+  {
+   "name": "XmaI",
+   "site": "CCCGGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "INRVZ",
+   "organism": "Xanthomonas malvacearum",
+   "prototype": false
+  },
+  {
+   "name": "XmaIII",
+   "site": "CGGCCG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Xanthomonas malvacearum",
+   "prototype": true
+  },
+  {
+   "name": "XmaJI",
+   "site": "CCTAGG",
+   "cuts": [
+    [
+     1,
+     5
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Xanthomonas maltophilia Jo 85-025",
+   "prototype": false
+  },
+  {
+   "name": "XmiI",
+   "site": "GTMKAC",
+   "cuts": [
+    [
+     2,
+     4
+    ]
+   ],
+   "suppliers": "BV",
+   "organism": "Xanthomonas maltophilia Jo21-021",
+   "prototype": false
+  },
+  {
+   "name": "XmnI",
+   "site": "GAANNNNTTC",
+   "cuts": [
+    [
+     5,
+     5
+    ]
+   ],
+   "suppliers": "NRV",
+   "organism": "Xanthomonas manihotis 7AS1",
+   "prototype": true
+  },
+  {
+   "name": "YkrI",
+   "site": "C",
+   "cuts": [
+    [
+     11,
+     10
+    ]
+   ],
+   "suppliers": "",
+   "organism": "Yersinia kristensenii",
+   "prototype": false
+  },
+  {
+   "name": "ZraI",
+   "site": "GACGTC",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "INV",
+   "organism": "Zoogloea ramigera 11",
+   "prototype": false
+  },
+  {
+   "name": "ZrmI",
+   "site": "AGTACT",
+   "cuts": [
+    [
+     3,
+     3
+    ]
+   ],
+   "suppliers": "IV",
+   "organism": "Zoogloea ramigera SCA",
+   "prototype": false
+  },
+  {
+   "name": "Zsp2I",
+   "site": "ATGCAT",
+   "cuts": [
+    [
+     5,
+     1
+    ]
+   ],
+   "suppliers": "V",
+   "organism": "Zoogloea species 2",
+   "prototype": false
+  }
+ ]
+}

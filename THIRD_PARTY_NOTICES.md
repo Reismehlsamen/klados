@@ -1,0 +1,64 @@
+# Third-party notices
+
+Klados itself is licensed under the GNU General Public License, version 3 or (at your option) any
+later version; see [LICENSE](LICENSE). This file lists what else it uses, builds on or ships, with the
+licences as far as they were checked. Where something is not settled yet it says so.
+
+Nothing here is legal advice.
+
+## Python packages (installed with Klados)
+
+| Package | Licence | Use |
+| --- | --- | --- |
+| PySide6-Essentials and shiboken6 (Qt for Python, Qt 6) | LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only | User interface. Used under the LGPL-3.0 / GPL-3.0. |
+| Biopython | Biopython License Agreement (also available under the 3-clause BSD licence) | File formats, sequence objects, restriction enzyme data for cross-checks, substitution matrices |
+| NumPy (through Biopython) | BSD-3-Clause | |
+| primer3-py (bundles Primer3) | GPL-2.0-or-later | Melting temperatures, hairpins and dimers, primer design. This is why Klados is GPL; "or later" allows distribution under GPL-3.0. |
+| pyopal (bundles Opal) | MIT | Protein search: local alignment of library proteins against the six translated reading frames |
+| scoring-matrices, archspec (through pyopal) | MIT; Apache-2.0 OR MIT | |
+
+## Not included: ViennaRNA
+
+Klados neither contains nor asks for [ViennaRNA](https://www.tbi.univie.ac.at/RNA/) (Lorenz et al. 2011,
+Algorithms Mol Biol 6:26): its licence allows redistribution only free of charge, which is probably not
+compatible with the GPL. `core/analysis/structure.py` uses it where somebody has installed it.
+
+## Programs called as separate processes
+
+| Program | Licence | Use |
+| --- | --- | --- |
+| MAFFT 7.526 | Core: BSD. The Windows package also contains parts of MSYS (GPL). | Multiple alignment. Not linked. The Windows installer bundles the official package unchanged; see [installer/MAFFT-LICENSE.txt](installer/MAFFT-LICENSE.txt) for the licence text, the checksum and the places to get the sources (MAFFT and MSYS2). Katoh & Standley (2013) Mol Biol Evol 30:772-780. |
+
+## Fonts (bundled in `gui/fonts/`)
+
+| Font | Licence |
+| --- | --- |
+| Hanken Grotesk | SIL Open Font License 1.1, see `gui/fonts/OFL-HankenGrotesk.txt` |
+| Red Hat Mono | SIL Open Font License 1.1, see `gui/fonts/OFL-RedHatMono.txt` |
+
+## Build tools
+
+PyInstaller (GPL-2.0-or-later with the bootloader exception) builds the Windows application folder, which
+then contains its bootloader and the Python runtime (PSF License). Inno Setup builds the setup program.
+
+## Data shipped with Klados
+
+Whether these files may be redistributed with a public release is **not yet confirmed** for the first
+three rows. The build scripts in `tools/` can create all of them again from the public sources.
+
+| File | Source | Note |
+| --- | --- | --- |
+| `core/analysis/data/enzymes.json`, `methylation.json` | REBASE (Roberts et al., Nucleic Acids Res. 2023, doi:10.1093/nar/gkac975), Dam/Dcm sensitivity gaps filled from the literature | REBASE carries a copyright notice and names no licence for redistribution of derived files. To be clarified with REBASE. |
+| `core/analysis/data/ladders.json` | Digest markers computed from NCBI GenBank records; band sizes and masses of the New England Biolabs DNA ladders from the public product pages of NEB | Facts about laboratory products, not software content. Product names are trademarks of NEB and are used descriptively. To be clarified. |
+| Polymerase profiles (buffers and annealing rules) | Public product protocols of Promega (GoTaq, Pfu) and New England Biolabs (Q5) | As above; product names are trademarks of their owners. To be clarified. |
+| `core/annotation/data/standard.json` | Cut from public NCBI GenBank records at the places their submitters annotated; each entry names its accession number | NCBI places no restrictions on the use of GenBank data; submitters may claim rights of their own. |
+| `core/annotation/data/proteins.json` | Protein sequences of 11 entries of UniProtKB/Swiss-Prot (The UniProt Consortium); each entry names its accession and version | CC BY 4.0: credit UniProt when the data is shipped (info window). Built by `tools/build_protein_library.py`. |
+| `tests/reference/alphafold_gfp_summary.json` | Answer of the AlphaFold Protein Structure Database (EMBL-EBI, Google DeepMind; Varadi et al., Nucleic Acids Res. 2024, doi:10.1093/nar/gkad1011) | CC BY 4.0 |
+| `tests/reference/` | pBR322 (J01749.1) and pUC19 (L09137.2, M77789.2) from NCBI GenBank; the other files are synthetic | |
+
+## Trademarks
+
+SnapGene, Clone Manager, Benchling, Geneious, Promega, GoTaq, NEB, Q5 and other names are trademarks
+of their owners. Klados reads some of these programs' file formats and names products only to describe
+what is meant. It is not affiliated with, endorsed by or derived from any of them; no code, text, icon
+or layout of such software was taken.

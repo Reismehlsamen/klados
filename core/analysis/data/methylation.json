@@ -1,0 +1,5171 @@
+{
+ "format": "klados-methylation",
+ "version": 1,
+ "source": "REBASE msbuffmoretabs.txt, 2026-10-28",
+ "file": "msbuffmoretabs.txt",
+ "url": "ftp://ftp.neb.com/pub/rebase/msbuffmoretabs.txt",
+ "file_date": "2026-10-28",
+ "sha256": "d195db7fe8104820d9db78e748f621babb0eb72dc81176ccdf1c9c4a0927da18",
+ "citation": "Roberts, R.J., Vincze, T., Posfai, J., Macelis, D. (2023) REBASE in 2023: a database for DNA restriction and modification: enzymes, genes and genomes. Nucleic Acids Res. 51, D629-D630. doi:10.1093/nar/gkac975",
+ "enzymes": {
+  "AanI": {
+   "status": {
+    "EcoKI": "-"
+   }
+  },
+  "AarI": {
+   "status": {
+    "CpG": "impaired",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "AatII": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "cut"
+   }
+  },
+  "AbsI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "Acc16I": {
+   "status": {
+    "CpG": "-",
+    "EcoKI": "-"
+   }
+  },
+  "Acc36I": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "Acc65I": {
+   "status": {
+    "Dcm": "some blocked",
+    "CpG": "some blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "AccB1I": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "AccB7I": {
+   "status": {
+    "Dcm": "some blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "AccBSI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   }
+  },
+  "AccI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "AccII": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "AccIII": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "AceIII": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "AciI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "AclI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "some blocked",
+    "EcoKI": "variable"
+   }
+  },
+  "AclWI": {
+   "status": {
+    "Dam": "-",
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "always",
+    "Dcm": "possible"
+   }
+  },
+  "AcoI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "AcsI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "AcuI": {
+   "status": {
+    "EcoBI": "impaired"
+   }
+  },
+  "AcvI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "AcyI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "AdeI": {
+   "status": {
+    "CpG": "some blocked",
+    "EcoBI": "blocked",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "AfeI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "cut"
+   }
+  },
+  "AfiI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "AflII": {
+   "status": {}
+  },
+  "AflIII": {
+   "status": {
+    "CpG": "some impaired",
+    "EcoBI": "some blocked",
+    "EcoKI": "some blocked"
+   }
+  },
+  "AgeI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "cut",
+    "EcoKI": "cut"
+   }
+  },
+  "AgsI": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "blocked"
+   }
+  },
+  "AhaIII": {
+   "status": {
+    "EcoKI": "-"
+   }
+  },
+  "AhdI": {
+   "status": {
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "AhlI": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "AjiI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "AjnI": {
+   "status": {
+    "Dcm": "cut"
+   },
+   "overlap": {
+    "Dcm": "always"
+   }
+  },
+  "AjuI": {
+   "status": {
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "AleI": {
+   "status": {
+    "CpG": "some impaired",
+    "EcoBI": "blocked",
+    "EcoKI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "AlfI": {
+   "status": {
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "AloI": {
+   "status": {
+    "Dam": "-",
+    "Dcm": "cut",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "AluBI": {
+   "status": {
+    "EcoBI": "blocked"
+   }
+  },
+  "AluI": {
+   "status": {
+    "EcoBI": "blocked"
+   }
+  },
+  "Alw21I": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "cut",
+    "EcoKI": "cut"
+   }
+  },
+  "Alw26I": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "-"
+   }
+  },
+  "Alw44I": {
+   "status": {
+    "CpG": "blocked",
+    "EcoKI": "cut"
+   }
+  },
+  "AlwI": {
+   "status": {
+    "Dam": "blocked",
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "cut"
+   },
+   "overlap": {
+    "Dam": "always",
+    "Dcm": "possible"
+   }
+  },
+  "AlwNI": {
+   "status": {
+    "Dcm": "blocked",
+    "EcoBI": "some blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "Ama87I": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "AmaCSI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Aor13HI": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "AoxI": {
+   "status": {},
+   "overlap": {
+    "Dcm": "possible"
+   },
+   "needs_modified_dna": "methyl-directed (SibEnzyme)"
+  },
+  "ApaBI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "ApaI": {
+   "status": {
+    "Dcm": "some blocked",
+    "CpG": "some blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "ApaLI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoKI": "variable"
+   }
+  },
+  "ApeKI": {
+   "status": {
+    "CpG": "some blocked",
+    "EcoBI": "cut"
+   }
+  },
+  "ApoI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "some blocked"
+   }
+  },
+  "ApyPI": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "AquII": {
+   "status": {
+    "CpG": "-",
+    "EcoKI": "-"
+   }
+  },
+  "AquIII": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "AquIV": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "ArsI": {
+   "status": {
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "AscI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "AseI": {
+   "status": {
+    "EcoBI": "variable"
+   }
+  },
+  "Asi256I": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "AsiGI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "AsiSI": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "AspA2I": {
+   "status": {}
+  },
+  "AspBHI": {
+   "status": {},
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   },
+   "needs_modified_dna": "methyl-directed, MspJI family"
+  },
+  "AspEI": {
+   "status": {
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "AspLEI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "AspS9I": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "AsuC2I": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "AsuHPI": {
+   "status": {
+    "Dam": "-",
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "AsuI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "AsuII": {
+   "status": {
+    "CpG": "cut",
+    "EcoKI": "-"
+   }
+  },
+  "AsuNHI": {
+   "status": {
+    "CpG": "cut"
+   }
+  },
+  "AvaI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "AvaII": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "AviII": {
+   "status": {
+    "CpG": "blocked",
+    "EcoKI": "-"
+   }
+  },
+  "AvrII": {
+   "status": {}
+  },
+  "AxyI": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "BaeGI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoKI": "variable"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BaeI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "variable",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BalI": {
+   "status": {
+    "Dcm": "impaired"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BamHI": {
+   "status": {
+    "Dam": "cut",
+    "Dcm": "cut",
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dam": "always",
+    "Dcm": "possible"
+   }
+  },
+  "BanI": {
+   "status": {
+    "Dcm": "some blocked",
+    "CpG": "variable",
+    "EcoKI": "impaired"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BanII": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BarI": {
+   "status": {
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BauI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BbrPI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BbsI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "cut"
+   }
+  },
+  "BbuI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "blocked"
+   }
+  },
+  "Bbv12I": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BbvCI": {
+   "status": {
+    "CpG": "impaired",
+    "EcoBI": "cut"
+   }
+  },
+  "BbvI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "cut"
+   }
+  },
+  "BbvII": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "BccI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "cut"
+   }
+  },
+  "Bce83I": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "BceAI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "blocked",
+    "EcoKI": "blocked"
+   }
+  },
+  "BcefI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BceSIV": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "BcgI": {
+   "status": {},
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BciVI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BclI": {
+   "status": {
+    "Dam": "blocked"
+   },
+   "overlap": {
+    "Dam": "always"
+   },
+   "reviewed": {
+    "Dam": "REBASE MS#399 (refs 178, 272): not cut on Dam-methylated DNA; the file's field is empty; read on rebase.neb.com msget page on 2026-11-17, checked against the literature 2026-11-24: plasmid from a dam+ strain not cut, from a dam- strain cut (Tao et al. (2009) Mol. Biol. (Mosk) 43, 542-546, PMID 19548540)"
+   }
+  },
+  "BcnI": {
+   "status": {
+    "CpG": "impaired"
+   }
+  },
+  "BcoDI": {
+   "status": {
+    "CpG": "some impaired",
+    "EcoBI": "cut"
+   }
+  },
+  "BcuI": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BdaI": {
+   "status": {
+    "Dam": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BetI": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BfaI": {
+   "status": {}
+  },
+  "BfiI": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BfmI": {
+   "status": {}
+  },
+  "BfuAI": {
+   "status": {
+    "CpG": "impaired",
+    "EcoBI": "blocked",
+    "EcoKI": "blocked"
+   }
+  },
+  "BfuI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BglI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BglII": {
+   "status": {
+    "Dam": "cut",
+    "EcoBI": "some blocked"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "BinI": {
+   "status": {
+    "Dam": "blocked",
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "always",
+    "Dcm": "possible"
+   }
+  },
+  "BisI": {
+   "status": {},
+   "needs_modified_dna": "methyl-directed"
+  },
+  "BlpI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "cut"
+   }
+  },
+  "BlsI": {
+   "status": {},
+   "needs_modified_dna": "methyl-directed (SibEnzyme)"
+  },
+  "BmcAI": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "Bme1390I": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Bme18I": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BmeDI": {
+   "status": {},
+   "overlap": {
+    "Dcm": "possible"
+   },
+   "needs_modified_dna": "modification-dependent (site C); that it needs modified DNA is unproven, no source found (2026-11-27)"
+  },
+  "BmeRI": {
+   "status": {
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BmgBI": {
+   "status": {
+    "CpG": "some blocked",
+    "EcoBI": "some blocked",
+    "EcoKI": "impaired"
+   }
+  },
+  "BmiI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BmrFI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BmrI": {
+   "status": {
+    "EcoBI": "blocked",
+    "EcoKI": "blocked"
+   }
+  },
+  "BmtI": {
+   "status": {
+    "CpG": "cut"
+   }
+  },
+  "BmuI": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BmyI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BoxI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BpiI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   }
+  },
+  "BplI": {
+   "status": {
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BpmI": {
+   "status": {
+    "Dcm": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Bpu10I": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "cut"
+   }
+  },
+  "Bpu1102I": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   }
+  },
+  "Bpu14I": {
+   "status": {
+    "CpG": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BpuEI": {
+   "status": {
+    "EcoBI": "blocked"
+   }
+  },
+  "BpuMI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "Bsa29I": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BsaAI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "some impaired",
+    "EcoKI": "some impaired"
+   }
+  },
+  "BsaBI": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "some blocked",
+    "EcoBI": "some blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BsaHI": {
+   "status": {
+    "Dcm": "variable",
+    "CpG": "variable",
+    "EcoBI": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BsaI": {
+   "status": {
+    "Dcm": "variable",
+    "CpG": "variable",
+    "EcoBI": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BsaJI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BsaMI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "BsaWI": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "cut",
+    "EcoBI": "impaired",
+    "EcoKI": "impaired"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BsaXI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BsbI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "Bsc4I": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BscAI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "BscXI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "Bse118I": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "Bse1I": {
+   "status": {
+    "EcoBI": "blocked",
+    "EcoKI": "blocked"
+   }
+  },
+  "Bse21I": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "Bse3DI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   }
+  },
+  "Bse8I": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "variable",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BseBI": {
+   "status": {
+    "Dcm": "-"
+   },
+   "overlap": {
+    "Dcm": "always"
+   }
+  },
+  "BseDI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BseGI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BseJI": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BseLI": {
+   "status": {
+    "Dcm": "some blocked",
+    "CpG": "some blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BseMI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   }
+  },
+  "BseMII": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "BseNI": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BsePI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "BseRI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "cut"
+   }
+  },
+  "BseSI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoKI": "impaired"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BseX3I": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "BseXI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   }
+  },
+  "BseYI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "BsgI": {
+   "status": {
+    "CpG": "cut",
+    "EcoKI": "blocked"
+   }
+  },
+  "Bsh1236I": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "Bsh1285I": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BshNI": {
+   "status": {
+    "Dcm": "some blocked",
+    "CpG": "some blocked",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BshTI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BshVI": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BsiEI": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "some blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BsiHKAI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "some impaired",
+    "EcoKI": "some impaired"
+   }
+  },
+  "BsiHKCI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "BsiI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BsiWI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "BsiYI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BslFI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BslI": {
+   "status": {
+    "Dcm": "variable",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BsmAI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "cut"
+   }
+  },
+  "BsmBI": {
+   "status": {
+    "CpG": "some blocked",
+    "EcoBI": "impaired"
+   }
+  },
+  "BsmFI": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BsmI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   }
+  },
+  "BsnI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Bso31I": {
+   "status": {
+    "Dcm": "impaired",
+    "CpG": "some impaired",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BsoBI": {
+   "status": {
+    "CpG": "cut"
+   }
+  },
+  "Bsp119I": {
+   "status": {
+    "CpG": "blocked",
+    "EcoKI": "-"
+   }
+  },
+  "Bsp120I": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Bsp1286I": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "cut",
+    "EcoKI": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Bsp13I": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "Bsp1407I": {
+   "status": {}
+  },
+  "Bsp143I": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "blocked",
+    "EcoBI": "cut"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "Bsp1720I": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "cut"
+   }
+  },
+  "Bsp19I": {
+   "status": {}
+  },
+  "Bsp24I": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "Bsp68I": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BspACI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "BspCNI": {
+   "status": {
+    "EcoBI": "impaired"
+   }
+  },
+  "BspD6I": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "BspDI": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "blocked",
+    "EcoBI": "some blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BspEI": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "impaired"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BspFNI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "BspHI": {
+   "status": {
+    "Dam": "variable",
+    "EcoBI": "variable"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BspLI": {
+   "status": {
+    "Dcm": "variable",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BspLU11I": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BspMI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "blocked",
+    "EcoKI": "blocked"
+   }
+  },
+  "BspMII": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BspOI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "BspPI": {
+   "status": {
+    "Dam": "blocked",
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "always",
+    "Dcm": "possible"
+   }
+  },
+  "BspQI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "cut"
+   }
+  },
+  "BspTI": {
+   "status": {}
+  },
+  "BsrBI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "cut"
+   }
+  },
+  "BsrDI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "some blocked"
+   }
+  },
+  "BsrFI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "cut",
+    "EcoKI": "cut"
+   }
+  },
+  "BsrGI": {
+   "status": {}
+  },
+  "BsrI": {
+   "status": {
+    "EcoBI": "blocked",
+    "EcoKI": "blocked"
+   }
+  },
+  "BsrSI": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BssECI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BssHII": {
+   "status": {
+    "CpG": "some blocked"
+   }
+  },
+  "BssMI": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "BssNAI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "BssNI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BssSI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "cut",
+    "EcoKI": "cut"
+   }
+  },
+  "BssT1I": {
+   "status": {}
+  },
+  "Bst1107I": {
+   "status": {
+    "CpG": "some blocked"
+   }
+  },
+  "Bst2BI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "Bst2UI": {
+   "status": {
+    "Dcm": "cut"
+   },
+   "overlap": {
+    "Dcm": "always"
+   }
+  },
+  "Bst4CI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "Bst6I": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "-"
+   }
+  },
+  "Bst98I": {
+   "status": {}
+  },
+  "BstACI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BstAFI": {
+   "status": {}
+  },
+  "BstAPI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BstAUI": {
+   "status": {}
+  },
+  "BstBAI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BstBI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoKI": "some blocked"
+   }
+  },
+  "BstC8I": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "BstDEI": {
+   "status": {
+    "EcoBI": "cut"
+   }
+  },
+  "BstDSI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "BstEII": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "impaired",
+    "EcoKI": "impaired"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BstENI": {
+   "status": {
+    "Dcm": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BstF5I": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BstFI": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "BstFNI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "BstH2I": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BstHHI": {
+   "status": {
+    "CpG": "cut"
+   }
+  },
+  "BstKTI": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "cut",
+    "EcoBI": "variable"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "BstMAI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   }
+  },
+  "BstMBI": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "BstMCI": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BstMWI": {
+   "status": {
+    "CpG": "some blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BstNI": {
+   "status": {
+    "Dcm": "cut"
+   },
+   "overlap": {
+    "Dcm": "always"
+   }
+  },
+  "BstNSI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BstOI": {
+   "status": {
+    "Dcm": "cut"
+   },
+   "overlap": {
+    "Dcm": "always"
+   }
+  },
+  "BstPAI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BstSCI": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BstSFI": {
+   "status": {}
+  },
+  "BstSLI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BstSNI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "BstUI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "BstV1I": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "impaired"
+   }
+  },
+  "BstV2I": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   }
+  },
+  "BstX2I": {
+   "status": {
+    "Dam": "-",
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "always",
+    "Dcm": "possible"
+   }
+  },
+  "BstXI": {
+   "status": {
+    "Dcm": "variable"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "BstYI": {
+   "status": {
+    "Dam": "cut",
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "impaired"
+   },
+   "overlap": {
+    "Dam": "always",
+    "Dcm": "possible"
+   }
+  },
+  "BstZ17I": {
+   "status": {
+    "CpG": "some blocked"
+   }
+  },
+  "BstZI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "Bsu15I": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "blocked",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "Bsu36I": {
+   "status": {
+    "EcoBI": "cut"
+   }
+  },
+  "BsuI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BsuRI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BtgI": {
+   "status": {
+    "CpG": "cut"
+   }
+  },
+  "BtgZI": {
+   "status": {
+    "CpG": "some impaired",
+    "EcoBI": "blocked"
+   }
+  },
+  "BthCI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "BtrI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "variable",
+    "EcoKI": "cut"
+   }
+  },
+  "BtsCI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "BtsI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "variable",
+    "EcoKI": "cut"
+   }
+  },
+  "BtsIMutI": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "BtuMI": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "BveI": {
+   "status": {
+    "CpG": "impaired",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "Cac8I": {
+   "status": {
+    "CpG": "some blocked"
+   }
+  },
+  "CaiI": {
+   "status": {
+    "Dcm": "blocked",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "CauII": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "CchII": {
+   "status": {
+    "Dam": "-",
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "CchIII": {
+   "status": {}
+  },
+  "CciI": {
+   "status": {
+    "Dam": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "CciNI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "CdiI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "CdpI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "CelII": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "CfoI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "Cfr10I": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "Cfr13I": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Cfr42I": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "Cfr9I": {
+   "status": {
+    "CpG": "impaired"
+   }
+  },
+  "CfrI": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "ChaI": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "CjeI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "CjeNIII": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "CjePI": {
+   "status": {
+    "Dam": "-",
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "ClaI": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "blocked",
+    "EcoBI": "variable"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "CpoI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "CseI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "blocked"
+   }
+  },
+  "Csp45I": {
+   "status": {
+    "CpG": "-",
+    "EcoKI": "-"
+   }
+  },
+  "Csp6I": {
+   "status": {
+    "CpG": "cut"
+   }
+  },
+  "CspCI": {
+   "status": {
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "CspI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "CstMI": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "CviAI": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "-",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "CviAII": {
+   "status": {
+    "EcoBI": "blocked"
+   }
+  },
+  "CviJI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "CviKI-1": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "variable"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "CviQI": {
+   "status": {
+    "CpG": "some impaired"
+   }
+  },
+  "CviRI": {
+   "status": {
+    "EcoKI": "blocked"
+   }
+  },
+  "DdeI": {
+   "status": {
+    "EcoBI": "blocked"
+   }
+  },
+  "DinI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "DpnI": {
+   "status": {
+    "Dam": "requires"
+   },
+   "overlap": {
+    "Dam": "always"
+   },
+   "reviewed": {
+    "Dam": "REBASE MS#845 (refs 1306, 2533, 8079): cut when GATC is Dam-methylated on both strands; not in the file; read on rebase.neb.com msget page on 2026-11-17, checked against the literature 2026-11-24: cuts only methylated GATC (Lacks et al. (1986) Cell 46, 993-1000, doi:10.1016/0092-8674(86)90698-7). Hemimethylated GATC: not cut in REBASE MS#846 (ref 2533), but cut at high enzyme concentration, much less efficiently (Siwek et al. (2012) Nucleic Acids Res. 40, 7563-7572, doi:10.1093/nar/gks428)"
+   },
+   "needs_modified_dna": "cuts only GATC methylated by Dam; modelled for both strands methylated"
+  },
+  "DpnII": {
+   "status": {
+    "Dam": "blocked"
+   },
+   "overlap": {
+    "Dam": "always"
+   },
+   "reviewed": {
+    "Dam": "REBASE MS#844 (refs 1306, 1455, 2533, 8079): not cut on Dam-methylated DNA; the file's field is empty; read on rebase.neb.com msget page on 2026-11-17, checked against the literature 2026-11-24: cuts GATC only when it is not methylated (Lacks et al. (1986) Cell 46, 993-1000, doi:10.1016/0092-8674(86)90698-7)"
+   }
+  },
+  "DraI": {
+   "status": {
+    "EcoKI": "blocked"
+   }
+  },
+  "DraII": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "DraIII": {
+   "status": {
+    "CpG": "some impaired",
+    "EcoBI": "some blocked",
+    "EcoKI": "impaired"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "DraRI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "DrdI": {
+   "status": {
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "DrdIV": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "DrdV": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "DriI": {
+   "status": {
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "DsaI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "DseDI": {
+   "status": {
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "EaeI": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "EagI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "Eam1104I": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   }
+  },
+  "Eam1105I": {
+   "status": {
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "EarI": {
+   "status": {
+    "CpG": "impaired",
+    "EcoBI": "blocked"
+   }
+  },
+  "EciI": {
+   "status": {
+    "Dam": "blocked",
+    "Dcm": "cut",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "Ecl136II": {
+   "status": {
+    "CpG": "some blocked",
+    "EcoBI": "-"
+   }
+  },
+  "EclHKI": {
+   "status": {
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "Eco105I": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "Eco130I": {
+   "status": {}
+  },
+  "Eco147I": {
+   "status": {
+    "Dcm": "blocked",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Eco24I": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Eco31I": {
+   "status": {
+    "Dcm": "impaired",
+    "CpG": "some impaired",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Eco32I": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   }
+  },
+  "Eco47I": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Eco47III": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "blocked"
+   }
+  },
+  "Eco52I": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "Eco53kI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "cut"
+   }
+  },
+  "Eco57I": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "Eco57MI": {
+   "status": {
+    "Dcm": "blocked",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Eco72I": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "Eco81I": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "Eco88I": {
+   "status": {
+    "CpG": "impaired"
+   }
+  },
+  "Eco91I": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "EcoBLMcrX": {
+   "status": {},
+   "needs_modified_dna": "modification-dependent, McrX of E. coli BL21(DE3)"
+  },
+  "EcoHI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "EcoICRI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "EcoNI": {
+   "status": {
+    "Dcm": "cut",
+    "EcoBI": "variable"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "EcoO109I": {
+   "status": {
+    "Dcm": "variable",
+    "CpG": "cut",
+    "EcoBI": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "EcoO157SI": {
+   "status": {},
+   "overlap": {
+    "Dcm": "possible"
+   },
+   "needs_modified_dna": "modification-dependent (site C); that it needs modified DNA is unproven, no source found (2026-11-27)"
+  },
+  "EcoRI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "variable"
+   }
+  },
+  "EcoRII": {
+   "status": {
+    "Dcm": "blocked"
+   },
+   "overlap": {
+    "Dcm": "always"
+   }
+  },
+  "EcoRV": {
+   "status": {
+    "CpG": "some impaired",
+    "EcoBI": "some blocked"
+   }
+  },
+  "EcoT38I": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "EgeI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "EheI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "ErhI": {
+   "status": {}
+  },
+  "EsaBC3I": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "Esp3I": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "cut"
+   }
+  },
+  "EspI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "FaeI": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "FaiI": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "FalI": {
+   "status": {},
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "FaqI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "FatI": {
+   "status": {
+    "EcoBI": "cut"
+   }
+  },
+  "FauI": {
+   "status": {
+    "CpG": "variable"
+   }
+  },
+  "FauNDI": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "FblI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "FmuI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Fnu4HI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "FnuDII": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "FokI": {
+   "status": {
+    "Dcm": "some impaired",
+    "CpG": "some impaired",
+    "EcoBI": "impaired"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "FriOI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "FseI": {
+   "status": {
+    "Dcm": "some impaired",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Fsp4HI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "FspAI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "FspBI": {
+   "status": {}
+  },
+  "FspEI": {
+   "status": {},
+   "overlap": {
+    "Dcm": "possible"
+   },
+   "needs_modified_dna": "methyl-directed, MspJI family"
+  },
+  "FspI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoKI": "cut"
+   }
+  },
+  "GdiII": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "GlaI": {
+   "status": {},
+   "needs_modified_dna": "methyl-directed (SibEnzyme)"
+  },
+  "GluI": {
+   "status": {},
+   "needs_modified_dna": "methyl-directed (SibEnzyme)"
+  },
+  "GsaI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "GsuI": {
+   "status": {
+    "Dcm": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "HaeI": {
+   "status": {
+    "Dcm": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "HaeII": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "variable",
+    "EcoBI": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "HaeIII": {
+   "status": {
+    "Dcm": "some impaired",
+    "CpG": "some impaired"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "HaeIV": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "HauII": {
+   "status": {
+    "Dcm": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "HgaI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "blocked"
+   }
+  },
+  "HgiAI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "HgiCI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "HgiJII": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "HhaI": {
+   "status": {
+    "CpG": "variable"
+   }
+  },
+  "Hin1I": {
+   "status": {
+    "Dcm": "impaired",
+    "CpG": "some blocked",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Hin1II": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "Hin4I": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "impaired",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "Hin4II": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "Hin6I": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "HincII": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "blocked",
+    "EcoKI": "blocked"
+   }
+  },
+  "HindII": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "-",
+    "EcoKI": "blocked"
+   }
+  },
+  "HindIII": {
+   "status": {
+    "EcoBI": "some blocked"
+   }
+  },
+  "HinfI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "blocked"
+   }
+  },
+  "HinP1I": {
+   "status": {
+    "CpG": "variable"
+   }
+  },
+  "HpaI": {
+   "status": {
+    "CpG": "variable",
+    "EcoKI": "variable"
+   }
+  },
+  "HpaII": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "HphI": {
+   "status": {
+    "Dam": "blocked",
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "Hpy166II": {
+   "status": {
+    "CpG": "some blocked",
+    "EcoBI": "blocked",
+    "EcoKI": "blocked"
+   }
+  },
+  "Hpy178III": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "Hpy188I": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "Hpy188III": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "blocked",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "Hpy8I": {
+   "status": {
+    "CpG": "impaired",
+    "EcoBI": "-",
+    "EcoKI": "blocked"
+   }
+  },
+  "Hpy99I": {
+   "status": {
+    "CpG": "some blocked"
+   }
+  },
+  "HpyAV": {
+   "status": {
+    "CpG": "impaired",
+    "EcoBI": "blocked"
+   }
+  },
+  "HpyCH4III": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "cut",
+    "EcoKI": "cut"
+   }
+  },
+  "HpyCH4IV": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "cut",
+    "EcoKI": "cut"
+   }
+  },
+  "HpyCH4V": {
+   "status": {
+    "EcoKI": "impaired"
+   }
+  },
+  "HpyF10VI": {
+   "status": {
+    "CpG": "some blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "HpyF3I": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "HpySE526I": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "HsoII": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "Hsp92I": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Hsp92II": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "HspAI": {
+   "status": {
+    "CpG": "cut"
+   }
+  },
+  "KasI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Kpn2I": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "KpnI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "KroI": {
+   "status": {},
+   "needs_modified_dna": "methyl-directed (SibEnzyme)"
+  },
+  "KroNI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "Ksp22I": {
+   "status": {
+    "Dam": "blocked",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "Ksp632I": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "KspAI": {
+   "status": {
+    "CpG": "some blocked",
+    "EcoKI": "blocked"
+   }
+  },
+  "KspI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "Kzo9I": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "-",
+    "EcoBI": "cut"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "LguI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   }
+  },
+  "LmnI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "LpnI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "LpnPI": {
+   "status": {},
+   "needs_modified_dna": "methyl-directed, MspJI family"
+  },
+  "Lsp1109I": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "LweI": {
+   "status": {
+    "CpG": "impaired",
+    "EcoBI": "blocked"
+   }
+  },
+  "MabI": {
+   "status": {
+    "Dcm": "cut",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "always"
+   }
+  },
+  "MaeI": {
+   "status": {}
+  },
+  "MaeII": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "MaeIII": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "MalI": {
+   "status": {},
+   "overlap": {
+    "Dam": "always"
+   },
+   "needs_modified_dna": "methyl-directed (SibEnzyme), cuts methylated GATC"
+  },
+  "MamI": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "-",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "MaqI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "MauBI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "MbiI": {
+   "status": {
+    "CpG": "some blocked",
+    "EcoBI": "cut"
+   }
+  },
+  "MboI": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "some impaired",
+    "EcoBI": "some blocked"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "MboII": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "cut",
+    "EcoBI": "cut"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "McaTI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "McrI": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "MfeI": {
+   "status": {
+    "EcoBI": "blocked"
+   }
+  },
+  "MhlI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "blocked",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "MlsI": {
+   "status": {
+    "Dcm": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "MluCI": {
+   "status": {
+    "EcoBI": "some blocked"
+   }
+  },
+  "MluI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "variable",
+    "EcoKI": "variable"
+   }
+  },
+  "Mly113I": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "MlyI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "some blocked"
+   }
+  },
+  "MmeI": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "variable",
+    "EcoKI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "MnlI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   }
+  },
+  "Mox20I": {
+   "status": {
+    "Dcm": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Mph1103I": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "MreI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "MroI": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "MroNI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "MroXI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-",
+    "EcoKI": "cut"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "MscI": {
+   "status": {
+    "Dcm": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "MseI": {
+   "status": {
+    "EcoKI": "some blocked"
+   }
+  },
+  "MslI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "some blocked",
+    "EcoKI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "Msp20I": {
+   "status": {
+    "Dcm": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "MspA1I": {
+   "status": {}
+  },
+  "MspGI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "MspI": {
+   "status": {
+    "CpG": "some impaired"
+   }
+  },
+  "MspJI": {
+   "status": {},
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   },
+   "needs_modified_dna": "methyl-directed, cuts 5-methylcytosine"
+  },
+  "MspR9I": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "MssI": {
+   "status": {
+    "CpG": "cut",
+    "EcoKI": "blocked"
+   }
+  },
+  "MstI": {
+   "status": {
+    "CpG": "-",
+    "EcoKI": "-"
+   }
+  },
+  "MteI": {
+   "status": {},
+   "needs_modified_dna": "methyl-directed (SibEnzyme)"
+  },
+  "MunI": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "Mva1269I": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   }
+  },
+  "MvaI": {
+   "status": {
+    "Dcm": "cut"
+   },
+   "overlap": {
+    "Dcm": "always"
+   }
+  },
+  "MwoI": {
+   "status": {
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "NaeI": {
+   "status": {
+    "CpG": "some blocked"
+   }
+  },
+  "NarI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "NciI": {
+   "status": {
+    "CpG": "some blocked"
+   }
+  },
+  "NcoI": {
+   "status": {}
+  },
+  "NdeI": {
+   "status": {
+    "EcoBI": "cut"
+   }
+  },
+  "NdeII": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "NgoAVII": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "NgoAVIII": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "NgoMIV": {
+   "status": {
+    "CpG": "some blocked"
+   }
+  },
+  "NheI": {
+   "status": {
+    "CpG": "some blocked"
+   }
+  },
+  "NlaCI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "NlaIII": {
+   "status": {
+    "EcoBI": "blocked"
+   }
+  },
+  "NlaIV": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "Nli3877I": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "NmeA6CIII": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "NmeAIII": {
+   "status": {
+    "CpG": "cut"
+   }
+  },
+  "NmeDI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "NmuCI": {
+   "status": {
+    "CpG": "impaired",
+    "EcoBI": "-"
+   }
+  },
+  "NotI": {
+   "status": {
+    "CpG": "variable"
+   }
+  },
+  "NruI": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "NsbI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoKI": "cut"
+   }
+  },
+  "NsiI": {
+   "status": {
+    "EcoBI": "some impaired"
+   }
+  },
+  "NspBII": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "NspI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "variable",
+    "EcoKI": "cut"
+   }
+  },
+  "NspV": {
+   "status": {
+    "CpG": "blocked",
+    "EcoKI": "-"
+   }
+  },
+  "OliI": {
+   "status": {
+    "CpG": "impaired",
+    "EcoBI": "blocked",
+    "EcoKI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "PabI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "PacI": {
+   "status": {
+    "EcoKI": "cut"
+   }
+  },
+  "PaeI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   }
+  },
+  "PaeR7I": {
+   "status": {
+    "CpG": "some blocked"
+   }
+  },
+  "PagI": {
+   "status": {
+    "Dam": "impaired",
+    "EcoBI": "impaired"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "PalAI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "PaqCI": {
+   "status": {
+    "CpG": "impaired",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "PasI": {
+   "status": {
+    "Dcm": "cut"
+   },
+   "overlap": {
+    "Dcm": "always"
+   }
+  },
+  "PauI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "PceI": {
+   "status": {
+    "Dcm": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "PciI": {
+   "status": {
+    "EcoBI": "some blocked",
+    "EcoKI": "some blocked"
+   }
+  },
+  "PciSI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "PcsI": {
+   "status": {},
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   },
+   "needs_modified_dna": "methyl-directed (SibEnzyme)"
+  },
+  "PctI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   }
+  },
+  "PdiI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "PdmI": {
+   "status": {
+    "CpG": "some blocked",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "PecI": {
+   "status": {}
+  },
+  "PfeI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "blocked"
+   }
+  },
+  "Pfl23II": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "Pfl8569I": {
+   "status": {},
+   "needs_modified_dna": "methyl-directed; that it needs modified DNA is unproven, no source found (2026-11-27)"
+  },
+  "PflFI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "PflMI": {
+   "status": {
+    "Dcm": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "PfoI": {
+   "status": {
+    "Dam": "impaired",
+    "Dcm": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "PinAI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "PkrI": {
+   "status": {},
+   "needs_modified_dna": "methyl-directed (SibEnzyme)"
+  },
+  "PlaDI": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "Ple19I": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "PleI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "blocked"
+   }
+  },
+  "PluTI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "PmaCI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "PmeI": {
+   "status": {
+    "CpG": "cut",
+    "EcoKI": "some blocked"
+   }
+  },
+  "PmlI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "some blocked",
+    "EcoKI": "some blocked"
+   }
+  },
+  "PpiI": {
+   "status": {
+    "CpG": "some impaired"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "PpsI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "Ppu10I": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "Ppu21I": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "PpuMI": {
+   "status": {
+    "Dcm": "variable",
+    "CpG": "cut",
+    "EcoBI": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "PscI": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "Pse31I": {
+   "status": {},
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "PshAI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "PsiI": {
+   "status": {
+    "EcoKI": "blocked"
+   }
+  },
+  "Psp03I": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Psp124BI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "Psp1406I": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "Psp5II": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Psp6I": {
+   "status": {
+    "Dcm": "-"
+   },
+   "overlap": {
+    "Dcm": "always"
+   }
+  },
+  "PspCI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "PspEI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "PspGI": {
+   "status": {
+    "Dcm": "blocked"
+   },
+   "overlap": {
+    "Dcm": "always"
+   }
+  },
+  "PspLI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "PspN4I": {
+   "status": {
+    "Dcm": "impaired",
+    "CpG": "impaired"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "PspOMI": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "PspOMII": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "PspPPI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "PspPRI": {
+   "status": {
+    "Dcm": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "PspXI": {
+   "status": {
+    "CpG": "some impaired",
+    "EcoBI": "cut",
+    "EcoKI": "cut"
+   }
+  },
+  "PsrI": {
+   "status": {
+    "CpG": "impaired"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "PssI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "PstI": {
+   "status": {}
+  },
+  "PstNI": {
+   "status": {
+    "Dcm": "-",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "PsuI": {
+   "status": {
+    "Dam": "cut",
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "always",
+    "Dcm": "possible"
+   }
+  },
+  "PsyI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "PvuI": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "PvuII": {
+   "status": {
+    "EcoBI": "variable"
+   }
+  },
+  "RceI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "RdeGBII": {
+   "status": {
+    "Dcm": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "RdeGBIII": {
+   "status": {
+    "Dam": "-",
+    "Dcm": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "RgaI": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "RigI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "RlaII": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "RleAI": {
+   "status": {}
+  },
+  "RpaB5I": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "RpaBI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "RpaI": {
+   "status": {
+    "CpG": "-",
+    "EcoKI": "-"
+   }
+  },
+  "RsaI": {
+   "status": {
+    "CpG": "variable"
+   }
+  },
+  "RsaNI": {
+   "status": {
+    "CpG": "cut"
+   }
+  },
+  "RseI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "Rsr2I": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "RsrII": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "SacI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "cut"
+   }
+  },
+  "SacII": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "SalI": {
+   "status": {
+    "CpG": "some blocked"
+   }
+  },
+  "SanDI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "SapI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   }
+  },
+  "SatI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "Sau3AI": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "some blocked",
+    "EcoBI": "some impaired"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "Sau96I": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "SauI": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "SbfI": {
+   "status": {}
+  },
+  "ScaI": {
+   "status": {
+    "EcoBI": "blocked"
+   }
+  },
+  "SchI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   }
+  },
+  "SciI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "ScrFI": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "SdaI": {
+   "status": {}
+  },
+  "SdeAI": {
+   "status": {
+    "Dcm": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "SdeOSI": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "SduI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "cut",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "SecI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "SelI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "SetI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "SexAI": {
+   "status": {
+    "Dcm": "blocked",
+    "EcoBI": "cut",
+    "EcoKI": "cut"
+   },
+   "overlap": {
+    "Dcm": "always"
+   }
+  },
+  "SfaAI": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "SfaNI": {
+   "status": {
+    "CpG": "some impaired",
+    "EcoBI": "blocked"
+   }
+  },
+  "SfcI": {
+   "status": {}
+  },
+  "SfeI": {
+   "status": {}
+  },
+  "SfiI": {
+   "status": {
+    "Dcm": "some impaired",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "SfoI": {
+   "status": {
+    "Dcm": "variable",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Sfr274I": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "Sfr303I": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "SfuI": {
+   "status": {
+    "CpG": "cut",
+    "EcoKI": "-"
+   }
+  },
+  "SgeI": {
+   "status": {},
+   "overlap": {
+    "Dcm": "possible"
+   },
+   "needs_modified_dna": "methyl-directed, MspJI family"
+  },
+  "SgfI": {
+   "status": {
+    "Dam": "cut",
+    "CpG": "blocked"
+   },
+   "overlap": {
+    "Dam": "always"
+   }
+  },
+  "SgrAI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "some blocked",
+    "EcoKI": "some blocked"
+   }
+  },
+  "SgrDI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "SgrTI": {
+   "status": {},
+   "overlap": {
+    "Dcm": "possible"
+   },
+   "needs_modified_dna": "methyl-directed, MspJI family"
+  },
+  "SgsI": {
+   "status": {
+    "Dcm": "cut",
+    "CpG": "variable"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "SimI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "SinI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "SmaI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "SmiI": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "SmiMI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "SmlI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "impaired"
+   }
+  },
+  "SmoI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-"
+   }
+  },
+  "SnaBI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "SpeI": {
+   "status": {
+    "EcoBI": "blocked",
+    "EcoKI": "blocked"
+   }
+  },
+  "SphI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   }
+  },
+  "SplI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "SrfI": {
+   "status": {
+    "CpG": "variable"
+   }
+  },
+  "Sse232I": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "Sse8387I": {
+   "status": {}
+  },
+  "Sse8647I": {
+   "status": {
+    "Dcm": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Sse9I": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "SsiI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "SspD5I": {
+   "status": {
+    "Dam": "-",
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "SspDI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "SspI": {
+   "status": {
+    "EcoBI": "cut"
+   }
+  },
+  "SspMI": {
+   "status": {}
+  },
+  "SstE37I": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "Sth132I": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "Sth302II": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "StsI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "StuI": {
+   "status": {
+    "Dcm": "blocked",
+    "EcoBI": "cut"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "StyD4I": {
+   "status": {
+    "Dcm": "blocked",
+    "CpG": "impaired"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "StyI": {
+   "status": {}
+  },
+  "SwaI": {
+   "status": {
+    "EcoBI": "cut"
+   }
+  },
+  "TaaI": {
+   "status": {
+    "CpG": "impaired",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "TagI": {
+   "status": {},
+   "needs_modified_dna": "modification-dependent, SRA-HNH family: its SRA pockets take 5-methylcytosine and 5-hydroxymethylcytosine but not glucosyl-5-hydroxymethylcytosine, and it digests plasmids methylated by Dcm (C5mCWGG), M.Fnu4HI (G5mCNGC) or M.HpyCH4IV (A5mCGT), so it tolerates several sequence contexts (Kisiala et al. (2018) Nucleic Acids Res. 46, 10489-10503, doi:10.1093/nar/gky781, PMID 30202937); the same source has it nick or cut at /RY and RYN/RY sites near the modified base, so the cut that REBASE gives (ACGT, blunt in the middle) and that the map draws is unproven"
+  },
+  "TaiI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoBI": "blocked",
+    "EcoKI": "blocked"
+   }
+  },
+  "TaqI": {
+   "status": {
+    "Dam": "blocked",
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "TaqII": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "TaqIII": {
+   "status": {
+    "Dcm": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "TasI": {
+   "status": {
+    "EcoBI": "blocked"
+   }
+  },
+  "TatI": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "TauI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "TfiI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "blocked"
+   }
+  },
+  "TkoI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "TkoII": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "Tru1I": {
+   "status": {
+    "EcoKI": "blocked"
+   }
+  },
+  "Tru9I": {
+   "status": {
+    "EcoKI": "blocked"
+   }
+  },
+  "TscAI": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "TseFI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "TseI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "cut"
+   }
+  },
+  "TsoI": {
+   "status": {
+    "Dcm": "cut",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Tsp45I": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   }
+  },
+  "Tsp4CI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "TspDTI": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "TspEI": {
+   "status": {
+    "EcoBI": "-"
+   }
+  },
+  "TspGWI": {
+   "status": {
+    "Dam": "-",
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "TspMI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "TspRI": {
+   "status": {
+    "EcoBI": "cut",
+    "EcoKI": "cut"
+   }
+  },
+  "TstI": {
+   "status": {
+    "Dam": "blocked",
+    "Dcm": "cut",
+    "CpG": "cut"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "Tth111I": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "Tth111II": {
+   "status": {
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "UcoMSI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-"
+   }
+  },
+  "UnbI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "UpaP162I": {
+   "status": {}
+  },
+  "Van91I": {
+   "status": {
+    "Dcm": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "Vha464I": {
+   "status": {}
+  },
+  "VneI": {
+   "status": {
+    "CpG": "blocked",
+    "EcoKI": "-"
+   }
+  },
+  "VpaK11AI": {
+   "status": {
+    "Dcm": "-",
+    "CpG": "-"
+   },
+   "overlap": {
+    "Dcm": "possible"
+   }
+  },
+  "VspI": {
+   "status": {
+    "EcoBI": "cut"
+   }
+  },
+  "WviI": {
+   "status": {
+    "CpG": "-",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "XagI": {
+   "status": {
+    "Dcm": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "XapI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "blocked"
+   }
+  },
+  "XbaI": {
+   "status": {
+    "Dam": "blocked"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "XceI": {
+   "status": {
+    "CpG": "cut",
+    "EcoBI": "-",
+    "EcoKI": "-"
+   }
+  },
+  "XcmI": {
+   "status": {
+    "Dcm": "cut"
+   },
+   "overlap": {
+    "Dam": "possible",
+    "Dcm": "possible"
+   }
+  },
+  "XhoI": {
+   "status": {
+    "CpG": "impaired"
+   }
+  },
+  "XhoII": {
+   "status": {
+    "Dam": "cut",
+    "Dcm": "-",
+    "CpG": "-",
+    "EcoBI": "-"
+   },
+   "overlap": {
+    "Dam": "always",
+    "Dcm": "possible"
+   }
+  },
+  "XmaCI": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "XmaI": {
+   "status": {
+    "CpG": "some impaired"
+   }
+  },
+  "XmaIII": {
+   "status": {
+    "CpG": "-"
+   }
+  },
+  "XmaJI": {
+   "status": {}
+  },
+  "XmiI": {
+   "status": {
+    "CpG": "blocked"
+   }
+  },
+  "XmnI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "blocked",
+    "EcoKI": "cut"
+   },
+   "overlap": {
+    "Dam": "possible"
+   }
+  },
+  "YkrI": {
+   "status": {},
+   "overlap": {
+    "Dcm": "possible"
+   },
+   "needs_modified_dna": "modification-dependent (site C); that it needs modified DNA is unproven, no source found (2026-11-27)"
+  },
+  "ZraI": {
+   "status": {
+    "CpG": "variable",
+    "EcoBI": "some blocked"
+   }
+  },
+  "ZrmI": {
+   "status": {
+    "EcoBI": "blocked"
+   }
+  },
+  "Zsp2I": {
+   "status": {
+    "EcoBI": "-"
+   }
+  }
+ }
+}

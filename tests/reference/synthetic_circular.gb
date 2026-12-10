@@ -1,0 +1,49 @@
+LOCUS       SYNTH_CIRC               120 bp    DNA     circular SYN 11-NOV-2026
+DEFINITION  Synthetic circular test construct with hand-derived expectations.
+ACCESSION   SYNTH001
+VERSION     SYNTH001.1
+KEYWORDS    test construct; reference.
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+            other sequences; artificial sequences.
+REFERENCE   1  (bases 1 to 120)
+  AUTHORS   Example,A. and Example,B.
+  TITLE     Hand-written reference file
+  JOURNAL   Unpublished
+COMMENT     Expected values for this file are listed in
+            tests/reference/README.md.
+FEATURES             Location/Qualifiers
+     source          1..120
+                     /organism="synthetic DNA construct"
+                     /mol_type="other DNA"
+     CDS             1..>120
+                     /gene="lacZ-alpha"
+                     /codon_start=1
+                     /product="LacZ alpha fragment, 3' partial"
+                     /translation="MTMITPSLHACRSTLEDPRVPSSNSLAVVLQRRDWENPGV"
+     misc_feature    11..40
+                     /label="forward block"
+     gene            complement(51..80)
+                     /gene="revA"
+                     /pseudo
+     misc_feature    join(111..120,1..10)
+                     /label="spans origin"
+     misc_feature    complement(join(115..120,1..6))
+                     /label="spans origin, reverse"
+     misc_feature    <5..25
+                     /label="open start"
+     misc_feature    60^61
+                     /label="cut site"
+     misc_feature    90
+                     /label="single base"
+                     /note="contains ""quoted"" text and is long enough that
+                     it has to wrap onto a second line of the flat file"
+                     /note="second note"
+     misc_feature    join(complement(1..5),21..25)
+                     /label="mixed strands"
+     misc_feature    order(1..3,7..9)
+                     /label="ordered parts"
+ORIGIN
+        1 atgaccatga ttacgccaag cttgcatgcc tgcaggtcga ctctagagga tccccgggta
+       61 ccgagctcga attcactggc cgtcgtttta caacgtcgtg actgggaaaa ccctggcgtt
+//

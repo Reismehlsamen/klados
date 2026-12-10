@@ -1,0 +1,29 @@
+ID   SYNTH001; SV 1; circular; genomic DNA; STD; SYN; 120 BP.
+XX
+AC   SYNTH001;
+XX
+DE   Synthetic circular test construct with hand-derived expectations
+XX
+KW   test construct; reference.
+XX
+OS   synthetic DNA construct
+OC   other sequences; artificial sequences.
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   source          1..120
+FT                   /organism="synthetic DNA construct"
+FT                   /mol_type="other DNA"
+FT   misc_feature    11..40
+FT                   /label="forward block"
+FT   gene            complement(51..80)
+FT                   /gene="revA"
+FT   misc_feature    join(111..120,1..10)
+FT                   /label="spans origin"
+FT   misc_feature    complement(join(115..120,1..6))
+FT                   /label="spans origin, reverse"
+XX
+SQ   Sequence 120 BP; 26 A; 34 C; 32 G; 28 T; 0 other;
+     atgaccatga ttacgccaag cttgcatgcc tgcaggtcga ctctagagga tccccgggta        60
+     ccgagctcga attcactggc cgtcgtttta caacgtcgtg actgggaaaa ccctggcgtt       120
+//

@@ -1,0 +1,15 @@
+{
+  "entry": {"checksum": "f4ab4243622ddcc76e0b9b6d249b172a", "checksum_type": "MD5"},
+  "structures": [
+    {"summary": {"model_identifier": "AF-P42212-F1",
+                 "model_page_url": "https://alphafold.ebi.ac.uk/entry/AF-P42212-F1",
+                 "confidence_type": "pLDDT", "confidence_avg_local_score": 96.62,
+                 "entities": [{"identifier": "P42212", "identifier_category": "UNIPROT",
+                               "description": "Green fluorescent protein"}]}},
+    {"summary": {"model_identifier": "AF-Q71RY9-F1",
+                 "model_page_url": "https://alphafold.ebi.ac.uk/entry/AF-Q71RY9-F1",
+                 "confidence_type": "pLDDT", "confidence_avg_local_score": 96.56,
+                 "entities": [{"identifier": "Q71RY9", "identifier_category": "UNIPROT",
+                               "description": "Green fluorescence protein"}]}}
+  ]
+}
