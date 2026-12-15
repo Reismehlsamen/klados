@@ -51,6 +51,14 @@ the orientation given for a ring (a ring and its mirror image are the same molec
 each linear molecule listed once. It never picks one: several products are an answer, and
 :func:`assemble_unique` refuses to guess among them.
 
+A polymerase with dNTPs fills a 5' overhang in (:meth:`Part.blunted`: the span stays, the
+overhang bases become double-stranded); a nuclease or the exonuclease of the polymerase
+trims an overhang away (the span loses its bases and the features are clipped). Either way
+the end is blunt. :meth:`Part.tailed` goes the other way and puts a one-base 3' overhang on
+two blunt ends: an A on a product of Taq, a T on a vector made for it (TA cloning, and TOPO,
+where a topoisomerase joins the same ends without a ligase). :func:`mismatch` says why two
+ends do not fit.
+
 Features come along. A part's features lie in its span; a feature that an enzyme cut in two
 is kept as two partial pieces (``<``/``>``, and without ``/translation``, as in
 ``core.model.edit``). Where the pieces meet at a junction in the product they are one
@@ -67,13 +75,15 @@ the parts as they are given and does not search. A feature that was cut in two k
 
 from __future__ import annotations
 
+import enum
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, replace
 from itertools import pairwise
 
 from core.analysis.digest import Digest, Fragment
 from core.analysis.restriction import CutSite, EndKind, find_cut_sites
-from core.model.alphabet import normalize_nucleotides, reverse_complement
+from core.messages import Message
+from core.model.alphabet import complement, normalize_nucleotides, reverse_complement
 from core.model.feature import Feature
 from core.model.history import OPERATION_ASSEMBLE, HistoryEntry
 from core.model.location import Location, Segment, Strand
@@ -101,6 +111,13 @@ class End:
     def __post_init__(self) -> None:
         if self.size < 0 or (self.kind is EndKind.BLUNT) != (self.size == 0):
             raise ValueError("a blunt end has no overhang, any other end has one")
+
+
+class Blunting(enum.Enum):
+    """How an end is made blunt. The value reads in the name of the treated part."""
+
+    FILL_IN = "filled in"  # Klenow, T4 DNA polymerase with dNTPs: only a 5' overhang
+    TRIM = "trimmed"  # T4 DNA polymerase (3' overhang), mung bean nuclease (either)
 
 
 @dataclass(frozen=True, slots=True)
@@ -167,6 +184,73 @@ class Part:
             right=replace(self.right, phosphate=phosphate),
         )
 
+    def blunted(self, left: Blunting | None = None, right: Blunting | None = None) -> Part:
+        """The part with its left and right end made blunt as asked (``None``: left alone).
+
+        The treated part is named after what was done. A 5' phosphate stays where it was
+        (shortcut: mung bean nuclease would leave one on a trimmed 5' end that had none;
+        treat it as unknown and set it with :meth:`with_phosphate` if it matters).
+
+        Raises:
+            ValueError: for a blunt end, or filling in an end that is not a 5' overhang.
+        """
+        if left is None and right is None:
+            return self
+        trimmed = [0, 0]
+        ends = []
+        for number, (end, how) in enumerate(((self.left, left), (self.right, right))):
+            if how is not None and end.kind is EndKind.BLUNT:
+                raise ValueError("a blunt end needs no treatment")
+            if how is Blunting.FILL_IN and end.kind is not EndKind.FIVE_PRIME:
+                raise ValueError("only a 5' overhang can be filled in")
+            trimmed[number] = end.size if how is Blunting.TRIM else 0
+            ends.append(End(phosphate=end.phosphate) if how else end)
+        if sum(trimmed) >= len(self):
+            raise ValueError("trimming would leave nothing of the part")
+        stop = len(self) - trimmed[1]
+        features = self.features
+        if any(trimmed):
+            whole = SequenceRecord(self.name, self.sequence, Topology.LINEAR, features=features)
+            features = clipped_features(whole, trimmed[0], stop)
+        done = ", ".join(
+            f"{side} end {how.value}"
+            for side, how in (("left", left), ("right", right))
+            if how is not None
+        )
+        return replace(
+            self,
+            name=f"{self.name} ({done})",
+            sequence=self.sequence[trimmed[0] : stop],
+            left=ends[0],
+            right=ends[1],
+            features=features,
+        )
+
+    def tailed(self, base: str) -> Part:
+        """The part with a one-base 3' overhang of ``base`` at both ends (TA cloning).
+
+        Taq and other polymerases without proofreading add a 3' A to a blunt product, and a
+        T-vector carries a 3' T at each end. The 3' tail protrudes on the top strand at the
+        right end and on the bottom strand at the left end, so the span grows by ``base`` at
+        the right and by its complement at the left. The 5' phosphates stay as they were.
+
+        Raises:
+            ValueError: if ``base`` is not one unambiguous base, or an end is not blunt.
+        """
+        base = normalize_nucleotides(base)
+        if len(base) != 1 or base not in "ACGT":
+            raise ValueError("a 3' tail is one base of DNA")
+        if self.left.kind is not EndKind.BLUNT or self.right.kind is not EndKind.BLUNT:
+            raise ValueError("only a blunt end takes a 3' tail")
+        return replace(
+            self,
+            name=f"{self.name} ({base}-tailed)",
+            sequence=complement(base) + self.sequence + base,
+            left=End(EndKind.THREE_PRIME, 1, self.left.phosphate),
+            right=End(EndKind.THREE_PRIME, 1, self.right.phosphate),
+            features=tuple(shifted(feature, 1) for feature in self.features),
+        )
+
 
 def joins(a: Part, b: Part) -> bool:
     """True if the right end of ``a`` fits the left end of ``b`` (phosphates aside)."""
@@ -176,6 +260,21 @@ def joins(a: Part, b: Part) -> bool:
         and end.size == start.size
         and a.sequence[len(a) - end.size :] == b.sequence[: start.size]
     )
+
+
+def mismatch(a: Part, b: Part) -> Message | None:
+    """Why the right end of ``a`` does not fit the left end of ``b``; ``None`` if it does
+    (phosphates aside, as for :func:`joins`)."""
+    if joins(a, b):
+        return None
+    end, start = a.right, b.left
+    if (end.kind is EndKind.BLUNT) != (start.kind is EndKind.BLUNT):
+        return Message("construct.mismatch_blunt")
+    if end.kind is not start.kind:
+        return Message("construct.mismatch_kind", first=end.kind.value, second=start.kind.value)
+    if end.size != start.size:
+        return Message("construct.mismatch_size", first=end.size, second=start.size)
+    return Message("construct.mismatch_bases", first=a.right_overhang, second=b.left_overhang)
 
 
 def _strands_open(a: Part, b: Part) -> int:
@@ -198,7 +297,7 @@ def parts_from_digest(record: SequenceRecord, result: Digest) -> tuple[Part, ...
             which includes a digest made for the other topology or for another sequence.
     """
     if record.is_single_stranded:
-        raise ValueError(f"{record.name}: only double-stranded DNA can be digested")
+        raise ValueError(Message("construct.single_stranded", record=record.name))
     length = len(record)
     if result.length != length or result.circular != record.is_circular:
         raise ValueError("the digest is not of this record (length or topology differ)")
@@ -210,7 +309,7 @@ def parts_from_digest(record: SequenceRecord, result: Digest) -> tuple[Part, ...
     if any((cut.enzyme.name, cut.top, cut.bottom) not in found for cut in result.cuts):
         raise ValueError("the digest is not of this record (its cuts are not in the sequence)")
     if any(fragment.is_circular for fragment in result.fragments):
-        raise ValueError(f"{record.name} is not cut: a ring has no ends to join")
+        raise ValueError(Message("construct.not_cut", record=record.name))
     return tuple(
         _part_from_fragment(record, fragment, f"{record.name} fragment {number}")
         for number, fragment in enumerate(result.fragments, 1)
@@ -231,7 +330,7 @@ def _part_from_fragment(record: SequenceRecord, fragment: Fragment, name: str) -
     stop = fragment.end + (length if fragment.wraps else 0)
     stop += right.size if right.kind is EndKind.FIVE_PRIME else 0
     sequence = (record.sequence * 3)[start + length : stop + length]
-    features = _clipped_features(record, start, stop)
+    features = clipped_features(record, start, stop)
     return Part(name, sequence, left, right, features, record.name)
 
 
@@ -253,7 +352,7 @@ def _unrolled(feature: Feature, length: int) -> list[Segment]:
     return unrolled[::-1] if strand is Strand.REVERSE else unrolled
 
 
-def _clipped_features(record: SequenceRecord, start: int, stop: int) -> tuple[Feature, ...]:
+def clipped_features(record: SequenceRecord, start: int, stop: int) -> tuple[Feature, ...]:
     """The features of ``record`` inside ``start..stop`` (which may run past the origin of
     a ring), in the coordinates of that stretch; a cut end is marked partial. A feature
     that the stretch holds twice (both ends of a ring cut once) gives two features."""
@@ -317,7 +416,7 @@ def _located(feature: Feature, segments: Iterable[Segment]) -> Feature:
     return replace(feature, location=Location(tuple(segments), feature.location.operator))
 
 
-def _shifted(feature: Feature, offset: int) -> Feature:
+def shifted(feature: Feature, offset: int) -> Feature:
     return _located(
         feature,
         (replace(s, start=s.start + offset, end=s.end + offset) for s in feature.location.segments),
@@ -379,7 +478,7 @@ def _join_halves(
         for b, right in enumerate(features):
             if b == a or b in taken or right is None:
                 continue
-            top_right = _top(_shifted(right, shift))
+            top_right = _top(shifted(right, shift))
             if not (
                 top_right
                 and top_right[0].fuzzy_start
@@ -464,7 +563,7 @@ class Product:
     @property
     def warnings(self) -> tuple[str, ...]:
         return tuple(
-            f"{j.left} | {j.right}: only one strand has a 5' phosphate, one nick stays open"
+            Message("construct.nick", left=j.left, right=j.right)
             for j in self.junctions
             if j.open_strands == 1
         )
@@ -485,7 +584,7 @@ def assemble(
     if not parts:
         raise AssemblyError("there is nothing to join")
     if len(parts) > MAX_PARTS:
-        raise AssemblyError(f"at most {MAX_PARTS} parts can be joined at once")
+        raise AssemblyError(Message("construct.too_many_parts", most=MAX_PARTS))
     forms = [(part, part.flipped()) for part in parts]
     fitting = _arrangements(forms, circular)
     if not fitting:
@@ -498,11 +597,7 @@ def assemble(
             for (a, fa), (b, fb), opened in _pairs(chain, circular, forms)
             if opened == 2
         )
-        raise AssemblyError(
-            "no 5' phosphate on either side of the junction "
-            + "; ".join(names)
-            + ": one side must be phosphorylated"
-        )
+        raise AssemblyError(Message("construct.no_phosphate", junctions="; ".join(names)))
     return tuple(_product(forms, chain, circular, name) for chain in sealed)
 
 
@@ -565,10 +660,7 @@ def _arrangements(forms: list[tuple[Part, Part]], circular: bool) -> list[Chain]
         nonlocal steps
         steps += 1
         if steps > STEP_LIMIT or len(found) > limit:
-            raise AssemblyError(
-                f"too many ways to join these parts (more than {MAX_PRODUCTS} molecules): "
-                "blunt or identical ends fit everywhere; join fewer parts"
-            )
+            raise AssemblyError(Message("construct.too_many_ways", most=MAX_PRODUCTS))
         if len(chain) == count:
             if not circular or joins(form(chain[-1]), form(chain[0])):
                 found.append(tuple(chain))
@@ -605,15 +697,15 @@ def _open(forms: list[tuple[Part, Part]], chain: Chain, circular: bool) -> list[
     return [opened for _, _, opened in _pairs(chain, circular, forms)]
 
 
-def _describe(part: Part, side: str) -> str:
+def _describe(part: Part, side: str) -> Message:
     end = part.left if side == "left" else part.right
     if end.kind is EndKind.BLUNT:
-        return "blunt"
+        return Message("construct.end_blunt")
     bases = part.left_overhang if side == "left" else part.right_overhang
-    return f"{end.kind.value} overhang {bases}"
+    return Message("construct.end_overhang", kind=end.kind.value, bases=bases)
 
 
-def _why_not_joined(forms: list[tuple[Part, Part]], circular: bool) -> str:
+def _why_not_joined(forms: list[tuple[Part, Part]], circular: bool) -> Message:
     """What keeps the parts from joining: the ends that fit no other part's end."""
     lonely = []
     for index, (part, _) in enumerate(forms):
@@ -624,12 +716,19 @@ def _why_not_joined(forms: list[tuple[Part, Part]], circular: bool) -> str:
             for form in pair
         ]
         if not any(joins(other, part) for other in others):
-            lonely.append(f"{part.name}: its left end ({_describe(part, 'left')})")
+            lonely.append(
+                Message("construct.lonely_left", part=part.name, end=_describe(part, "left"))
+            )
         if not any(joins(part, other) for other in others):
-            lonely.append(f"{part.name}: its right end ({_describe(part, 'right')})")
+            lonely.append(
+                Message("construct.lonely_right", part=part.name, end=_describe(part, "right"))
+            )
     if lonely:
-        return "incompatible ends, these fit no end of the other parts: " + "; ".join(lonely)
-    return "the ends fit in pairs, but no arrangement joins every part once"
+        listed = lonely[0]
+        for item in lonely[1:]:
+            listed = Message("construct.list", first=listed, rest=item)
+        return Message("construct.incompatible_ends", ends=listed)
+    return Message("construct.ends_in_pairs")
 
 
 def _product(forms: list[tuple[Part, Part]], chain: Chain, circular: bool, name: str) -> Product:
@@ -646,7 +745,7 @@ def _product(forms: list[tuple[Part, Part]], chain: Chain, circular: bool, name:
     sequence = sequence[:length]
 
     features: list[Feature | None] = [
-        _shifted(feature, offset)
+        shifted(feature, offset)
         for part, offset in zip(ordered, offsets, strict=True)
         for feature in part.features
     ]
@@ -701,6 +800,7 @@ def _distinct(features: Iterable[Feature]) -> list[Feature]:
 __all__ = [
     "MAX_PARTS",
     "AssemblyError",
+    "Blunting",
     "End",
     "Junction",
     "Part",
@@ -708,7 +808,10 @@ __all__ = [
     "Product",
     "assemble",
     "assemble_unique",
+    "clipped_features",
     "join_in_order",
     "joins",
+    "mismatch",
     "parts_from_digest",
+    "shifted",
 ]

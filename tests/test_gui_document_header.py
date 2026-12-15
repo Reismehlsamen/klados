@@ -83,7 +83,12 @@ def test_task_buttons_trigger_the_menu_actions(window: MainWindow) -> None:
     assert buttons["primers"].defaultAction() is window.design_primers_action
     assert buttons["digest"].defaultAction() is window.digest_action
     assert buttons["reads"].defaultAction() is window.sequencing_action
-    assert buttons["cloning"].menu().actions() == window._cloning_actions
+    assert buttons["cloning"].menu().actions() == [
+        *window._cloning_actions,
+        window.ligation_action,
+        window.gateway_action,
+        window.pcr_action,
+    ]
 
 
 def test_view_switch_names_its_views(window: MainWindow) -> None:

@@ -35,7 +35,8 @@ def test_what_is_written_is_read_back(tmp_path: Path, fmt: AlignmentFormat) -> N
     write_alignment(path, ROWS, fmt, conservation)
     result = read_alignment(path)
     assert result.rows == ROWS
-    assert result.warnings == ()
+    if fmt is not AlignmentFormat.CLONE_MANAGER:  # reading it always says what is left out
+        assert result.warnings == ()
 
 
 def test_clustal_of_other_programs_is_read_as_biopython_reads_it() -> None:
@@ -163,6 +164,35 @@ def test_clone_manager_alignment_is_read(tmp_path: Path) -> None:
     assert read.rows == ROWS
     assert read.warnings == (
         "Clone Manager display settings and the files the rows came from are not imported.",
+    )
+
+
+def test_clone_manager_alignment_is_written_as_clone_manager_does(tmp_path: Path) -> None:
+    """The fields and their order, as in a file Clone Manager saved."""
+    path = tmp_path / "Alignment.am4"
+    warnings = write_alignment(
+        path, (("read 1", "--AC-G"), ("Ωβ", "TTACTG")), AlignmentFormat.CLONE_MANAGER
+    )
+    assert warnings == [
+        "Ωβ: written as '??', because Clone Manager files cannot hold all its characters."
+    ]
+
+    def row(letters: bytes, residues: int, name: bytes) -> tuple[int, bytes]:
+        numbers = {0x0902: 0, 0x0903: residues, 0x0908: 1, 0x0909: residues, 0x090A: 0}
+        fields = [(0x0800, letters + b"\0"), (0x0801, b"\0")]
+        fields += [(tag, struct.pack("<i", number)) for tag, number in numbers.items()]
+        fields += [(0x0C00, name + b"\0"), (0x0C01, name + b"\0")]
+        return 0x0409, _cm_record(0x0009, fields)
+
+    settings = bytes.fromhex("01000400010002000000000000000000")
+    assert path.read_bytes() == b"\x1aSES\x04\0\0\0" + _cm_record(
+        0x000A,
+        [
+            row(b"--AC-G", 3, b"read 1"),
+            row(b"TTACTG", 6, b"??"),
+            (0x0800, settings),
+            (0x0900, bytes(4)),
+        ],
     )
 
 

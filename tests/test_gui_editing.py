@@ -20,7 +20,7 @@ from core.model import Feature, Location, Qualifier, Segment, SequenceRecord, St
 from gui import main_window as main_window_module
 from gui.dialogs import FeatureDialog
 from gui.find_bar import FEATURE_MODE, SEQUENCE_MODE
-from gui.main_window import MainWindow
+from gui.main_window import OWN_FRAMES, MainWindow
 from gui.selection import Selection
 from gui.sequence_view import SequenceView
 from gui.translation_dialog import TranslationDialog
@@ -575,6 +575,44 @@ def test_translation_frames(loaded: MainWindow) -> None:
     loaded.set_translation(0)
     assert view.translation_frames == ()
     assert view.layout_.row_height(0) == pytest.approx(with_frames - 6 * line_height)
+
+
+def test_every_gene_in_its_own_frame(window: MainWindow, tmp_path: Path) -> None:
+    window.load_file(Path(__file__).parent / "reference" / "pBR322_J01749.1.gb")
+    view = window.sequence_view
+    plain_height = view.layout_.row_height(0)
+    line_height = view.layout_.metrics.line_height
+
+    window.translation_combo.activated.emit(window.translation_combo.findData(OWN_FRAMES))
+    assert window.translation_actions[OWN_FRAMES].isChecked()
+    assert window.translation_combo.currentData() == OWN_FRAMES
+    (line,) = view.gene_lines
+    assert line.residues_between(85, 95) == [(86, "M"), (89, "K"), (92, "S")]
+    assert view.layout_.row_height(0) == pytest.approx(plain_height + line_height)
+    assert window.sequence_panel.legend == ""
+    assert not view.grab().isNull()
+    assert window.print_sequence(_pdf_printer(tmp_path / "genes.pdf")) >= 1
+
+    # It follows an edit and undo, and does not need the ORFs to be shown.
+    window.selection.select_range(0, 0)
+    window.insert_bases("A")
+    assert view.gene_lines[0].residues_between(86, 88) == [(87, "M")]
+    window.undo_action.trigger()
+    assert view.gene_lines == (line,)
+    window.set_orfs_shown(True)
+    window.set_orfs_shown(False)
+    assert view.gene_lines == (line,)
+
+    window.set_translation(3)
+    assert view.gene_lines == () and view.translation_frames == (1, 2, 3)
+
+    # Without a gene there is no line, and the legend says so.
+    path = tmp_path / "none.fasta"
+    path.write_text(">none\n" + "ACGT" * 20 + "\n", encoding="utf-8")
+    window.load_file(path)
+    window.set_translation(OWN_FRAMES)
+    assert view.translations == ()
+    assert "No CDS or ORF" in window.sequence_panel.legend_label.text()
 
 
 def test_edit_keeps_the_scroll_position(window: MainWindow, tmp_path: Path, qapp) -> None:

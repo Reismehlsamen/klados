@@ -37,7 +37,23 @@ from core.cloning.assembly import (
     design_assembly_primers,
     vector_backbone,
 )
-from core.cloning.mutagenesis import MutagenesisDesign, design_mutagenesis_primers
+from core.cloning.construct import Part
+from core.cloning.golden_gate import (
+    GoldenGatePlan,
+    GoldenGatePrimerPair,
+    design_golden_gate_primers,
+    golden_gate_vector,
+    plan_golden_gate,
+    type_iis,
+)
+from core.cloning.mutagenesis import (
+    MAX_SOLUTIONS,
+    MutagenesisDesign,
+    SilentChange,
+    SilentGoal,
+    design_mutagenesis_primers,
+    silent_changes,
+)
 from core.cloning.primers import TailedPair, template_part
 from core.cloning.restriction_cloning import (
     EnzymeSuitability,
@@ -61,6 +77,11 @@ from gui.settings import (
     walk_settings,
     walk_uses_primer_list,
 )
+
+try:
+    from core.cloning.gateway import GatewayPrimerPair, design_gateway_primers
+except ModuleNotFoundError:  # left out of the public release while its patent status is open
+    design_gateway_primers = None
 
 if TYPE_CHECKING:
     from gui.main_window import MainWindow
@@ -415,6 +436,30 @@ class PrimerPlanner(QObject):
             rules=self._window.binding_rules,
         )
 
+    def design_gateway(
+        self,
+        region: tuple[int, int],
+        *,
+        settings: DesignSettings | None = None,
+    ) -> list[GatewayPrimerPair]:
+        """Primers with attB tails that amplify the region of the shown record for a BP.
+
+        Raises:
+            ValueError: if no sequence is shown or primer3 cannot work with the input.
+        """
+        record = self._require()
+        if settings is not None:
+            self.cloning_settings = settings
+            save_cloning_design_settings(settings)
+        return design_gateway_primers(
+            record.sequence,
+            *region,
+            circular=record.is_circular,
+            settings=self.cloning_settings,
+            conditions=self._window.primer_conditions,
+            rules=self._window.binding_rules,
+        )
+
     def design_mutagenesis(
         self,
         start: int,
@@ -432,6 +477,11 @@ class PrimerPlanner(QObject):
         if settings is not None:
             self.cloning_settings = settings
             save_cloning_design_settings(settings)
+        return self._mutagenesis(record, start, end, replacement)
+
+    def _mutagenesis(
+        self, record: SequenceRecord, start: int, end: int, replacement: str
+    ) -> MutagenesisDesign:
         return design_mutagenesis_primers(
             record.sequence,
             start,
@@ -442,6 +492,93 @@ class PrimerPlanner(QObject):
             conditions=self._window.primer_conditions,
             rules=self._window.binding_rules,
         )
+
+    def design_silent(
+        self,
+        start: int,
+        end: int,
+        enzyme: Enzyme,
+        goal: SilentGoal,
+        *,
+        settings: DesignSettings | None = None,
+        limit: int = MAX_SOLUTIONS,
+    ) -> list[tuple[SilentChange, MutagenesisDesign]]:
+        """The silent ways to add or remove a site of ``enzyme``, each with its primers.
+
+        Raises:
+            ValueError: if no sequence is shown, the stretch has no reading frame, or no
+                silent change reaches the goal.
+        """
+        record = self._require()
+        if settings is not None:
+            self.cloning_settings = settings
+            save_cloning_design_settings(settings)
+        return [
+            (change, self._mutagenesis(record, change.start, change.end, change.replacement))
+            for change in silent_changes(
+                record, start, end, enzyme, goal, settings=self.cloning_settings, limit=limit
+            )
+        ]
+
+    def golden_gate_enzymes(self) -> list[Enzyme]:
+        """The enzymes of the chosen selection that can do Golden Gate."""
+        usable = []
+        for enzyme in self.enzymes():
+            try:
+                type_iis(enzyme)
+            except ValueError:
+                continue
+            usable.append(enzyme)
+        return usable
+
+    def golden_gate_vector(self, vector: SequenceRecord, enzyme: Enzyme) -> Part:
+        """The destination vector as a part, cut as DNA grown with the chosen methylation.
+
+        Raises:
+            ValueError: if it is not a ring that ``enzyme`` cuts to exactly one piece
+                without its sites.
+        """
+        return golden_gate_vector(vector, enzyme, methylation=self.methylation())
+
+    def design_golden_gate(
+        self,
+        source: SequenceRecord,
+        start: int,
+        end: int,
+        enzyme: Enzyme,
+        left: str,
+        right: str,
+        *,
+        settings: DesignSettings | None = None,
+    ) -> list[GoldenGatePrimerPair]:
+        """Primers with Golden Gate tails for ``source[start:end]``, fewest problems first.
+
+        Raises:
+            ValueError: if primer3 cannot work with the input or an overhang does not fit.
+        """
+        if settings is not None:
+            self.cloning_settings = settings
+            save_cloning_design_settings(settings)
+        return design_golden_gate_primers(
+            source.sequence,
+            start,
+            end,
+            enzyme,
+            left,
+            right,
+            circular=source.is_circular,
+            settings=self.cloning_settings,
+            conditions=self._window.primer_conditions,
+            rules=self._window.binding_rules,
+        )
+
+    def plan_golden_gate(self, enzyme: Enzyme, parts: list[Part], name: str) -> GoldenGatePlan:
+        """The ring the parts make, the first being the vector (see ``plan_golden_gate``)."""
+        return plan_golden_gate(enzyme, parts, name=name, methylation=self.methylation())
+
+    def open_construct(self, record: SequenceRecord, parent: QWidget | None = None) -> bool:
+        """Keep a constructed record in a file of its own and show it; see the window."""
+        return self._window.open_new_file(record, parent)
 
     def cloning_primers(self, pair: TailedPair, name: str, what: str) -> list[Primer]:
         """A designed pair as primers ``name-F`` and ``name-R`` for the primer list."""
@@ -474,6 +611,11 @@ class PrimerPlanner(QObject):
         dialog.exec()
         dialog.deleteLater()
 
+    def show_golden_gate_dialog(self) -> None:
+        from gui.golden_gate_dialog import GoldenGateDialog  # it imports this module
+
+        self._show(GoldenGateDialog)
+
     def cloning_menu(self, parent: QWidget | None = None) -> QMenu:
         """The menu of the cloning primer dialogs, with its actions.
 
@@ -493,12 +635,31 @@ class PrimerPlanner(QObject):
             self.tr("Primers whose tails are the ends of a linearised vector")
         )
         self.assembly_action.triggered.connect(lambda: self._show(_dialogs().AssemblyPrimersDialog))
+        self.gateway_action = QAction(self.tr("With att&B Tails (Gateway BP)..."), self)
+        self.gateway_action.setToolTip(
+            self.tr("Primers whose tails are the attB sites a BP reaction recombines")
+        )
+        self.gateway_action.triggered.connect(lambda: self._show(_dialogs().GatewayPrimersDialog))
+        self.gateway_action.setVisible(design_gateway_primers is not None)
         self.mutagenesis_action = QAction(self.tr("For &Mutagenesis..."), self)
         self.mutagenesis_action.setToolTip(
             self.tr("Back-to-back primers that change, insert or delete bases")
         )
         self.mutagenesis_action.triggered.connect(lambda: self._show(_dialogs().MutagenesisDialog))
-        menu.addActions([self.restriction_action, self.assembly_action, self.mutagenesis_action])
+        self.golden_gate_action = QAction(self.tr("For Golden Gate &Assembly..."), self)
+        self.golden_gate_action.setToolTip(
+            self.tr("Primers with type IIS tails for several parts, and the ring they make")
+        )
+        self.golden_gate_action.triggered.connect(self.show_golden_gate_dialog)
+        menu.addActions(
+            [
+                self.restriction_action,
+                self.assembly_action,
+                self.gateway_action,
+                self.mutagenesis_action,
+                self.golden_gate_action,
+            ]
+        )
         self.update_actions()
         return menu
 
@@ -506,9 +667,13 @@ class PrimerPlanner(QObject):
         """Enable the cloning actions where they can work: a sequence must be shown, and
         the restriction and assembly dialogs need a region to amplify."""
         region = self.insert_region() is not None
+        golden_gate = getattr(self, "golden_gate_action", None)
+        if golden_gate is not None:
+            golden_gate.setEnabled(self.can_plan())
         for action, needs_region in (
             (getattr(self, "restriction_action", None), True),
             (getattr(self, "assembly_action", None), True),
+            (getattr(self, "gateway_action", None), True),
             (getattr(self, "mutagenesis_action", None), False),
         ):
             if action is not None:

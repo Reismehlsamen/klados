@@ -1865,6 +1865,43 @@ def main(argv: Sequence[str] | None = None) -> int:
         "zu öffnen.",
     )
 
+    # ------------------------------------------------------------ structure
+    # Yeast tRNA-Phe as encoded (no modified bases), from the open crystal structure PDB 1EHZ.
+    trna = "GCGGAUUUAGCUCAGUUGGGAGAGCGCCAGACUGAAGAUCUGGAGGUCCUGUGUUCGAUCCACAGAAUUCGCACCA"
+    out.write(
+        "structure/tRNA-Phe_yeast.fasta",
+        fasta([("tRNA-Phe_yeast", trna)]),
+        "tRNA-Phe aus Hefe (76 nt, Sequenz aus PDB 1EHZ, ohne modifizierte Basen). FASTA mit "
+        "U, wird als RNA erkannt. Erwartet: Kleeblatt aus Akzeptor-, D-, Anticodon- und T-Arm.",
+    )
+    hairpins = "GGGAGACGCGCUUCGGCGCGUCAAAAGGCUCGAAAGAGCCAAAAGCAUCCGAAAGGAUGCUUU"
+    record = SeqRecord(
+        Seq(hairpins),
+        id="hairpins",
+        name="hairpins",
+        description="three synthetic RNA hairpins",
+        annotations={"molecule_type": "RNA", "topology": "linear", "date": DATE},
+        features=[
+            SeqFeature(
+                SimpleLocation(start, end, 1), "misc_structure", qualifiers={"label": [label]}
+            )
+            for start, end, label in (
+                (4, 22, "hairpin 1"),
+                (26, 40, "hairpin 2"),
+                (41, 63, "hairpin 3"),
+            )
+        ],
+    )
+    handle = io.StringIO()
+    SeqIO.write(record, handle, "genbank")
+    out.write(
+        "structure/hairpins.gb",
+        handle.getvalue(),
+        "Erfundene RNA (63 nt, GenBank mit Molekültyp RNA) aus drei Haarnadeln mit UUCG- bzw. "
+        "GAAA-Schleife; jede ist als misc_structure markiert. Erwartet: drei getrennte Haarnadeln, "
+        "auch einzeln über die Auswahl eines Features.",
+    )
+
     readme = render_readme(out, plasmids, search, library)
     out.write("README.md", readme, "Diese Datei.")
     print(f"Wrote {len(out.entries)} files to {out.root}")
@@ -1897,6 +1934,11 @@ SECTIONS = {
         "Alignments",
         "EGFP-Varianten mit bekannten Änderungen; das richtige Alignment ist aus ihrer "
         "Herstellung bekannt, nicht aus einem Alignment-Programm.",
+    ),
+    "structure": (
+        "Sekundärstruktur",
+        "RNA zum Ausprobieren der Faltung. Die Strukturen sind aus der Literatur bzw. aus dem "
+        "Entwurf bekannt, nicht aus Klados.",
     ),
     "clone_manager": (
         "Clone Manager",

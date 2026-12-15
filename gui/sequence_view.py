@@ -14,19 +14,21 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 
-from PySide6.QtCore import QEvent, QLocale, QPoint, QPointF, QRect, QRectF, Qt, Signal
+from PySide6.QtCore import QEvent, QLocale, QPoint, QPointF, QRect, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import (
     QContextMenuEvent,
     QKeyEvent,
     QMouseEvent,
     QPainter,
     QPaintEvent,
+    QPalette,
     QResizeEvent,
 )
 from PySide6.QtPrintSupport import QPrinter
-from PySide6.QtWidgets import QAbstractScrollArea, QToolTip, QWidget
+from PySide6.QtWidgets import QAbstractScrollArea, QLabel, QToolTip, QWidget
 
 from core.analysis import CutSite, FrameTranslation, translate_frame
+from core.analysis.gene_lines import GeneLine, TranslationLine
 from core.analysis.orf import Orf
 from core.model import IUPAC_DNA, IUPAC_RNA, SequenceRecord
 from gui.cut_text import cut_tooltip
@@ -49,10 +51,14 @@ from gui.sequence_paint import (
     primer_site_of_bar,
     sequence_font,
 )
+from gui.spacing import SPACE_XS
 
 __all__ = ["SequenceView", "sequence_font"]
 
 _BASE_KEYS = IUPAC_DNA | IUPAC_RNA
+
+#: How long the left button is held until the position under the pointer is shown.
+HOLD_MS = 400
 
 
 class SequenceView(QAbstractScrollArea):
@@ -71,6 +77,7 @@ class SequenceView(QAbstractScrollArea):
         # What the layout was made from, so that the next one can take over from it.
         self._laid_out: PreviousLayout | None = None
         self._frames: tuple[int, ...] = ()
+        self._gene_lines: tuple[GeneLine, ...] = ()
         self._single_stranded = False
         self._translations: dict[int, FrameTranslation] = {}
         self._cuts: tuple[CutSite, ...] = ()
@@ -81,6 +88,18 @@ class SequenceView(QAbstractScrollArea):
         self._anchor: int | None = None
         self._dragging = False
         self._selecting = False  # True while this view itself changes the selection
+
+        # The position under the pointer, shown while the left button is held.
+        self._pointer = QPointF()
+        self._hold_timer = QTimer(self, singleShot=True, interval=HOLD_MS)
+        self._hold_timer.timeout.connect(self._show_held_position)
+        self._held_position = QLabel(self.viewport())
+        self._held_position.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self._held_position.setBackgroundRole(QPalette.ColorRole.ToolTipBase)
+        self._held_position.setForegroundRole(QPalette.ColorRole.ToolTipText)
+        self._held_position.setAutoFillBackground(True)
+        self._held_position.setContentsMargins(SPACE_XS, 0, SPACE_XS, 0)
+        self._held_position.hide()
 
         self._fonts = SequenceFonts.for_screen(self.font())
 
@@ -109,6 +128,15 @@ class SequenceView(QAbstractScrollArea):
     def translation_frames(self) -> tuple[int, ...]:
         return self._frames
 
+    @property
+    def gene_lines(self) -> tuple[GeneLine, ...]:
+        return self._gene_lines
+
+    @property
+    def translations(self) -> tuple[TranslationLine, ...]:
+        """The lines of protein under the strands: the frames, then those of genes."""
+        return (*(self._translation(frame) for frame in self._frames), *self._gene_lines)
+
     def set_record(
         self,
         record: SequenceRecord | None,
@@ -117,20 +145,22 @@ class SequenceView(QAbstractScrollArea):
         cuts: Sequence[CutSite] = (),
         orfs: Sequence[Orf] = (),
         primer_sites: Sequence[PrimerSite] = (),
+        gene_lines: Sequence[GeneLine] = (),
     ) -> None:
         """Show a record. ``keep_position`` keeps the scroll position, for edits.
 
-        Cut sites, ORFs and primer sites belong to a record: those given here are shown
-        with it, which lays the sequence out once instead of three times.
+        Cut sites, ORFs, primer sites and gene lines belong to a record: those given here
+        are shown with it, which lays the sequence out once instead of four times.
         """
         self._record = record
         self._cuts = tuple(cuts)
         self._orfs = tuple(orfs)
         self._primer_sites = tuple(primer_sites)
+        self._gene_lines = tuple(gene_lines)
         self._translations = {}
         self._caret = None
         self._anchor = None
-        self._dragging = False
+        self._stop_dragging()
         if not keep_position:
             self.verticalScrollBar().setValue(0)
         self._relayout()
@@ -147,17 +177,22 @@ class SequenceView(QAbstractScrollArea):
 
     def set_cut_sites(self, cuts: tuple[CutSite, ...] | list[CutSite]) -> None:
         """The cut sites to mark; they must belong to the record shown."""
-        self.set_annotations(cuts, self._orfs)
+        self.set_annotations(cuts, self._orfs, self._gene_lines)
 
-    def set_annotations(self, cuts: Sequence[CutSite], orfs: Sequence[Orf]) -> None:
-        """The cut sites and ORFs to show, in one layout pass; they must belong to the
-        record shown."""
-        cuts, orfs = tuple(cuts), tuple(orfs)
+    def set_annotations(
+        self,
+        cuts: Sequence[CutSite],
+        orfs: Sequence[Orf],
+        gene_lines: Sequence[GeneLine] = (),
+    ) -> None:
+        """The cut sites, the ORFs and the genes to translate, in one layout pass; they
+        must belong to the record shown."""
+        cuts, orfs, gene_lines = tuple(cuts), tuple(orfs), tuple(gene_lines)
         # Compared by identity first: an edit of a large construct gives new cut sites
         # anyway, and comparing ten thousand of them would cost more than it saves.
-        if _same(cuts, self._cuts) and _same(orfs, self._orfs):
+        if _same(cuts, self._cuts) and _same(orfs, self._orfs) and gene_lines == self._gene_lines:
             return
-        self._cuts, self._orfs = cuts, orfs
+        self._cuts, self._orfs, self._gene_lines = cuts, orfs, gene_lines
         self._relayout()
 
     @property
@@ -166,7 +201,7 @@ class SequenceView(QAbstractScrollArea):
 
     def set_orfs(self, orfs: tuple[Orf, ...] | list[Orf]) -> None:
         """The ORFs to show under the strands; they must belong to the record shown."""
-        self.set_annotations(self._cuts, orfs)
+        self.set_annotations(self._cuts, orfs, self._gene_lines)
 
     @property
     def primer_sites(self) -> tuple[PrimerSite, ...]:
@@ -286,7 +321,7 @@ class SequenceView(QAbstractScrollArea):
             self._record,
             printer,
             self.font(),
-            frames=self._frames,
+            translations=self.translations,
             cuts=self._cuts,
             orfs=self._orfs,
             primer_sites=self._primer_sites,
@@ -319,7 +354,7 @@ class SequenceView(QAbstractScrollArea):
             self._fonts,
             self.viewport().width(),
             strands=1 if self._shows_one_strand() else 2,
-            frames=self._frames,
+            translation_lines=len(self._frames) + len(self._gene_lines),
             cuts=self._cuts,
             orfs=self._orfs,
             primer_sites=self._primer_sites,
@@ -384,8 +419,7 @@ class SequenceView(QAbstractScrollArea):
             self._record,
             layout,
             self._fonts,
-            self._translation,
-            self._frames,
+            self.translations,
             self._cuts,
             self._orfs,
             self._primer_sites,
@@ -472,6 +506,8 @@ class SequenceView(QAbstractScrollArea):
         extend = bool(event.modifiers() & Qt.KeyboardModifier.ShiftModifier)
         anchor = self._anchor if extend and self._anchor is not None else position
         self._dragging = True
+        self._pointer = event.position()
+        self._hold_timer.start()
         self._select(anchor, position)
 
     def contextMenuEvent(self, event: QContextMenuEvent) -> None:
@@ -503,6 +539,9 @@ class SequenceView(QAbstractScrollArea):
                 bar.setValue(bar.value() - bar.singleStep())
             elif event.position().y() > self.viewport().height():
                 bar.setValue(bar.value() + bar.singleStep())
+            self._pointer = event.position()
+            if self._held_position.isVisible():
+                self._show_held_position()
             return
         if self._layout.bar_at(x, y) is not None or self._layout.cut_label_at(x, y) is not None:
             self.viewport().setCursor(Qt.CursorShape.PointingHandCursor)
@@ -512,7 +551,33 @@ class SequenceView(QAbstractScrollArea):
             self.viewport().setCursor(Qt.CursorShape.ArrowCursor)
 
     def mouseReleaseEvent(self, event: QMouseEvent) -> None:
+        self._stop_dragging()
+
+    def _stop_dragging(self) -> None:
         self._dragging = False
+        self._hold_timer.stop()
+        self._held_position.hide()
+
+    def _show_held_position(self) -> None:
+        """Show the number of the base under the pointer, small above its strands (below
+        them where there is no room)."""
+        layout = self._layout
+        if layout is None or layout.length == 0:
+            return
+        scroll = self.verticalScrollBar().value()
+        base = layout.nearest_base(self._pointer.x(), self._pointer.y() + scroll)
+        row = layout.row_of(base)
+        label = self._held_position
+        label.setText(QLocale().toString(base + 1))
+        label.adjustSize()
+        middle = layout.x_of(base - layout.row_start(row)) + layout.metrics.char_width / 2
+        x = min(max(round(middle - label.width() / 2), 0), self.viewport().width() - label.width())
+        y = round(layout.strands_top(row)) - scroll - label.height() - SPACE_XS
+        if y < 0:
+            y = round(layout.strands_bottom(row)) - scroll + SPACE_XS
+        label.move(x, min(max(y, 0), self.viewport().height() - label.height()))
+        label.show()
+        label.raise_()
 
     def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
         if event.button() != Qt.MouseButton.LeftButton or self._layout is None:

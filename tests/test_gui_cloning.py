@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 from PySide6.QtWidgets import QApplication
 
-from core.cloning.mutagenesis import ChangeKind
+from core.cloning.mutagenesis import ChangeKind, SilentGoal
 from core.io import read_file
 from core.model import reverse_complement
 from gui.cloning_dialogs import (
@@ -203,7 +203,7 @@ def test_the_mutagenesis_dialog_designs_a_substitution(pbr: MainWindow) -> None:
     dialog.run()
     assert dialog.table.rowCount() == 1
     assert dialog.table.item(0, 4).text() == ChangeKind.SUBSTITUTION.value
-    assert dialog._design.result == PBR322[:1000] + new_base + PBR322[1001:]
+    assert dialog._selected().result == PBR322[:1000] + new_base + PBR322[1001:]
     # The forward primer begins with the new base and the two primers meet there.
     forward = dialog.table.item(0, 0).text()
     assert forward.startswith(new_base)
@@ -220,14 +220,14 @@ def test_the_mutagenesis_dialog_deletes_and_inserts(pbr: MainWindow) -> None:
     assert not dialog.replacement_edit.isVisible()
     dialog.run()
     assert dialog.table.item(0, 4).text() == ChangeKind.DELETION.value
-    assert len(dialog._design.result) == len(PBR322) - 30
+    assert len(dialog._selected().result) == len(PBR322) - 30
     dialog.kind_combo.setCurrentIndex(dialog.kind_combo.findData(ChangeKind.INSERTION))
     assert not dialog.end_box.isVisible()  # an insertion removes nothing
     dialog.start_box.setValue(1001)
     dialog.replacement_edit.setText("GGTACC")
     dialog.run()
     assert dialog.table.item(0, 4).text() == ChangeKind.INSERTION.value
-    assert dialog._design.result == PBR322[:1000] + "GGTACC" + PBR322[1000:]
+    assert dialog._selected().result == PBR322[:1000] + "GGTACC" + PBR322[1000:]
     dialog.deleteLater()
 
 
@@ -239,10 +239,63 @@ def test_the_mutagenesis_dialog_reports_what_cannot_work(pbr: MainWindow) -> Non
     assert "Nothing would change" in dialog.preview.toPlainText()
     dialog.run()
     assert dialog.table.rowCount() == 0
-    assert dialog._design is None
+    assert not dialog._designs
     dialog.replacement_edit.setText("ACGTN")
     dialog.run()
     assert dialog.message.text()  # a degenerate base is refused, with a reason
+    dialog.deleteLater()
+
+
+# --- silent mutagenesis ----------------------------------------------------------------
+
+
+def _silent(window: MainWindow, goal: SilentGoal, enzyme: str) -> MutagenesisDialog:
+    dialog = MutagenesisDialog(window.primer_planner, window)
+    dialog.kind_combo.setCurrentIndex(dialog.kind_combo.findData(goal))
+    assert dialog.enzyme_combo.findText(enzyme) >= 0, "the enzyme is not in the selection"
+    dialog.enzyme_combo.setCurrentIndex(dialog.enzyme_combo.findText(enzyme))
+    return dialog
+
+
+def test_the_mutagenesis_dialog_adds_a_site_silently(pbr: MainWindow) -> None:
+    pbr.selection.select_range(118, 124)
+    dialog = _silent(pbr, SilentGoal.ADD, "KpnI")
+    assert dialog.replacement_edit.isHidden()  # there are no bases to type in
+    assert not dialog.enzyme_combo.isHidden()
+    assert "KpnI reads GGTACC" in dialog.preview.toPlainText()
+    assert dialog.run()
+    assert dialog.table.item(0, 4).text() == "1 base(s) changed"
+    result = dialog._selected().result
+    assert len(result) == len(PBR322)
+    assert "GGTACC" in result[112:130] and "GGTACC" not in PBR322[112:130]
+    dialog.name_edit.setText("kpn")
+    dialog.add_to_list()
+    added = pbr.primer_library.primers()[-2:]
+    assert [primer.name for primer in added] == ["kpn-F", "kpn-R"]
+    assert "silent mutagenesis" in added[0].description
+    dialog.deleteLater()
+
+
+def test_the_mutagenesis_dialog_removes_a_site_silently(pbr: MainWindow) -> None:
+    pbr.selection.select_range(374, 380)  # the one BamHI site, inside the tet gene
+    dialog = _silent(pbr, SilentGoal.REMOVE, "BamHI")
+    assert dialog.run()
+    assert dialog.table.rowCount() > 1  # several ways out, each with its own count
+    assert dialog.table.item(0, 4).text() == "1 base(s) changed"
+    assert "silent change" in dialog.message.text()
+    dialog.table.selectRow(0)
+    assert "Silent change at 379..379" in dialog.details.toPlainText()
+    assert "GGATCC" not in dialog._selected().result
+    assert dialog.what() == "silent mutagenesis"
+    dialog.deleteLater()
+
+
+def test_the_mutagenesis_dialog_reports_a_stretch_without_a_frame(pbr: MainWindow) -> None:
+    pbr.selection.select_range(10, 30)  # in front of the tet gene, in no CDS at all
+    dialog = _silent(pbr, SilentGoal.ADD, "KpnI")
+    assert not dialog.run()
+    assert "not inside a CDS" in dialog.message.text()
+    assert dialog.table.rowCount() == 0
     dialog.deleteLater()
 
 

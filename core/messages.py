@@ -92,6 +92,11 @@ TEMPLATES: dict[str, str] = {
         "Message",
         "Clone Manager display settings and the files the rows came from are not imported.",
     ),
+    "clonemanager.name_changed": QT_TRANSLATE_NOOP(
+        "Message",
+        "{name}: written as {written!r}, because Clone Manager files cannot hold all its "
+        "characters.",
+    ),
     "clonemanager.enzymes": QT_TRANSLATE_NOOP(
         "Message", "{file}: the enzymes chosen for display in Clone Manager are not imported."
     ),
@@ -300,6 +305,89 @@ TEMPLATES: dict[str, str] = {
     "walk.negative_overlap": QT_TRANSLATE_NOOP(
         "Message", "the overlap of the reads cannot be negative"
     ),
+    # PCR simulation (core/cloning/pcr.py)
+    "pcr.single_stranded": QT_TRANSLATE_NOOP(
+        "Message", "{record}: PCR needs double-stranded DNA as the template"
+    ),
+    "pcr.no_binding_site": QT_TRANSLATE_NOOP("Message", "{primer} does not bind {record}"),
+    "pcr.same_direction": QT_TRANSLATE_NOOP(
+        "Message",
+        "{first} and {second} read in the same direction on {record}, so there is nothing "
+        "between them to amplify",
+    ),
+    "pcr.facing_away": QT_TRANSLATE_NOOP(
+        "Message",
+        "{first} and {second} point away from each other on {record}; "
+        "only a ring would give a product, across its origin",
+    ),
+    "pcr.too_far_apart": QT_TRANSLATE_NOOP(
+        "Message",
+        "{first} and {second} are too far apart on {record}: the shortest product would be "
+        "{size} bp, and products up to {limit} bp are simulated",
+    ),
+    # Joining parts by their ends (core/cloning/construct.py, ligation.py)
+    "construct.single_stranded": QT_TRANSLATE_NOOP(
+        "Message", "{record}: only double-stranded DNA can be digested"
+    ),
+    "construct.not_cut": QT_TRANSLATE_NOOP(
+        "Message", "{record} is not cut: a ring has no ends to join"
+    ),
+    "construct.nick": QT_TRANSLATE_NOOP(
+        "Message", "{left} | {right}: only one strand has a 5' phosphate, one nick stays open"
+    ),
+    "construct.too_many_parts": QT_TRANSLATE_NOOP(
+        "Message", "at most {most} parts can be joined at once"
+    ),
+    "construct.too_many_ways": QT_TRANSLATE_NOOP(
+        "Message",
+        "too many ways to join these parts (more than {most} molecules): "
+        "blunt or identical ends fit everywhere; join fewer parts",
+    ),
+    "construct.no_phosphate": QT_TRANSLATE_NOOP(
+        "Message",
+        "no 5' phosphate on either side of the junction {junctions}: "
+        "one side must be phosphorylated",
+    ),
+    "construct.incompatible_ends": QT_TRANSLATE_NOOP(
+        "Message", "incompatible ends, these fit no end of the other parts: {ends}"
+    ),
+    "construct.ends_in_pairs": QT_TRANSLATE_NOOP(
+        "Message", "the ends fit in pairs, but no arrangement joins every part once"
+    ),
+    "construct.lonely_left": QT_TRANSLATE_NOOP("Message", "{part}: its left end ({end})"),
+    "construct.lonely_right": QT_TRANSLATE_NOOP("Message", "{part}: its right end ({end})"),
+    "construct.end_blunt": QT_TRANSLATE_NOOP("Message", "blunt"),
+    "construct.end_overhang": QT_TRANSLATE_NOOP("Message", "{kind} overhang {bases}"),
+    "construct.list": QT_TRANSLATE_NOOP("Message", "{first}; {rest}"),
+    "construct.mismatch_blunt": QT_TRANSLATE_NOOP(
+        "Message", "a blunt end does not fit an overhang"
+    ),
+    "construct.mismatch_kind": QT_TRANSLATE_NOOP(
+        "Message", "a {first} overhang does not fit a {second} overhang"
+    ),
+    "construct.mismatch_size": QT_TRANSLATE_NOOP(
+        "Message", "the overhangs are {first} and {second} bases long; they must be equally long"
+    ),
+    "construct.mismatch_bases": QT_TRANSLATE_NOOP(
+        "Message", "the overhangs {first} and {second} are not complementary"
+    ),
+    "ligation.needs_parts": QT_TRANSLATE_NOOP(
+        "Message", "a ligation needs a vector and inserts, every part with its own name"
+    ),
+    "ligation.no_molecule": QT_TRANSLATE_NOOP("Message", "no molecule forms: {reason}"),
+    "ligation.linear_only": QT_TRANSLATE_NOOP(
+        "Message", "no ring forms, only a linear molecule: one end of the vector fits nothing"
+    ),
+    "ligation.one_base_overhang": QT_TRANSLATE_NOOP(
+        "Message",
+        "a one-base overhang (TA cloning) ligates poorly with T4 DNA ligase; "
+        "a Blunt/TA ligase mix is the usual remedy",
+    ),
+    "ligation.insert_must_bring_phosphate": QT_TRANSLATE_NOOP(
+        "Message",
+        "without a 5' phosphate on the vector the insert must bring one "
+        "(phosphorylate the insert, e.g. a PCR product, before ligation)",
+    ),
     # Cloning primers (core/cloning/primers.py, restriction_cloning.py, assembly.py,
     # mutagenesis.py)
     "cloning.part_outside": QT_TRANSLATE_NOOP("Message", "the part lies outside the template"),
@@ -358,6 +446,87 @@ TEMPLATES: dict[str, str] = {
     "assembly.backbone_shorter": QT_TRANSLATE_NOOP(
         "Message", "the vector backbone is shorter than the overlap"
     ),
+    # Golden Gate (core/cloning/golden_gate.py)
+    "golden_gate.overhang_empty": QT_TRANSLATE_NOOP("Message", "an overhang has no bases"),
+    "golden_gate.overhang_degenerate": QT_TRANSLATE_NOOP(
+        "Message", "{site}: an overhang must be a single sequence"
+    ),
+    "golden_gate.overhang_bad_shape": QT_TRANSLATE_NOOP(
+        "Message", "{site}: overhangs of this shape (T...A) ligate very badly"
+    ),
+    "golden_gate.overhang_palindrome": QT_TRANSLATE_NOOP(
+        "Message",
+        "{site}: this overhang is its own reverse complement and ligates to another copy of itself",
+    ),
+    "golden_gate.overhang_near_palindrome": QT_TRANSLATE_NOOP(
+        "Message", "{site}: this overhang is one base from its own reverse complement"
+    ),
+    "golden_gate.overhang_same": QT_TRANSLATE_NOOP(
+        "Message", "{site} and {other} are the same overhang"
+    ),
+    "golden_gate.overhang_one_apart": QT_TRANSLATE_NOOP(
+        "Message",
+        "{site} and {other} differ in one base: ends that agree in all but one base ligate wrongly",
+    ),
+    "golden_gate.overhang_mirror": QT_TRANSLATE_NOOP(
+        "Message", "{site} and {other} are reverse complements and ligate to each other"
+    ),
+    "golden_gate.overhang_near_mirror": QT_TRANSLATE_NOOP(
+        "Message",
+        "{site} and {other} are one base from being reverse complements: they ligate to each other",
+    ),
+    "golden_gate.left_end_wrong": QT_TRANSLATE_NOOP(
+        "Message",
+        "{part}: its left end is not a {size}-base 5' overhang, which is what {enzyme} leaves",
+    ),
+    "golden_gate.right_end_wrong": QT_TRANSLATE_NOOP(
+        "Message",
+        "{part}: its right end is not a {size}-base 5' overhang, which is what {enzyme} leaves",
+    ),
+    "golden_gate.site_inside": QT_TRANSLATE_NOOP(
+        "Message",
+        "{part}: {count} site(s) of {enzyme} inside it; the part would be cut to pieces "
+        "(use another enzyme or remove the site)",
+    ),
+    "golden_gate.site_blocked": QT_TRANSLATE_NOOP(
+        "Message",
+        "{part}: {count} site(s) of {enzyme} that methylation blocks; unmethylated DNA "
+        "(a PCR product) would be cut there",
+    ),
+    "golden_gate.site_uncertain": QT_TRANSLATE_NOOP(
+        "Message",
+        "{part}: methylation may stop {enzyme} at {count} of its site(s), so whether the "
+        "part survives depends on how the DNA was grown",
+    ),
+    "golden_gate.no_part_follows": QT_TRANSLATE_NOOP(
+        "Message", "{part}: no part begins with its right overhang {overhang}"
+    ),
+    "golden_gate.several_parts_follow": QT_TRANSLATE_NOOP(
+        "Message", "{part}: more than one part begins with its right overhang {overhang}"
+    ),
+    "golden_gate.not_a_ring": QT_TRANSLATE_NOOP(
+        "Message",
+        "the chain does not close into a ring: {last} ends in {right}, {first} begins with {left}",
+    ),
+    "golden_gate.site_in_product": QT_TRANSLATE_NOOP(
+        "Message",
+        "the product still holds {count} site(s) of {enzyme}: it would be cut again "
+        "(the tails must leave no site behind)",
+    ),
+    "golden_gate.vector_linear": QT_TRANSLATE_NOOP(
+        "Message", "{vector}: a destination vector must be a ring"
+    ),
+    "golden_gate.vector_pieces": QT_TRANSLATE_NOOP(
+        "Message",
+        "{vector}: cut with {enzyme}, exactly one piece should be free of its sites, "
+        "but {count} are",
+    ),
+    "golden_gate.protocol": QT_TRANSLATE_NOOP(
+        "Message",
+        "NEB E1601: 0.05 pmol of every fragment (insert to vector 1:1) in 20 µl, "
+        "cycling between 37 °C and 16 °C and 5 min at 60 °C at the end; "
+        "BsmBI-v2 assemblies run at 42 °C instead of 37 °C",
+    ),
     "mutagenesis.stretch_outside": QT_TRANSLATE_NOOP(
         "Message", "the stretch lies outside the template"
     ),
@@ -368,6 +537,60 @@ TEMPLATES: dict[str, str] = {
     "mutagenesis.not_acgt": QT_TRANSLATE_NOOP("Message", "the new bases must be A, C, G or T"),
     "mutagenesis.removes_all": QT_TRANSLATE_NOOP("Message", "the whole molecule would be removed"),
     "mutagenesis.no_change": QT_TRANSLATE_NOOP("Message", "nothing would change"),
+    # Silent mutagenesis (core/cloning/mutagenesis.py)
+    "silent.no_cds": QT_TRANSLATE_NOOP(
+        "Message", "the stretch is not inside a CDS, so its reading frame is not known"
+    ),
+    "silent.cds_edge": QT_TRANSLATE_NOOP(
+        "Message", "the codons of the stretch reach past the coding sequence"
+    ),
+    "silent.several_cds": QT_TRANSLATE_NOOP(
+        "Message",
+        "the codons of the stretch lie in more than one CDS, "
+        "so there is more than one protein to keep",
+    ),
+    "silent.already_there": QT_TRANSLATE_NOOP("Message", "{enzyme} already cuts in this stretch"),
+    "silent.not_there": QT_TRANSLATE_NOOP("Message", "{enzyme} does not cut in this stretch"),
+    "silent.cannot_add": QT_TRANSLATE_NOOP(
+        "Message", "no silent change makes a site for {enzyme} here"
+    ),
+    "silent.cannot_remove": QT_TRANSLATE_NOOP(
+        "Message", "no silent change removes every site of {enzyme} here"
+    ),
+    "silent.too_far_apart": QT_TRANSLATE_NOOP(
+        "Message",
+        "the sites of {enzyme} lie too far apart for one pair of primers; "
+        "take them out one stretch at a time",
+    ),
+    # Gateway BP and LR (core/cloning/gateway.py)
+    "gateway.single_stranded": QT_TRANSLATE_NOOP(
+        "Message", "{record}: only double-stranded DNA recombines"
+    ),
+    "gateway.wrong_kind": QT_TRANSLATE_NOOP(
+        "Message", "{record} carries no {wanted} site; found: {found}"
+    ),
+    "gateway.site_missing": QT_TRANSLATE_NOOP("Message", "{record}: {site} is missing"),
+    "gateway.site_twice": QT_TRANSLATE_NOOP(
+        "Message", "{record}: {site} is there {count} times; the reaction needs it once"
+    ),
+    "gateway.same_direction": QT_TRANSLATE_NOOP(
+        "Message",
+        "{record}: {first} and {second} read in the same direction; in a Gateway vector one "
+        "of the two lies on the other strand",
+    ),
+    "gateway.sites_point_apart": QT_TRANSLATE_NOOP(
+        "Message",
+        "{record}: {first} and {second} point away from each other, so on a linear molecule "
+        "nothing lies between them",
+    ),
+    "gateway.sites_too_close": QT_TRANSLATE_NOOP(
+        "Message", "{record}: {first} and {second} leave no bases on one of their sides"
+    ),
+    "gateway.carries_ccdb": QT_TRANSLATE_NOOP(
+        "Message",
+        "carries ccdB: this molecule does not grow in ordinary E. coli, only in a "
+        "ccdB-resistant strain",
+    ),
 }
 
 

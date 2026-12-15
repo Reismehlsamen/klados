@@ -19,7 +19,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 import shiboken6  # noqa: E402
-from PySide6.QtCore import QEvent, QPoint, QSettings, Qt  # noqa: E402
+from PySide6.QtCore import QEvent, QLocale, QPoint, QSettings, Qt  # noqa: E402
 from PySide6.QtGui import QKeyEvent  # noqa: E402
 from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import QApplication, QWidget  # noqa: E402
@@ -88,6 +88,8 @@ def main() -> int:
     QSettings.setPath(QSettings.Format.IniFormat, QSettings.Scope.UserScope, str(settings_folder))
 
     app = QApplication([sys.argv[0]])
+    # Numbers as in the English interface, whatever this computer is set to.
+    QLocale.setDefault(QLocale(QLocale.Language.English, QLocale.Country.UnitedStates))
     from gui.fonts import apply_ui_font, load_fonts
     from gui.theme import apply_theme
 
@@ -212,6 +214,8 @@ def main() -> int:
     window.close_task(settings)
     window.show_manage("ladders")
     shot(window, "7-manage")
+    window.show_manage("map_styles")
+    shot(window, "7-manage-map-styles")
     window.close_task(window._shown_task)
     window.show_file(shown)
 

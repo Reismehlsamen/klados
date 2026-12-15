@@ -9,6 +9,7 @@ from __future__ import annotations
 from PySide6.QtGui import QAction
 
 from gui.icons import icon
+from gui.map_editor_styles import MapStylesDialog
 from gui.tabs.map_editor import MapEditorTab, ShownMap
 
 
@@ -23,9 +24,19 @@ class MapEditorCommands:
             self.tr("Change colors, labels and more in the picture of the map, then export it")
         )
         self.edit_map_action.setIcon(icon("edit"))
+        self.map_styles_action = self._action(self.tr("Map St&yles..."), self.show_map_styles)
+        self.map_styles_action.setToolTip(
+            self.tr("Share, import and rename the styles of the map editor")
+        )
+        self.map_styles_action.setIcon(icon("style"))
 
     def _map_editor_menu_items(self) -> list[tuple[str, QAction | None]]:
-        return [("file", None), ("file", self.edit_map_action)]
+        return [("file", None), ("file", self.edit_map_action), ("file", self.map_styles_action)]
+
+    def show_map_styles(self) -> MapStylesDialog:
+        """Show the styles of the map editor in the Manage tab, read anew."""
+        self.map_styles.reload()
+        return self.show_manage("map_styles")
 
     def show_map_editor(self) -> MapEditorTab | None:
         """Show the tab that edits the picture of the current file's map, opened the

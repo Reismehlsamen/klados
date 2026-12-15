@@ -1,5 +1,5 @@
-"""Panel C: the tables of the file shown (features, enzymes, primers, ORFs, alignments),
-one at a time under a row of tabs, each tab with its table's count.
+"""Panel C: the tables of the file shown (features, enzymes, primers, ORFs, alignments,
+history), one at a time under a row of tabs, each tab with its table's count.
 
 Each table is a :class:`Panel` of its own; its title row gives way to the tabs and its
 buttons move into a row under them. A table that does not apply, such as the enzymes of

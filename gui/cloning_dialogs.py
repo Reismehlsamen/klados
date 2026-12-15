@@ -31,7 +31,7 @@ from PySide6.QtWidgets import (
 
 from core.analysis.restriction import Enzyme
 from core.cloning.assembly import MAX_OVERLAP, MIN_OVERLAP, AssemblyPrimerPair
-from core.cloning.mutagenesis import ChangeKind, MutagenesisDesign
+from core.cloning.mutagenesis import ChangeKind, MutagenesisDesign, SilentChange, SilentGoal
 from core.cloning.primers import TailedPair
 from core.cloning.restriction_cloning import EnzymeSuitability, RestrictionPrimerPair
 from core.io import SequenceFileError
@@ -48,7 +48,12 @@ from gui.settings import MAX_EXTRA_BASES, remember_size
 from gui.spacing import SPACE_S, SPACE_XL
 
 if TYPE_CHECKING:
+    from core.cloning.gateway import GatewayPrimerPair
     from gui.primer_planning import PrimerPlanner
+
+
+#: How many silent solutions are shown; about as many rows as the table holds.
+SILENT_SOLUTIONS = 6
 
 
 def _tr(text: str) -> str:
@@ -637,8 +642,90 @@ class AssemblyPrimersDialog(_CloningDialog):
         return self.tr("Gibson/HiFi cloning")
 
 
+class GatewayPrimersDialog(_CloningDialog):
+    """Primers whose tails are the attB sites a Gateway BP reaction recombines."""
+
+    columns: ClassVar[list[str]] = [
+        _tr("Forward"),
+        _tr("Tm"),
+        _tr("Reverse"),
+        _tr("Tm"),
+        _tr("Product"),
+        _tr("On the sequence"),
+        _tr("Notes"),
+    ]
+
+    def __init__(self, planner: PrimerPlanner, parent: QWidget | None = None) -> None:
+        super().__init__(planner, _tr("Cloning Primers with attB Tails (Gateway BP)"), parent)
+        self._designs: list[GatewayPrimerPair] = []
+        self.add_primer_steps(
+            self.tr(
+                "Each tail is attB1 or attB2 and four G in front of it, as Hartley et al. "
+                "(2000) print them. The product carries attB1 at one end and attB2 at the "
+                "other, which is what a BP reaction with a donor takes; the sites in that "
+                "donor are not needed here."
+            )
+        )
+
+    def run(self) -> bool:
+        if self.region is None:
+            return False
+        try:
+            designs = self.planner.design_gateway(
+                self.region, settings=self.settings_box.settings()
+            )
+        except ValueError as exc:
+            self.set_message(message_text(exc), warning=True)
+            return False
+        return self.show_designs(designs)
+
+    def show_designs(self, designs: list[GatewayPrimerPair]) -> bool:
+        self._designs = designs
+        self.table.setRowCount(len(designs))
+        for row, design in enumerate(designs):
+            pair = design.pair
+            self._fill_row(
+                row,
+                [
+                    pair.forward.sequence,
+                    tm_text(pair.forward.tm),
+                    pair.reverse.sequence,
+                    tm_text(pair.reverse.tm),
+                    self.tr("{0} bp with the tails").format(_count(len(pair.product))),
+                    pair_summary(design.check) if design.check else "",
+                    "; ".join(map(message_text, pair.all_problems)),
+                ],
+            )
+        if not designs:
+            self.set_message(self.tr("primer3 found no pair."), warning=True)
+            return False
+        self.table.selectRow(0)
+        self.note_result(
+            self.tr("Tails of {0} bases; the product is {1} bp.").format(
+                len(designs[0].pair.forward.tail), _count(len(designs[0].pair.product))
+            )
+        )
+        return True
+
+    def _selected(self) -> GatewayPrimerPair | None:
+        rows = self.table.selectionModel().selectedRows()
+        return self._designs[rows[0].row()] if rows and self._designs else None
+
+    def selected_pair(self) -> TailedPair | None:
+        design = self._selected()
+        return design.pair if design else None
+
+    def selected_check(self):
+        design = self._selected()
+        return design.check if design else None
+
+    def what(self) -> str:
+        return self.tr("Gateway BP cloning")
+
+
 class MutagenesisDialog(_CloningDialog):
-    """Back-to-back primers that change, insert or delete bases (Q5 SDM style)."""
+    """Back-to-back primers that change, insert or delete bases (Q5 SDM style), or put a
+    restriction site into a gene and take one out of it without changing the protein."""
 
     columns: ClassVar[list[str]] = [
         _tr("Forward"),
@@ -653,7 +740,8 @@ class MutagenesisDialog(_CloningDialog):
 
     def __init__(self, planner: PrimerPlanner, parent: QWidget | None = None) -> None:
         super().__init__(planner, _tr("Mutagenesis Primers"), parent)
-        self._design: MutagenesisDesign | None = None
+        self._designs: list[MutagenesisDesign] = []
+        self._changes: list[SilentChange] = []
         record = planner.record()
         length = len(record) if record is not None else 1
 
@@ -662,6 +750,8 @@ class MutagenesisDialog(_CloningDialog):
             (self.tr("Replace bases"), ChangeKind.SUBSTITUTION),
             (self.tr("Insert bases"), ChangeKind.INSERTION),
             (self.tr("Delete bases"), ChangeKind.DELETION),
+            (self.tr("Add a site, silently"), SilentGoal.ADD),
+            (self.tr("Remove a site, silently"), SilentGoal.REMOVE),
         ):
             self.kind_combo.addItem(label, kind)
         self.start_box = QSpinBox()
@@ -676,6 +766,11 @@ class MutagenesisDialog(_CloningDialog):
         self.replacement_edit = QLineEdit()
         self.replacement_edit.setFont(sequence_font())
         self.replacement_edit.setPlaceholderText(self.tr("the new bases"))
+        self._enzymes = planner.enzymes()
+        self.enzyme_combo = QComboBox()
+        for enzyme in self._enzymes:
+            self.enzyme_combo.addItem(enzyme.name)
+        self.enzyme_label = QLabel(self.tr("Enzyme"))
         self.preview = details_pane(fit=False)
         self.preview.setFixedHeight(self.preview.fontMetrics().lineSpacing() * 2 + 3 * SPACE_S)
         # Two lines, shortened to fit: scrollbars would only eat one of them.
@@ -686,6 +781,7 @@ class MutagenesisDialog(_CloningDialog):
         for widget in (self.start_box, self.end_box):
             widget.valueChanged.connect(self._describe)
         self.replacement_edit.textChanged.connect(self._describe)
+        self.enzyme_combo.currentIndexChanged.connect(self._describe)
 
         form = form_layout()
         form.addRow(self.tr("What"), self.kind_combo)
@@ -698,6 +794,7 @@ class MutagenesisDialog(_CloningDialog):
         form.addRow(self.start_label, row)
         self.replacement_label = QLabel(self.tr("With"))
         form.addRow(self.replacement_label, self.replacement_edit)
+        form.addRow(self.enzyme_label, self.enzyme_combo)
         change_page, change_layout = page()
         change_layout.addLayout(form)
         change_layout.addSpacing(SPACE_S)
@@ -709,7 +806,10 @@ class MutagenesisDialog(_CloningDialog):
             help=self.tr(
                 "The positions are those of the sequence shown; an insertion puts the new "
                 "bases in front of the base given and removes nothing. Long changes are "
-                "shared between the two primers."
+                "shared between the two primers. A silent change needs a stretch inside a "
+                "CDS: every codon it touches may become another codon of the same residue, "
+                "so the protein stays as it is. Removing takes out every site of the "
+                "enzyme in the stretch, adding puts in one."
             ),
         )
         self.add_primer_steps(
@@ -721,40 +821,58 @@ class MutagenesisDialog(_CloningDialog):
         )
         self._kind_changed()
 
-    def kind(self) -> ChangeKind:
-        return self.kind_combo.currentData()
+    def kind(self) -> ChangeKind | None:
+        """What is to be changed, or ``None`` for a silent change."""
+        data = self.kind_combo.currentData()
+        return data if isinstance(data, ChangeKind) else None
+
+    def goal(self) -> SilentGoal | None:
+        """What a silent change is to achieve, or ``None`` for an ordinary change."""
+        data = self.kind_combo.currentData()
+        return data if isinstance(data, SilentGoal) else None
+
+    def enzyme(self) -> Enzyme | None:
+        index = self.enzyme_combo.currentIndex()
+        return self._enzymes[index] if 0 <= index < len(self._enzymes) else None
 
     def _kind_changed(self) -> None:
         kind = self.kind()
+        silent = self.goal() is not None
         inserting = kind is ChangeKind.INSERTION
-        deleting = kind is ChangeKind.DELETION
+        bases = kind is ChangeKind.SUBSTITUTION
         self.start_label.setText(self.tr("Before base") if inserting else self.tr("Bases"))
         self.end_box.setVisible(not inserting)
         self.to_label.setVisible(not inserting)
-        self.replacement_edit.setVisible(not deleting)
-        self.replacement_label.setVisible(not deleting)
+        self.replacement_edit.setVisible(inserting or bases)
+        self.replacement_label.setVisible(inserting or bases)
+        self.enzyme_combo.setVisible(silent)
+        self.enzyme_label.setVisible(silent)
         self._describe()
 
     def change(self) -> tuple[int, int, str]:
         """The change entered: start and end 0-based half-open, and the new bases.
 
         An insertion puts the bases before the base shown, so it removes nothing
-        (``start == end``); a deletion has no new bases.
+        (``start == end``); a deletion has no new bases, and neither has the stretch a
+        silent change works in.
         """
         kind = self.kind()
         start = self.start_box.value() - 1
         if kind is ChangeKind.INSERTION:
             return start, start, parse_bases(self.replacement_edit.text())
         end = max(self.end_box.value(), start + 1)
-        if kind is ChangeKind.DELETION:
-            return start, end, ""
-        return start, end, parse_bases(self.replacement_edit.text())
+        if kind is ChangeKind.SUBSTITUTION:
+            return start, end, parse_bases(self.replacement_edit.text())
+        return start, end, ""
 
     def _describe(self) -> None:
         try:
             start, end, replacement = self.change()
         except ValueError as exc:
             self.preview.setPlainText(message_text(exc))
+            return
+        if self.goal() is not None:
+            self.preview.setPlainText(self._silent_preview(start, end))
             return
         if end == start and not replacement:
             self.preview.setPlainText(self.tr("Nothing would change."))
@@ -772,6 +890,19 @@ class MutagenesisDialog(_CloningDialog):
             f"{is_now:<{width}}: ...{before}[{_shorten(replacement)}]{after}..."
         )
 
+    def _silent_preview(self, start: int, end: int) -> str:
+        """The stretch the silent change may work in, and what is looked for in it."""
+        record = self.planner.record()
+        enzyme = self.enzyme()
+        if record is None or enzyme is None:
+            return self.tr("Choose an enzyme.")
+        before = record.sequence[max(start - 15, 0) : start]
+        after = record.sequence[end : end + 15]
+        found = self.tr("{0} reads {1}; the protein stays as it is.").format(
+            enzyme.name, enzyme.site
+        )
+        return f"...{before}[{_shorten(record.sequence[start:end])}]{after}...\n{found}"
+
     def leave_step(self, step: int) -> bool:
         if step == self.CHANGE:
             try:
@@ -779,53 +910,115 @@ class MutagenesisDialog(_CloningDialog):
             except ValueError as exc:
                 self.set_message(message_text(exc), warning=True)
                 return False
-            if end == start and not replacement:
+            if self.goal() is not None:
+                if self.enzyme() is None:
+                    self.set_message(self.tr("Choose an enzyme."), warning=True)
+                    return False
+            elif end == start and not replacement:
                 self.set_message(self.tr("Nothing would change."), warning=True)
                 return False
         return super().leave_step(step)
 
     def run(self) -> bool:
+        goal, enzyme = self.goal(), self.enzyme()
+        if goal is not None and enzyme is None:
+            self.set_message(self.tr("Choose an enzyme."), warning=True)
+            return False
         try:
             start, end, replacement = self.change()
-            design = self.planner.design_mutagenesis(
-                start, end, replacement, settings=self.settings_box.settings()
-            )
+            if goal is not None and enzyme is not None:
+                found = self.planner.design_silent(
+                    start,
+                    end,
+                    enzyme,
+                    goal,
+                    settings=self.settings_box.settings(),
+                    limit=SILENT_SOLUTIONS,
+                )
+                self._changes = [change for change, _ in found]
+                self._designs = [design for _, design in found]
+            else:
+                self._changes = []
+                self._designs = [
+                    self.planner.design_mutagenesis(
+                        start, end, replacement, settings=self.settings_box.settings()
+                    )
+                ]
         except ValueError as exc:
             self.set_message(message_text(exc), warning=True)
             self.table.setRowCount(0)
-            self._design = None
+            self._designs = []
+            self._changes = []
             return False
-        self.show_design(design)
+        self.show_designs()
         return True
 
-    def show_design(self, design: MutagenesisDesign) -> None:
-        self._design = design
-        pair = design.pair
-        self.table.setRowCount(1)
-        self._fill_row(
-            0,
-            [
-                pair.forward.sequence,
-                tm_text(pair.forward.tm),
-                pair.reverse.sequence,
-                tm_text(pair.reverse.tm),
-                design.kind.value,
-                pair_summary(design.check) if design.check else "",
-                "; ".join(map(message_text, pair.all_problems)),
-            ],
-        )
-        self.table.selectRow(0)
-        self.note_result(
-            self.tr("{0}: the molecule becomes {1} bp.").format(
-                design.kind.value, _count(len(design.result))
+    def show_designs(self) -> None:
+        self.table.setRowCount(len(self._designs))
+        for row, design in enumerate(self._designs):
+            pair = design.pair
+            self._fill_row(
+                row,
+                [
+                    pair.forward.sequence,
+                    tm_text(pair.forward.tm),
+                    pair.reverse.sequence,
+                    tm_text(pair.reverse.tm),
+                    self._what_changes(row),
+                    pair_summary(design.check) if design.check else "",
+                    "; ".join(map(message_text, pair.all_problems)),
+                ],
             )
+        self.table.selectRow(0)
+        self.note_result(self._note())
+
+    def _what_changes(self, row: int) -> str:
+        if not self._changes:
+            return self._designs[row].kind.value
+        return self.tr("%n base(s) changed", "", self._changes[row].changes)
+
+    def _note(self) -> str:
+        if self._changes:
+            return self.tr(
+                "%n silent change(s); the protein stays as it is.", "", len(self._changes)
+            )
+        design = self._designs[0]
+        return self.tr("{0}: the molecule becomes {1} bp.").format(
+            design.kind.value, _count(len(design.result))
+        )
+
+    def _selected(self) -> MutagenesisDesign | None:
+        rows = self.table.selectionModel().selectedRows()
+        return self._designs[rows[0].row()] if rows and self._designs else None
+
+    def _show_details(self) -> None:
+        super()._show_details()
+        rows = self.table.selectionModel().selectedRows()
+        record = self.planner.record()
+        if not rows or not self._changes or record is None:
+            return
+        change = self._changes[rows[0].row()]
+        text = self.details.toPlainText()
+        self.details.setPlainText(
+            self.tr("Silent change at {0}: {1} becomes {2}").format(
+                region_text((change.start, change.end)),
+                record.sequence[change.start : change.end],
+                change.replacement,
+            )
+            + "\n"
+            + text
         )
 
     def selected_pair(self) -> TailedPair | None:
-        return self._design.pair if self._design else None
+        design = self._selected()
+        return design.pair if design else None
 
     def selected_check(self):
-        return self._design.check if self._design else None
+        design = self._selected()
+        return design.check if design else None
 
     def what(self) -> str:
-        return self.tr("mutagenesis") if self._design is None else self._design.kind.value
+        if self._changes:
+            return self.tr("silent mutagenesis")
+        design = self._selected()
+        return self.tr("mutagenesis") if design is None else design.kind.value

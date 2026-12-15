@@ -37,12 +37,14 @@ from core.cloning.golden_gate import (
     count_sites,
     design_golden_gate_primers,
     golden_gate_tail,
+    golden_gate_vector,
     mass_ng,
     plan_golden_gate,
     type_iis,
 )
 from core.io import read_file
-from core.model import SequenceRecord
+from core.messages import Message
+from core.model import Feature, Location, Qualifier, SequenceRecord, Topology, reverse_complement
 
 # Two hand-written inserts without a site of any enzyme used here, 180 bp each.
 INSERT1 = (
@@ -339,3 +341,91 @@ def test_amounts_use_the_pmol_formula(assembly) -> None:
         assert amount.ng == pytest.approx(DEFAULT_PMOL * amount.bp * 650 / 1000)
     assert mass_ng(2000) == pytest.approx(65.0)
     assert mass_ng(2686, 1.0) == pytest.approx(1745.9)
+
+
+# --- the destination vector -------------------------------------------------------------
+
+# Stuffer between the two sites of a destination vector: no site of BsaI on either strand.
+DROPOUT = "ATATCGCGATATCGCGATAT"
+
+
+def _destination(enzyme: Enzyme, *, features: tuple[Feature, ...] = ()) -> SequenceRecord:
+    """A ring made like a destination vector: the backbone, then a stuffer that carries
+    both sites, each pointing out of it. BsaI ``GGTCTC(1/5)`` cuts one base past its site,
+    so ``AATG`` + one spacer base + the site (read on the other strand) cut off the right end
+    of the backbone with the overhang ``AATG``, and the site, one spacer base and ``TACT``
+    in front of the backbone's left end cut it there."""
+    ring = (
+        "TACT"
+        + BACKBONE
+        + "AATG"
+        + "A"
+        + reverse_complement(enzyme.site)
+        + DROPOUT
+        + enzyme.site
+        + "A"
+    )
+    return SequenceRecord("pDest", ring, Topology.CIRCULAR, features=features)
+
+
+def test_the_vector_is_the_piece_without_a_site(enzymes) -> None:
+    enzyme = enzymes["BsaI"]
+    part = golden_gate_vector(_destination(enzyme), enzyme)
+    assert part.name == "pDest"
+    assert part.sequence == "TACT" + BACKBONE + "AATG"
+    assert (part.left, part.right) == (_overhang_end(4), _overhang_end(4))
+    # Read on the strand that protrudes, the right end is the reverse complement of the span.
+    assert (part.left_overhang, part.right_overhang) == ("TACT", reverse_complement("AATG"))
+
+
+def test_a_vector_makes_the_ring_by_hand(enzymes) -> None:
+    """The vector from a record joins the inserts as the hand-made vector part does, and
+    its features come along."""
+    enzyme = enzymes["BsaI"]
+    marker = Feature("misc_feature", Location.simple(10, 30), [Qualifier("note", "marker")])
+    vector = golden_gate_vector(_destination(enzyme, features=(marker,)), enzyme)
+    first = design_golden_gate_primers(INSERT1, 0, len(INSERT1), enzyme, "AATG", "GCTT")
+    second = design_golden_gate_primers(INSERT2, 0, len(INSERT2), enzyme, "GCTT", "TACT")
+    plan = plan_golden_gate(
+        enzyme, [vector, first[0].part("insert 1"), second[0].part("insert 2")], name="Assembly"
+    )
+    assert plan.problems == ()
+    assert plan.product.record.sequence == "TACT" + BACKBONE + "AATG" + INSERT1 + "GCTT" + INSERT2
+    assert [f.location for f in plan.product.record.features] == [marker.location]
+
+
+@pytest.mark.parametrize("which", ["linear", "uncut", "one site"])
+def test_a_vector_that_cannot_be_used(enzymes, puc19, which) -> None:
+    enzyme = enzymes["BsaI"]
+    ring = _destination(enzyme)
+    record = {
+        "linear": SequenceRecord("pDest", ring.sequence, Topology.LINEAR),
+        "uncut": SequenceRecord("plain", INSERT1, Topology.CIRCULAR),
+        "one site": puc19,  # pUC19 has one site of BsaI: the ring opens, the site stays
+    }[which]
+    with pytest.raises(ValueError, match=record.name) as error:
+        golden_gate_vector(record, enzyme)
+    assert isinstance(error.value.args[0], Message)
+    assert error.value.args[0].code.startswith("golden_gate.vector_")
+
+
+# --- messages ---------------------------------------------------------------------------
+
+
+def test_what_the_plan_says_has_codes(enzymes) -> None:
+    """The dialog shows problems and warnings in the language of the window."""
+    enzyme = enzymes["BsaI"]
+    broken = _part("insert 1", "AATG", INSERT1 + enzyme.site + "AGCTC" + INSERT1, "GCTT")
+    plan = plan_golden_gate(
+        enzyme, [_part("pDest", "GCTT", BACKBONE, "AATG"), broken], name="Assembly"
+    )
+    assert {problem.code for problem in plan.problems} == {
+        "golden_gate.site_inside",
+        "golden_gate.site_in_product",
+    }
+    assert plan.notes[0].code == "golden_gate.protocol"
+    problems, warnings = check_overhangs(["TGGA", "AATG", "AATG"])
+    assert {m.code for m in (*problems, *warnings)} == {
+        "golden_gate.overhang_same",
+        "golden_gate.overhang_bad_shape",
+    }

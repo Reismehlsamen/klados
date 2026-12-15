@@ -167,6 +167,23 @@ def test_ta_cloning_needs_no_closing_and_warns_about_the_single_base(enzymes) ->
     assert any("one-base overhang" in note for note in plan.notes)
 
 
+def test_ta_cloning_from_a_blunt_cut_vector_and_a_pcr_product(enzymes) -> None:
+    # The laboratory path: a vector cut blunt and T-tailed, a PCR product A-tailed. SmaI
+    # CCC^GGG cuts AAAACCCGGGTTTT once, so the backbone reads from the cut: GGGTTTT AAAACCC.
+    (cut,) = _cut("AAAACCCGGGTTTT", True, enzymes, "SmaI")
+    assert cut.sequence == "GGGTTTTAAAACCC"
+    vector = cut.tailed("T")
+    insert = Part("insert", "ATGCATGC").tailed("A")
+    plan = plan_ligation(vector, [insert])
+    # 14 + 8 bases and the two T/A base pairs of the junctions: 24 bp.
+    assert _sequences(plan, ProductKind.WANTED) == ["A" + "GGGTTTTAAAACCC" + "T" + "ATGCATGC"]
+    assert _sequences(plan, ProductKind.REORIENTED) == ["A" + "GGGTTTTAAAACCC" + "T" + "GCATGCAT"]
+    assert not plan.of_kind(ProductKind.EMPTY_VECTOR)
+    # Only the vector carries 5' phosphates, so both junctions stay nicked.
+    assert len(plan.products[0].product.warnings) == 2
+    assert any("one-base overhang" in note for note in plan.notes)
+
+
 # --- what does not close, and several inserts ------------------------------------------------
 
 

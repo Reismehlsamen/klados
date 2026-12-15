@@ -21,7 +21,8 @@ from PySide6.QtGui import QFont, QFontMetricsF, QPainter, QPen
 from PySide6.QtPrintSupport import QPrintDialog, QPrinter
 from PySide6.QtWidgets import QDialog, QWidget
 
-from core.analysis import CutSite, translate_frame
+from core.analysis import CutSite
+from core.analysis.gene_lines import TranslationLine
 from core.analysis.orf import Orf
 from core.model import SequenceRecord
 from gui.feature_style import Theme
@@ -52,7 +53,7 @@ def print_sequence(
     printer: QPrinter,
     font: QFont,
     *,
-    frames: Sequence[int] = (),
+    translations: Sequence[TranslationLine] = (),
     cuts: Sequence[CutSite] = (),
     orfs: Sequence[Orf] = (),
     primer_sites: Sequence[PrimerSite] = (),
@@ -80,7 +81,7 @@ def print_sequence(
     scale = printer.resolution() / 72 * _POINTS_PER_UNIT
     page = printer.pageRect(QPrinter.Unit.DevicePixel)
     width, height = page.width() / scale, page.height() / scale
-    frames = tuple(frames)
+    translations = tuple(translations)
     cuts = tuple(cuts)
     orfs = tuple(orfs)
     primer_sites = tuple(primer_sites)
@@ -89,15 +90,12 @@ def print_sequence(
         fonts,
         width,
         strands=1 if single_stranded else 2,
-        frames=frames,
+        translation_lines=len(translations),
         cuts=cuts,
         orfs=orfs,
         primer_sites=primer_sites,
     )
-    translations = {frame: translate_frame(record.sequence, frame) for frame in frames}
-    content = SequenceContent(
-        record, layout, fonts, translations.__getitem__, frames, cuts, orfs, primer_sites
-    )
+    content = SequenceContent(record, layout, fonts, translations, cuts, orfs, primer_sites)
     pages = paginate(layout, height - header_height)
     wanted = _wanted_pages(printer, len(pages))
 

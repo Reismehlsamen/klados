@@ -17,6 +17,7 @@ from core.io.formats import FileFormat, SequenceFileError, detect_format
 from core.io.history_comment import HistoryFormatError, find_history, without_history
 from core.messages import Message
 from core.model import OPERATION_IMPORT, HistoryEntry, SequenceRecord
+from core.model.history import CHANGED_OUTSIDE, OPERATION_IMPORT_CHANGED
 
 _UTF8_BOM = b"\xef\xbb\xbf"
 
@@ -213,8 +214,8 @@ def _stored_history(
         return stored.entries
     messages.append(Message("io.history_sequence_changed", file=path.name, record=record.name))
     changed = HistoryEntry(
-        OPERATION_IMPORT,
-        f"{provenance.summary}; the sequence had been changed outside Klados",
+        OPERATION_IMPORT_CHANGED,
+        provenance.summary + CHANGED_OUTSIDE,
         provenance.inputs,
         provenance.timestamp,
     )

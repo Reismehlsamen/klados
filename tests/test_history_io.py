@@ -17,6 +17,7 @@ from core.io import FileFormat, read_file, write_file
 from core.io.history_comment import END, START, find_history, history_lines
 from core.model import (
     OPERATION_IMPORT,
+    OPERATION_IMPORT_CHANGED,
     Feature,
     HistoryEntry,
     Location,
@@ -33,7 +34,7 @@ from core.model import (
     replace_bases,
     replace_feature,
 )
-from core.model.history import OPERATION_ANNOTATE
+from core.model.history import OPERATION_ANNOTATE, changed_outside
 
 WHEN = datetime(2026, 11, 18, 10, 2, 11, 123456, tzinfo=UTC)
 
@@ -134,8 +135,10 @@ def test_a_sequence_changed_elsewhere_is_reported(tmp_path: Path) -> None:
     result = read_file(path)
     (read,) = result.records
     assert read.history[:-1] == _entries()
-    assert read.history[-1].operation == OPERATION_IMPORT
+    assert read.history[-1].operation == OPERATION_IMPORT_CHANGED
     assert "changed outside Klados" in read.history[-1].summary
+    # The view finds the step by this, before and after the next save.
+    assert [changed_outside(entry) for entry in read.history] == [False] * 3 + [True]
     assert any("changed by another program" in warning for warning in result.warnings)
 
 

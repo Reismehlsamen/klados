@@ -6,3 +6,5 @@ from here.
 
 APP_NAME = "Klados"
 EXECUTABLE_NAME = "Klados"
+# The program that folds secondary structures, and its folder next to the packaged Klados.
+FOLD_PROGRAM = "klados-fold"

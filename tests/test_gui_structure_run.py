@@ -83,12 +83,19 @@ def test_worker_command_runs_the_module_during_development(tmp_path: Path) -> No
     assert folder is not None and (folder / "core" / "analysis" / "structure.py").is_file()
 
 
-def test_worker_command_runs_the_packaged_program_itself(monkeypatch, tmp_path: Path) -> None:
+def test_the_packaged_klados_runs_the_fold_program_next_to_it(monkeypatch, tmp_path: Path) -> None:
+    suffix = ".exe" if sys.platform == "win32" else ""
+    beside = tmp_path.resolve() / "klados-fold" / f"klados-fold{suffix}"
     monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "executable", str(tmp_path / "Klados"))
     program, arguments, folder = worker_command(tmp_path / "in.json", tmp_path / "out.json")
-    assert program == sys.executable
-    assert arguments == ["--fold-worker", str(tmp_path / "in.json"), str(tmp_path / "out.json")]
+    assert program == str(beside)
+    assert arguments == [str(tmp_path / "in.json"), str(tmp_path / "out.json")]
     assert folder is None
+    assert not structure_run.is_available()
+    beside.parent.mkdir()
+    beside.touch()
+    assert structure_run.is_available()
 
 
 def test_estimate_adds_the_start_of_the_process(monkeypatch) -> None:
@@ -98,13 +105,20 @@ def test_estimate_adds_the_start_of_the_process(monkeypatch) -> None:
     )
 
 
-def test_speed_is_measured_once(monkeypatch) -> None:
-    calls: list[int] = []
+def test_speed_is_measured_once(qapp, monkeypatch) -> None:
     monkeypatch.setattr(structure_run, "_speed", None)
-    monkeypatch.setattr(structure_run, "calibrate", lambda: calls.append(1) or 1.5)
-    assert structure_run.speed_factor() == 1.5
-    assert structure_run.speed_factor() == 1.5
-    assert calls == [1]
+    speed = structure_run.speed_factor()
+    assert 0 < speed < 100 and speed != 1.0
+    monkeypatch.setattr(structure_run, "FoldRun", None)
+    assert structure_run.speed_factor() == speed
+
+
+def test_speed_is_one_when_the_test_fold_fails(qapp, monkeypatch, tmp_path: Path) -> None:
+    monkeypatch.setattr(structure_run, "_speed", None)
+    monkeypatch.setattr(
+        structure_run, "worker_command", lambda *_: (str(tmp_path / "missing"), [], None)
+    )
+    assert structure_run.speed_factor() == 1.0
 
 
 @pytest.mark.parametrize(
@@ -122,8 +136,9 @@ def test_duration_text(qapp, seconds: float, text: str) -> None:
     assert duration_text(seconds) == text
 
 
-def test_the_packaged_entry_point_folds_without_starting_the_window(tmp_path: Path) -> None:
-    """The packaged program is started with --fold-worker as the fold process."""
+def test_the_fold_program_needs_nothing_else_from_klados(tmp_path: Path) -> None:
+    """The packaged fold program is structure.py alone, apart from the GPL of primer3;
+    -I keeps Klados off its path."""
     import json
     import subprocess
 
@@ -134,14 +149,14 @@ def test_the_packaged_entry_point_folds_without_starting_the_window(tmp_path: Pa
         ),
         encoding="utf-8",
     )
-    entry_point = Path(__file__).parent.parent / "installer" / "entry_point.py"
+    module = Path(__file__).parent.parent / "core" / "analysis" / "structure.py"
     completed = subprocess.run(
-        [sys.executable, str(entry_point), "--fold-worker", str(source), str(target)],
+        [sys.executable, "-I", str(module), str(source), str(target)],
         capture_output=True,
         text=True,
         timeout=60,
         check=False,
-        cwd=Path(__file__).parent.parent,
+        cwd=tmp_path,
     )
     assert completed.returncode == 0, completed.stderr
     answer = json.loads(target.read_text(encoding="utf-8"))

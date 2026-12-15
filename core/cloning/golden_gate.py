@@ -77,8 +77,9 @@ note, not a calculation.
 from __future__ import annotations
 
 from collections.abc import Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
+from core.analysis.digest import digest
 from core.analysis.primer import (
     BindingRules,
     Conditions,
@@ -89,7 +90,14 @@ from core.analysis.primer import (
 from core.analysis.primer_check import MAX_PRODUCT, PairCheck, check_pairs
 from core.analysis.restriction import CutSite, EndKind, Enzyme, find_cut_sites
 from core.analysis.search import find_matches
-from core.cloning.construct import AssemblyError, End, Part, Product, join_in_order
+from core.cloning.construct import (
+    AssemblyError,
+    End,
+    Part,
+    Product,
+    join_in_order,
+    parts_from_digest,
+)
 from core.cloning.ligation import BP_MASS
 from core.cloning.primers import TailedPair, tailed_from_pair, template_part
 from core.cloning.restriction_cloning import (
@@ -97,17 +105,15 @@ from core.cloning.restriction_cloning import (
     protective_bases,
     protective_sequence,
 )
+from core.messages import Message
+from core.model import SequenceRecord
 from core.model.alphabet import normalize_nucleotides, reverse_complement
 
 # NEB E1601: 0.05 pmol of each fragment in a 20 µl reaction (insert:vector 1:1).
 DEFAULT_PMOL = 0.05
 REACTION_VOLUME_UL = 20.0
 
-PROTOCOL_NOTE = (
-    "NEB E1601: 0.05 pmol of every fragment (insert to vector 1:1) in 20 µl, "
-    "cycling between 37 °C and 16 °C and 5 min at 60 °C at the end; "
-    "BsmBI-v2 assemblies run at 42 °C instead of 37 °C"
-)
+PROTOCOL_NOTE = Message("golden_gate.protocol")
 # Potapov et al. 2018 (NAR 46:e79): these overhangs ligate very badly.
 _BAD_SHAPES = ("TNA", "TNNA")
 
@@ -227,39 +233,32 @@ def check_overhangs(overhangs: Sequence[str]) -> tuple[tuple[str, ...], tuple[st
     warnings: list[str] = []
     for position, site in enumerate(sites):
         if not site:
-            problems.append("an overhang has no bases")
+            problems.append(Message("golden_gate.overhang_empty"))
             continue
         if is_degenerate(site):
-            problems.append(f"{site}: an overhang must be a single sequence")
+            problems.append(Message("golden_gate.overhang_degenerate", site=site))
         if any(_shape(site, shape) for shape in _BAD_SHAPES):
-            warnings.append(f"{site}: overhangs of this shape (T...A) ligate very badly")
+            warnings.append(Message("golden_gate.overhang_bad_shape", site=site))
         for other_position in range(position, len(sites)):
             other = sites[other_position]
             mirror = reverse_complement(other)
             if other_position == position:  # an overhang against its own reverse complement
                 if site == mirror:
-                    problems.append(
-                        f"{site}: this overhang is its own reverse complement "
-                        "and ligates to another copy of itself"
-                    )
+                    problems.append(Message("golden_gate.overhang_palindrome", site=site))
                 elif _distance(site, mirror) <= 1:
-                    problems.append(
-                        f"{site}: this overhang is one base from its own reverse complement"
-                    )
+                    problems.append(Message("golden_gate.overhang_near_palindrome", site=site))
                 continue
             if _distance(site, other) <= 1:
                 problems.append(
-                    f"{site} and {other} are the same overhang"
+                    Message("golden_gate.overhang_same", site=site, other=other)
                     if site == other
-                    else f"{site} and {other} differ in one base: ends that agree in all but "
-                    "one base ligate wrongly"
+                    else Message("golden_gate.overhang_one_apart", site=site, other=other)
                 )
             if _distance(site, mirror) <= 1:
                 problems.append(
-                    f"{site} and {other} are reverse complements and ligate to each other"
+                    Message("golden_gate.overhang_mirror", site=site, other=other)
                     if site == mirror
-                    else f"{site} and {other} are one base from being reverse complements: "
-                    "they ligate to each other"
+                    else Message("golden_gate.overhang_near_mirror", site=site, other=other)
                 )
     return tuple(dict.fromkeys(problems)), tuple(dict.fromkeys(warnings))
 
@@ -406,6 +405,49 @@ def design_golden_gate_primers(
     return pairs
 
 
+# --- the destination vector -------------------------------------------------------------
+
+
+def golden_gate_vector(
+    record: SequenceRecord, enzyme: Enzyme, *, methylation: Iterable[str] | None = None
+) -> Part:
+    """The destination vector as a part: what stays of the ring when ``enzyme`` cuts it.
+
+    The sites of a destination vector sit on the stuffer between them and point out of it, so
+    the cut frees the backbone from them and leaves the overhangs the parts must fit. That
+    piece, the only one without a site of the enzyme, is the vector; it keeps the record's name
+    and its features. Sites that point at each other work as well, and leave the piece between
+    them. A ring cut in a way that leaves none or several such pieces (one site, no site, two
+    sites that point the same way round the ring) is refused, because there is no telling which
+    piece is meant.
+
+    Raises:
+        ValueError: if the enzyme does not fit Golden Gate, the record is not a ring or not
+            exactly one piece is free of sites.
+    """
+    type_iis(enzyme)
+    if not record.is_circular:
+        raise ValueError(Message("golden_gate.vector_linear", vector=record.name))
+    cut = digest(record.sequence, [enzyme], circular=True, methylation=methylation)
+    pieces: list[Part] = []
+    if not any(fragment.is_circular for fragment in cut.fragments):  # a ring that was cut
+        pieces = [
+            part
+            for part in parts_from_digest(record, cut)
+            if not _occurrences(part.sequence, enzyme.site)  # a site whose cut lies outside counts
+        ]
+    if len(pieces) != 1:
+        raise ValueError(
+            Message(
+                "golden_gate.vector_pieces",
+                vector=record.name,
+                enzyme=enzyme.name,
+                count=len(pieces),
+            )
+        )
+    return replace(pieces[0], name=record.name)
+
+
 # --- the plan ---------------------------------------------------------------------------
 
 
@@ -446,7 +488,7 @@ class GoldenGatePlan:
     notes: tuple[str, ...] = ()
 
 
-def _chain(parts: Sequence[Part], size: int) -> tuple[list[Part], list[str]]:
+def _chain(parts: Sequence[Part], size: int) -> tuple[list[Part], list[Message]]:
     """The parts in the order their fusion sites dictate, and what went wrong.
 
     Each part is taken in the orientation in which it fits; the first keeps its own.
@@ -461,15 +503,23 @@ def _chain(parts: Sequence[Part], size: int) -> tuple[list[Part], list[str]]:
         wanted = ordered[-1].sequence[-size:]
         fitting = [form for form in forms.get(wanted, ()) if form.name not in taken]
         if len(fitting) != 1:
-            which = "no part" if not fitting else "more than one part"
-            return ordered, [f"{ordered[-1].name}: {which} begins with its right overhang {wanted}"]
+            name = ordered[-1].name
+            return ordered, [
+                Message("golden_gate.no_part_follows", part=name, overhang=wanted)
+                if not fitting
+                else Message("golden_gate.several_parts_follow", part=name, overhang=wanted)
+            ]
         ordered.append(fitting[0])
         taken.add(fitting[0].name)
     if ordered[-1].sequence[-size:] != ordered[0].sequence[:size]:
         return ordered, [
-            f"the chain does not close into a ring: {ordered[-1].name} ends in "
-            f"{ordered[-1].sequence[-size:]}, {ordered[0].name} begins with "
-            f"{ordered[0].sequence[:size]}"
+            Message(
+                "golden_gate.not_a_ring",
+                last=ordered[-1].name,
+                right=ordered[-1].sequence[-size:],
+                first=ordered[0].name,
+                left=ordered[0].sequence[:size],
+            )
         ]
     return ordered, []
 
@@ -506,8 +556,19 @@ def plan_golden_gate(
         for side, end in (("left", part.left), ("right", part.right)):
             if end.kind is not EndKind.FIVE_PRIME or end.size != shape.overhang:
                 problems.append(
-                    f"{part.name}: its {side} end is not a {shape.overhang}-base 5' overhang, "
-                    f"which is what {enzyme.name} leaves"
+                    Message(
+                        "golden_gate.left_end_wrong",
+                        part=part.name,
+                        size=shape.overhang,
+                        enzyme=enzyme.name,
+                    )
+                    if side == "left"
+                    else Message(
+                        "golden_gate.right_end_wrong",
+                        part=part.name,
+                        size=shape.overhang,
+                        enzyme=enzyme.name,
+                    )
                 )
     sites = [
         count_sites(part.sequence, enzyme, name=part.name, circular=False, methylation=methylation)
@@ -516,19 +577,30 @@ def plan_golden_gate(
     for count in sites:
         if count.cuts:
             problems.append(
-                f"{count.name}: {len(count.cuts)} site(s) of {enzyme.name} inside it; "
-                "the part would be cut to pieces (use another enzyme or remove the site)"
+                Message(
+                    "golden_gate.site_inside",
+                    part=count.name,
+                    count=len(count.cuts),
+                    enzyme=enzyme.name,
+                )
             )
         if count.blocked:
             warnings.append(
-                f"{count.name}: {len(count.blocked)} site(s) of {enzyme.name} that "
-                "methylation blocks; unmethylated DNA (a PCR product) would be cut there"
+                Message(
+                    "golden_gate.site_blocked",
+                    part=count.name,
+                    count=len(count.blocked),
+                    enzyme=enzyme.name,
+                )
             )
         if count.uncertain:
             warnings.append(
-                f"{count.name}: methylation may stop {enzyme.name} at "
-                f"{len(count.uncertain)} of its site(s), so whether the part survives "
-                "depends on how the DNA was grown"
+                Message(
+                    "golden_gate.site_uncertain",
+                    part=count.name,
+                    count=len(count.uncertain),
+                    enzyme=enzyme.name,
+                )
             )
 
     ordered, trouble = _chain(parts, shape.overhang)
@@ -555,8 +627,7 @@ def plan_golden_gate(
         sites.append(left)
         if left.cuts:
             problems.append(
-                f"the product still holds {len(left.cuts)} site(s) of {enzyme.name}: it would "
-                "be cut again (the tails must leave no site behind)"
+                Message("golden_gate.site_in_product", count=len(left.cuts), enzyme=enzyme.name)
             )
     return GoldenGatePlan(
         enzyme,
@@ -584,6 +655,7 @@ __all__ = [
     "count_sites",
     "design_golden_gate_primers",
     "golden_gate_tail",
+    "golden_gate_vector",
     "mass_ng",
     "plan_golden_gate",
     "type_iis",

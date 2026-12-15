@@ -40,6 +40,8 @@ dev = [
 ]
 build = [
     "pyinstaller>=6.10",
+    # For the fold program, which the setup brings as a program of its own.
+    "ViennaRNA>=2.8",
 ]
 
 [project.gui-scripts]
@@ -73,3 +75,7 @@ select = [
     "PTH",  # pathlib instead of os.path (Windows first)
     "RUF",
 ]
+
+[tool.ruff.lint.isort]
+# Fixed, so that the order holds where a module is left out (the public release).
+known-first-party = ["core", "gui", "tools"]

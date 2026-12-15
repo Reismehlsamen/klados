@@ -115,12 +115,13 @@ class DigestCommands:
         has_gel = shown and bool(tab.gel.lanes)
         can_cut = shown and tab.cuts_apply
         has_lane = can_cut and tab.current_lane() is not None
+        can_remove = has_lane or (can_cut and tab.current_pcr_lane() is not None)
         self.export_gel_action.setEnabled(has_gel)
         self.print_gel_action.setEnabled(has_gel)
         self.digest_enzymes_action.setEnabled(can_cut)
         self.add_lane_action.setEnabled(can_cut)
         self.edit_lane_action.setEnabled(has_lane)
-        self.remove_lane_action.setEnabled(has_lane)
+        self.remove_lane_action.setEnabled(can_remove)
 
     def _open_digest(self) -> None:
         """Show the digest tab of the record shown; without one, ask for the enzymes and

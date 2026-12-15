@@ -8,4 +8,4 @@ Copyright (C) 2026 Paul Abel. Licensed under the GNU GPL, version 3 or any later
 with an additional term under section 7(b); see the licence section of the README.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

@@ -369,7 +369,7 @@
 <context>
     <name>AssemblyPrimersDialog</name>
     <message>
-        <location filename="../cloning_dialogs.py" line="+593"/>
+        <location filename="../cloning_dialogs.py" line="+598"/>
         <source>{0} bp assembled</source>
         <translation>{0} bp zusammengesetzt</translation>
     </message>
@@ -564,6 +564,7 @@
     <message>
         <location filename="../cloning_dialogs.py" line="-566"/>
         <source>nothing selected</source>
+        <extracomment>How many silent solutions are shown; about as many rows as the table holds.</extracomment>
         <translation>nichts ausgewählt</translation>
     </message>
     <message>
@@ -605,28 +606,32 @@
         <location line="+8"/>
         <location line="+205"/>
         <location line="+121"/>
+        <location line="+82"/>
         <source>Forward</source>
         <translation>Forward</translation>
     </message>
     <message>
-        <location line="-325"/>
+        <location line="-407"/>
         <location line="+2"/>
         <location line="+203"/>
         <location line="+2"/>
         <location line="+119"/>
         <location line="+2"/>
+        <location line="+80"/>
+        <location line="+2"/>
         <source>Tm</source>
         <translation>Tm</translation>
     </message>
     <message>
-        <location line="-327"/>
+        <location line="-409"/>
         <location line="+205"/>
         <location line="+121"/>
+        <location line="+82"/>
         <source>Reverse</source>
         <translation>Reverse</translation>
     </message>
     <message>
-        <location line="-324"/>
+        <location line="-406"/>
         <source>Ends</source>
         <translation>Enden</translation>
     </message>
@@ -634,33 +639,41 @@
         <location line="+1"/>
         <location line="+205"/>
         <location line="+121"/>
+        <location line="+82"/>
         <source>On the sequence</source>
         <translation>Auf der Sequenz</translation>
     </message>
     <message>
-        <location line="-325"/>
+        <location line="-407"/>
         <location line="+205"/>
         <location line="+121"/>
+        <location line="+82"/>
         <source>Notes</source>
         <translation>Hinweise</translation>
     </message>
     <message>
-        <location line="-322"/>
+        <location line="-404"/>
         <source>Cloning Primers with Restriction Sites</source>
         <translation>Klonierungsprimer mit Restriktionsschnittstellen</translation>
     </message>
     <message>
         <location line="+199"/>
+        <location line="+121"/>
         <source>Product</source>
         <translation>Produkt</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-115"/>
         <source>Cloning Primers with Gibson/HiFi Overlaps</source>
         <translation>Klonierungsprimer mit Gibson/HiFi-Überlappungen</translation>
     </message>
     <message>
-        <location line="+115"/>
+        <location line="+121"/>
+        <source>Cloning Primers with attB Tails (Gateway BP)</source>
+        <translation>Klonierungsprimer mit attB-Tails (Gateway BP)</translation>
+    </message>
+    <message>
+        <location line="+76"/>
         <source>Change</source>
         <translation>Änderung</translation>
     </message>
@@ -1050,7 +1063,7 @@
         <translation>Zuerst einen Verdau zeigen.</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+45"/>
         <source>Choose Enzymes</source>
         <translation>Enzyme wählen</translation>
     </message>
@@ -1093,39 +1106,70 @@
 <context>
     <name>DigestTab</name>
     <message>
-        <location filename="../tabs/digest.py" line="+54"/>
-        <location line="+430"/>
+        <location filename="../tabs/digest.py" line="+65"/>
+        <location line="+579"/>
         <source>Digest</source>
         <translation>Verdau</translation>
     </message>
     <message>
-        <location line="-384"/>
+        <location line="-527"/>
         <source>Which ladder runs next to the digests</source>
-        <extracomment>The record of the source that is cut, fixed when the tab opens. ``LADDER_AUTOMATIC``, ``LADDER_NONE`` or :func:`ladder_key` of a ladder.</extracomment>
+        <extracomment>The record of the source that is cut, fixed when the tab opens. ``LADDER_AUTOMATIC``, ``LADDER_NONE`` or :func:`ladder_key` of a ladder. The primer pair of each PCR lane and what they make on the record now. Percent of agarose of the gel, or ``None`` to fit the scale to the bands.</extracomment>
         <translation>Welcher Marker neben den Verdauen läuft</translation>
     </message>
     <message>
+        <location line="+11"/>
+        <source>Fit to bands</source>
+        <translation>An Banden anpassen</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Agarose of the gel; the scale then follows a real run, not the bands</source>
+        <translation>Agarose des Gels; die Skala folgt dann einem echten Lauf, nicht den Banden</translation>
+    </message>
+    <message>
         <location line="+5"/>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Run time: after {0} minutes the smallest fragment the agarose separates has reached the end of the gel</source>
+        <translation>Laufzeit: Nach {0} Minuten hat das kleinste Fragment, das die Agarose trennt, das Ende des Gels erreicht</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>Gel</source>
         <translation>Gel</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+12"/>
         <source>Lanes</source>
         <translation>Spuren</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+30"/>
+        <location line="+380"/>
         <source>Fragments</source>
         <translation>Fragmente</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="-308"/>
         <source>Uncut</source>
         <translation>Ungeschnitten</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+25"/>
+        <source>PCR {0} + {1}</source>
+        <translation>PCR {0} + {1}</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>{0} bp, with overhangs of {1} bases ({2}) and {3} ({4})</source>
+        <translation>{0} bp, mit Überhängen von {1} Basen ({2}) und {3} ({4})</translation>
+    </message>
+    <message>
+        <location line="+102"/>
         <source>Automatic</source>
         <translation>Automatisch</translation>
     </message>
@@ -1165,12 +1209,22 @@
         <translation>unmethyliert</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+14"/>
+        <source>{0} % agarose, {1} min</source>
+        <translation>{0} % Agarose, {1} min</translation>
+    </message>
+    <message>
+        <location line="+29"/>
         <source>Choose enzymes to see their digests.</source>
         <translation>Enzyme wählen, um ihre Verdaue zu sehen.</translation>
     </message>
     <message>
-        <location line="+92"/>
+        <location line="+83"/>
+        <source>Products</source>
+        <translation>Produkte</translation>
+    </message>
+    <message>
+        <location line="+21"/>
         <source>Not cut because of methylation: {0}</source>
         <translation>Wegen Methylierung nicht geschnitten: {0}</translation>
     </message>
@@ -1857,15 +1911,194 @@ Doppelklick auf einen Qualifier, um ihn zu ändern.</translation>
     </message>
 </context>
 <context>
+    <name>GatewayCommands</name>
+    <message>
+        <location filename="../gateway_commands.py" line="+19"/>
+        <source>Gate&amp;way BP/LR...</source>
+        <translation>Gate&amp;way BP/LR...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Recombine att sites, see the clone and the byproduct with ccdB</source>
+        <translation>att-Stellen rekombinieren, Klon und Nebenprodukt mit ccdB sehen</translation>
+    </message>
+</context>
+<context>
+    <name>GatewayDialog</name>
+    <message>
+        <location filename="../gateway_dialog.py" line="+49"/>
+        <source>Gateway BP/LR</source>
+        <translation>Gateway BP/LR</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>BP: attB x attP → attL + attR</source>
+        <translation>BP: attB x attP → attL + attR</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>LR: attL x attR → attB + attP</source>
+        <translation>LR: attL x attR → attB + attP</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Reaction</source>
+        <translation>Reaktion</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Insert, the cassette that travels</source>
+        <translation>Insert, die wandernde Kassette</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Vector, the backbone it lands in</source>
+        <translation>Vektor, das aufnehmende Rückgrat</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Molecule</source>
+        <translation>Molekül</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Site</source>
+        <translation>Stelle</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Core of the site</source>
+        <translation>Kern der Stelle</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Sites found</source>
+        <translation>Gefundene Stellen</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Molecules</source>
+        <translation>Moleküle</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The insert is the molecule whose cassette is meant to travel: the attB product of a PCR for a BP, the entry clone for an LR. The vector brings the backbone it lands in: the donor for a BP, the destination vector for an LR. Each of the two must carry its site 1 and site 2 once each and on opposite strands, as every Gateway vector has them. A site is recognised by the fifteen bases around its crossover, and that is what the table shows: how far a whole site reaches differs from vector to vector, so no length is invented here. Where the vector annotates its sites itself, its own features say more.</source>
+        <translation>Das Insert ist das Molekül, dessen Kassette wandern soll: bei BP das attB-Produkt einer PCR, bei LR der Eingangsklon. Der Vektor bringt das Rückgrat, in dem sie landet: bei BP der Donor, bei LR der Zielvektor. Jedes der beiden muss seine Stelle 1 und Stelle 2 je einmal und auf entgegengesetzten Strängen tragen, wie jeder Gateway-Vektor sie hat. Eine Stelle wird an den fünfzehn Basen um ihre Kreuzung erkannt, und genau die zeigt die Tabelle: Wie weit eine ganze Stelle reicht, ist von Vektor zu Vektor verschieden, hier wird also keine Länge erfunden. Wo der Vektor seine Stellen selbst annotiert, sagen seine eigenen Features mehr.</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Product</source>
+        <translation>Produkt</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Length (bp)</source>
+        <translation>Länge (bp)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Shape</source>
+        <translation>Form</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Note</source>
+        <translation>Notiz</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Name of the product</source>
+        <translation>Name des Produkts</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Products</source>
+        <translation>Produkte</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>A reaction makes two molecules, not one: the clone that is wanted and the byproduct beside it. The clone keeps the backbone of the vector and the cassette of the insert, the byproduct is the other way round. In an ordinary reaction the byproduct is the molecule that carries ccdB, which is why only the clone grows in E. coli. A feature a crossover cuts stays as a partial piece, as after a cut; no attL or attR feature is set on the product.</source>
+        <translation>Eine Reaktion bildet zwei Moleküle, nicht eines: den gewünschten Klon und daneben das Nebenprodukt. Der Klon behält das Rückgrat des Vektors und die Kassette des Inserts, das Nebenprodukt ist es umgekehrt. Bei einer gewöhnlichen Reaktion trägt das Nebenprodukt ccdB; darum wächst in E. coli nur der Klon. Ein Feature, das eine Kreuzung durchschneidet, bleibt als Teilstück zurück, wie nach einem Schnitt; attL- oder attR-Features setzt das Produkt nicht.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Create Construct</source>
+        <translation>Konstrukt erstellen</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Insert</source>
+        <translation>Insert</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Vector</source>
+        <translation>Vektor</translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>Open the two molecules as files first.</source>
+        <translation>Öffne die beiden Moleküle zuerst als Dateien.</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>circular</source>
+        <translation>zirkulär</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>linear</source>
+        <translation>linear</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>carries ccdB</source>
+        <translation>trägt ccdB</translation>
+    </message>
+</context>
+<context>
+    <name>GatewayPrimersDialog</name>
+    <message>
+        <location filename="../cloning_dialogs.py" line="-79"/>
+        <source>Each tail is attB1 or attB2 and four G in front of it, as Hartley et al. (2000) print them. The product carries attB1 at one end and attB2 at the other, which is what a BP reaction with a donor takes; the sites in that donor are not needed here.</source>
+        <translation>Jeder Tail ist attB1 oder attB2 mit vier vorangestellten G, wie Hartley et al. (2000) sie abdrucken. Das Produkt trägt an einem Ende attB1 und am anderen attB2 und ist das, was eine BP-Reaktion mit einem Donor aufnimmt; die Stellen in diesem Donor werden hier nicht gebraucht.</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <source>{0} bp with the tails</source>
+        <translation>{0} bp mit den Tails</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>primer3 found no pair.</source>
+        <translation>primer3 hat kein Paar gefunden.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Tails of {0} bases; the product is {1} bp.</source>
+        <translation>Tails von {0} Basen; das Produkt ist {1} bp lang.</translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Gateway BP cloning</source>
+        <translation>Gateway-BP-Klonierung</translation>
+    </message>
+</context>
+<context>
     <name>GelWidget</name>
     <message>
         <location filename="../gel_view.py" line="+50"/>
-        <location line="+42"/>
+        <location line="+48"/>
         <source>{0} bp</source>
         <translation>{0} bp</translation>
     </message>
     <message>
-        <location line="-3"/>
+        <location line="-5"/>
+        <source>no bands</source>
+        <translation>keine Banden</translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>{0}, circular</source>
         <translation>{0}, zirkulär</translation>
     </message>
@@ -1875,7 +2108,7 @@ Doppelklick auf einen Qualifier, um ihn zu ändern.</translation>
         <translation>{0} unter {1} bp</translation>
     </message>
     <message>
-        <location line="+463"/>
+        <location line="+486"/>
         <source>{0}
 {1}, circular
 Uncut circles do not run like linear fragments;
@@ -1903,11 +2136,399 @@ Zu klein, um auf diesem Gel sichtbar zu sein.</translation>
     </message>
 </context>
 <context>
+    <name>GoldenGateDialog</name>
+    <message>
+        <location filename="../golden_gate_dialog.py" line="+106"/>
+        <location line="+1"/>
+        <source>Remove this part</source>
+        <translation>Dieses Teil entfernen</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>Golden Gate Assembly</source>
+        <translation>Golden-Gate-Assembly</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <location line="+7"/>
+        <source>Vector</source>
+        <translation>Vektor</translation>
+    </message>
+    <message>
+        <location line="-6"/>
+        <source>Enzyme</source>
+        <translation>Enzym</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>The destination vector is cut with the enzyme; the piece that holds none of its sites stays and gives the overhangs at which the parts join. Only enzymes of the chosen selection that cut beside their site and leave a 5&apos; overhang are offered.</source>
+        <translation>Der Zielvektor wird mit dem Enzym geschnitten; das Stück ohne Schnittstelle des Enzyms bleibt und liefert die Überhänge, an denen die Teile ansetzen. Angeboten werden nur Enzyme der gewählten Auswahl, die neben ihrer Schnittstelle schneiden und einen 5&apos;-Überhang hinterlassen.</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Part from</source>
+        <translation>Teil aus</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>From</source>
+        <translation>Von</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>To</source>
+        <translation>Bis</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+103"/>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <location line="-102"/>
+        <source>In front</source>
+        <translation>Davor</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Behind</source>
+        <translation>Dahinter</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Add Part</source>
+        <translation>Teil hinzufügen</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Parts</source>
+        <translation>Teile</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Each part is amplified from the bases given, with the site of the enzyme and an overhang in the tail of each primer. The parts join in the order of this list: the overhang behind a part is the one in front of the next, and the last part ends in the overhang of the vector. Overhangs are written as the top strand of the construct reads them. Choose overhangs that are not palindromes, not the reverse complement of another and differ from every other in at least two bases; the set is checked as you type.</source>
+        <translation>Jedes Teil wird aus den angegebenen Basen amplifiziert; im 5&apos;-Anhang jedes Primers stehen die Schnittstelle des Enzyms und ein Überhang. Die Teile fügen sich in der Reihenfolge dieser Liste: Der Überhang hinter einem Teil ist der davor beim nächsten, und das letzte Teil endet im Überhang des Vektors. Überhänge werden so geschrieben, wie der Oberstrang des Konstrukts sie liest. Zu wählen sind Überhänge, die keine Palindrome sind, nicht das Reverskomplement eines anderen und sich von jedem anderen in mindestens zwei Basen unterscheiden; der Satz wird beim Tippen geprüft.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Primers</source>
+        <translation>Primer</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Length and Tm are what primer3 aims for; it may go anywhere between the lowest and highest value. The Tm is that of the binding part, the tail does not count.</source>
+        <translation>Länge und Tm sind Zielwerte für primer3; erlaubt ist alles zwischen dem kleinsten und größten Wert. Die Tm ist die des bindenden Teils, der 5&apos;-Anhang zählt nicht.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Design</source>
+        <translation>Entwerfen</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Part</source>
+        <translation>Teil</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Forward</source>
+        <translation>Forward</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+2"/>
+        <source>Tm</source>
+        <translation>Tm</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Reverse</source>
+        <translation>Reverse</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>On the sequence</source>
+        <translation>Auf der Sequenz</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Notes</source>
+        <translation>Hinweise</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Pairs</source>
+        <translation>Paare</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>One pair for each part, the one with the fewest problems. The tail of each primer holds the site of the enzyme and the overhang.</source>
+        <translation>Ein Paar je Teil, das mit den wenigsten Problemen. Im 5&apos;-Anhang jedes Primers stehen die Schnittstelle des Enzyms und der Überhang.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Copy</source>
+        <translation>Kopieren</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Copy name and sequence of each primer, one per line</source>
+        <translation>Name und Sequenz jedes Primers kopieren, einen je Zeile</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Add to Primer List</source>
+        <translation>Zur Primerliste hinzufügen</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Piece</source>
+        <translation>Stück</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Length</source>
+        <translation>Länge</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Amount (ng for {0} pmol)</source>
+        <translation>Menge (ng für {0} pmol)</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>e.g. pDest-GFP</source>
+        <translation>z. B. pDest-GFP</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Construct</source>
+        <translation>Konstrukt</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The vector and the parts join in the order of their overhangs to a ring that must hold no site of the enzyme any more. The amounts are the same number of moles of every piece, which is one to one for insert and vector. The cycling programme is a note, not a calculation.</source>
+        <translation>Vektor und Teile fügen sich in der Reihenfolge ihrer Überhänge zu einem Ring, der keine Schnittstelle des Enzyms mehr tragen darf. Die Mengen sind von jedem Stück gleich viele Mol, bei Insert und Vektor also eins zu eins. Das Zyklenprogramm ist ein Hinweis, keine Rechnung.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Open Construct</source>
+        <translation>Konstrukt öffnen</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Open the destination vector as a file first.</source>
+        <translation>Zuerst den Zielvektor als Datei öffnen.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>No enzyme of the chosen selection suits Golden Gate; choose another one.</source>
+        <translation>Kein Enzym der gewählten Auswahl taugt für Golden Gate; eine andere Auswahl wählen.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>{0} bp stay, between the overhangs {1} and {2}.</source>
+        <translation>{0} bp bleiben, zwischen den Überhängen {1} und {2}.</translation>
+    </message>
+    <message>
+        <location line="+111"/>
+        <source>Choose the vector and the enzyme first.</source>
+        <translation>Zuerst Vektor und Enzym wählen.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Give every part a name of its own.</source>
+        <translation>Jedem Teil einen eigenen Namen geben.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>{0}: the bases end before they start.</source>
+        <translation>{0}: Die Basen enden vor ihrem Anfang.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Overhangs of {0} are {1} bases of A, C, G and T.</source>
+        <translation>Überhänge von {0} bestehen aus {1} Basen A, C, G und T.</translation>
+    </message>
+    <message>
+        <location line="+37"/>
+        <source>{0} pairs, one for each part.</source>
+        <translation>{0} Paare, eines je Teil.</translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>primer3 found no pair for {0}.</source>
+        <translation>primer3 fand kein Paar für {0}.</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Problems: {0}</source>
+        <translation>Probleme: {0}</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Forward: 5&apos;-{0}-3&apos;</source>
+        <translation>Forward: 5&apos;-{0}-3&apos;</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Reverse: 5&apos;-{0}-3&apos;</source>
+        <translation>Reverse: 5&apos;-{0}-3&apos;</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>construct</source>
+        <translation>Konstrukt</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Order: {0}, then back to {1}</source>
+        <translation>Reihenfolge: {0}, dann zurück zu {1}</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Construct: {0} bp, circular</source>
+        <translation>Konstrukt: {0} bp, zirkulär</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Problem: {0}</source>
+        <translation>Problem: {0}</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Warning: {0}</source>
+        <translation>Warnung: {0}</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Golden Gate with {0}</source>
+        <translation>Golden Gate mit {0}</translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Added {0} primers to the primer list.</source>
+        <translation>{0} Primer zur Primerliste hinzugefügt.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Give the construct a name.</source>
+        <translation>Dem Konstrukt einen Namen geben.</translation>
+    </message>
+</context>
+<context>
     <name>HelpButton</name>
     <message>
         <location filename="../dialog_frame.py" line="+110"/>
         <source>Help</source>
         <translation>Hilfe</translation>
+    </message>
+</context>
+<context>
+    <name>HistoryPanel</name>
+    <message>
+        <location filename="../history_table.py" line="+128"/>
+        <source>History</source>
+        <translation>Historie</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>No steps recorded for this record.</source>
+        <translation>Für diesen Datensatz sind keine Schritte aufgezeichnet.</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Another program changed the sequence after step {0}. Up to that step, the history describes an earlier sequence, not this one.</source>
+        <translation>Ein anderes Programm hat die Sequenz nach Schritt {0} geändert. Bis zu diesem Schritt beschreibt die Historie eine frühere Sequenz, nicht diese.</translation>
+    </message>
+</context>
+<context>
+    <name>HistoryTableModel</name>
+    <message>
+        <location line="-102"/>
+        <source>#</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Time</source>
+        <translation>Zeit</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Step</source>
+        <translation>Schritt</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Details</source>
+        <translation>Details</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Import</source>
+        <translation>Import</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Annotation</source>
+        <translation>Annotation</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Assembly</source>
+        <translation>Zusammensetzen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>PCR</source>
+        <translation>PCR</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Recombination</source>
+        <translation>Rekombination</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Insertion</source>
+        <translation>Insertion</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Deletion</source>
+        <translation>Deletion</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Replacement</source>
+        <translation>Austausch</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>New feature</source>
+        <translation>Neues Feature</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Feature edited</source>
+        <translation>Feature geändert</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Feature removed</source>
+        <translation>Feature entfernt</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Changed outside {0}</source>
+        <translation>Außerhalb von {0} geändert</translation>
     </message>
 </context>
 <context>
@@ -2104,52 +2725,54 @@ Zu klein, um auf diesem Gel sichtbar zu sein.</translation>
 <context>
     <name>Legends</name>
     <message>
-        <location filename="../legends.py" line="+23"/>
         <source>methylation not taken into account</source>
-        <translation>Methylierung nicht berücksichtigt</translation>
+        <translation type="vanished">Methylierung nicht berücksichtigt</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>{0} methylation taken into account</source>
-        <translation>Methylierung durch {0} berücksichtigt</translation>
+        <translation type="vanished">Methylierung durch {0} berücksichtigt</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location filename="../legends.py" line="+22"/>
         <source> and </source>
         <translation> und </translation>
     </message>
     <message>
-        <location line="+5"/>
         <source>enzymes that cut once</source>
-        <translation>Enzymen, die einmal schneiden</translation>
+        <translation type="vanished">Enzymen, die einmal schneiden</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>enzymes that cut once or twice</source>
-        <translation>Enzymen, die ein- oder zweimal schneiden</translation>
+        <translation type="vanished">Enzymen, die ein- oder zweimal schneiden</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>enzymes that cut one to three times</source>
-        <translation>Enzymen, die ein- bis dreimal schneiden</translation>
+        <translation type="vanished">Enzymen, die ein- bis dreimal schneiden</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>all enzymes that cut</source>
-        <translation>allen Enzymen, die schneiden</translation>
+        <translation type="vanished">allen Enzymen, die schneiden</translation>
+    </message>
+    <message>
+        <source>enzymes that do not cut</source>
+        <translation type="vanished">Enzymen, die nicht schneiden</translation>
+    </message>
+    <message>
+        <source>Cut sites of {0}, from the set “{1}”; {2}.</source>
+        <translation type="vanished">Schnittstellen von {0}, aus dem Set „{1}“; {2}.</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Methylation not taken into account.</source>
+        <translation>Methylierung nicht berücksichtigt.</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>enzymes that do not cut</source>
-        <translation>Enzymen, die nicht schneiden</translation>
+        <source>{0} methylation taken into account.</source>
+        <translation>Methylierung durch {0} berücksichtigt.</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>Cut sites of {0}, from the set “{1}”; {2}.</source>
-        <translation>Schnittstellen von {0}, aus dem Set „{1}“; {2}.</translation>
-    </message>
-    <message>
-        <location line="+16"/>
+        <location line="+12"/>
         <source>circular</source>
         <translation>zirkulär</translation>
     </message>
@@ -2174,52 +2797,52 @@ Zu klein, um auf diesem Gel sichtbar zu sein.</translation>
         <translation>{0}, {1} {2}, {3}.</translation>
     </message>
     <message>
-        <location line="+8"/>
         <source>One strand, 5&apos;→3&apos;.</source>
-        <translation>Ein Strang, 5&apos;→3&apos;.</translation>
+        <translation type="vanished">Ein Strang, 5&apos;→3&apos;.</translation>
     </message>
     <message>
-        <location line="+0"/>
         <source>Both strands, the top one 5&apos;→3&apos;.</source>
-        <translation>Beide Stränge, der obere 5&apos;→3&apos;.</translation>
+        <translation type="vanished">Beide Stränge, der obere 5&apos;→3&apos;.</translation>
     </message>
     <message>
-        <location line="+4"/>
         <source>Translated in {0} frames.</source>
-        <translation>Translatiert in {0} Leserastern.</translation>
+        <translation type="vanished">Translatiert in {0} Leserastern.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <source>CDS and ORFs translated in their own frame.</source>
+        <translation type="vanished">CDS und ORFs in ihrem eigenen Leseraster translatiert.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>No CDS or ORF to translate.</source>
+        <translation>Kein CDS oder ORF zum Translatieren.</translation>
+    </message>
+    <message>
         <source>ORFs outlined.</source>
-        <translation>ORFs umrandet.</translation>
+        <translation type="vanished">ORFs umrandet.</translation>
     </message>
     <message>
-        <location line="+6"/>
         <source>from ATG</source>
-        <translation>von ATG</translation>
+        <translation type="vanished">von ATG</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>from ATG or an alternative start codon</source>
-        <translation>von ATG oder einem alternativen Startcodon</translation>
+        <translation type="vanished">von ATG oder einem alternativen Startcodon</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>from any codon</source>
-        <translation>von jedem Codon</translation>
+        <translation type="vanished">von jedem Codon</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>ORFs of at least {0} codons {1} to a stop codon, genetic code {2}</source>
-        <translation>ORFs mit mindestens {0} Codons {1} bis zu einem Stoppcodon, genetischer Code {2}</translation>
+        <translation type="vanished">ORFs mit mindestens {0} Codons {1} bis zu einem Stoppcodon, genetischer Code {2}</translation>
+    </message>
+    <message>
+        <source>; open ends included</source>
+        <translation type="vanished">; offene Enden eingeschlossen</translation>
     </message>
     <message>
         <location line="+4"/>
-        <source>; open ends included</source>
-        <translation>; offene Enden eingeschlossen</translation>
-    </message>
-    <message>
-        <location line="+5"/>
         <source>Tm: SantaLucia, polymerase profile “{0}”.</source>
         <translation>Tm: SantaLucia, Polymerase-Profil „{0}“.</translation>
     </message>
@@ -2450,9 +3073,297 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
     </message>
 </context>
 <context>
+    <name>LigationCommands</name>
+    <message>
+        <location filename="../ligation_commands.py" line="+24"/>
+        <source>&amp;Ligation...</source>
+        <translation>&amp;Ligation...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Join a cut vector and cut inserts, see the products and the amounts</source>
+        <translation>Einen geschnittenen Vektor und geschnittene Inserts verbinden, Produkte und Mengen sehen</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Save construct as</source>
+        <translation>Konstrukt speichern unter</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <location line="+9"/>
+        <source>Cannot save construct</source>
+        <translation>Konstrukt kann nicht gespeichert werden</translation>
+    </message>
+    <message>
+        <location line="-7"/>
+        <source>{0} is open in another tab. Close it there first, then save again.</source>
+        <translation>{0} ist in einem anderen Reiter offen. Dort zuerst schließen, dann erneut speichern.</translation>
+    </message>
+</context>
+<context>
+    <name>LigationDialog</name>
+    <message>
+        <location filename="../ligation_dialog.py" line="+229"/>
+        <source>Ligation</source>
+        <translation>Ligation</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <location line="+97"/>
+        <location line="+57"/>
+        <location line="+193"/>
+        <source>Vector</source>
+        <translation>Vektor</translation>
+    </message>
+    <message>
+        <location line="-343"/>
+        <source>Add Insert</source>
+        <translation>Insert hinzufügen</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Parts</source>
+        <translation>Teile</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Each part is a fragment of a record of an open file, cut with the enzymes you choose. Without enzymes a linear record is taken whole, with blunt ends and no 5&apos; phosphate, as a PCR product has them. A cut leaves a 5&apos; phosphate on its ends. Tick Dephosphorylated for a vector treated with a phosphatase, and Phosphorylated for an insert treated with T4 PNK. The vector starts as the largest fragment; an insert as the largest of a linear record and the smallest of a ring.</source>
+        <translation>Jedes Teil ist ein Fragment eines Datensatzes einer offenen Datei, geschnitten mit den gewählten Enzymen. Ohne Enzyme wird ein linearer Datensatz ganz genommen, mit glatten Enden und ohne 5&apos;-Phosphat, wie ein PCR-Produkt sie hat. Ein Schnitt hinterlässt an den Enden ein 5&apos;-Phosphat. „Dephosphoryliert“ ankreuzen für einen mit Phosphatase behandelten Vektor, „Phosphoryliert“ für ein mit T4-PNK behandeltes Insert. Der Vektor beginnt als größtes Fragment; ein Insert als größtes eines linearen Datensatzes und als kleinstes eines Rings.</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>End</source>
+        <translation>Ende</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>With</source>
+        <translation>Mit</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Result</source>
+        <translation>Ergebnis</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Which ends fit</source>
+        <translation>Welche Enden passen</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Ends</source>
+        <translation>Enden</translation>
+    </message>
+    <message>
+        <source>Two ends fit when both are blunt, or both are 5&apos; overhangs, or both are 3&apos; overhangs of the same length and complementary bases. Filling in lets a polymerase with dNTPs (Klenow, T4 DNA polymerase) complete a 5&apos; overhang: the end becomes blunt and the overhang bases stay as double strand. Trimming removes the overhang (T4 DNA polymerase for 3&apos; overhangs, mung bean nuclease for both): the end becomes blunt and the bases are gone. A blunt end fits every other blunt end, so blunt ligations make many products.</source>
+        <translation type="vanished">Zwei Enden passen, wenn beide glatt sind oder beide 5&apos;-Überhänge oder beide 3&apos;-Überhänge gleicher Länge mit komplementären Basen. Beim Auffüllen ergänzt eine Polymerase mit dNTPs (Klenow, T4-DNA-Polymerase) einen 5&apos;-Überhang: Das Ende wird glatt, die Überhangbasen bleiben als Doppelstrang. Beim Abbauen verschwindet der Überhang (T4-DNA-Polymerase bei 3&apos;-Überhängen, Mung-Bean-Nuklease bei beiden): Das Ende wird glatt, die Basen fehlen. Ein glattes Ende passt zu jedem anderen glatten Ende, darum ergeben glatte Ligationen viele Produkte.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Two ends fit when both are blunt, or both are 5&apos; overhangs, or both are 3&apos; overhangs of the same length and complementary bases. Filling in lets a polymerase with dNTPs (Klenow, T4 DNA polymerase) complete a 5&apos; overhang: the end becomes blunt and the overhang bases stay as double strand. Trimming removes the overhang (T4 DNA polymerase for 3&apos; overhangs, mung bean nuclease for both): the end becomes blunt and the bases are gone. A blunt end fits every other blunt end, so blunt ligations make many products. A part whose two ends are blunt can take a 3&apos; tail of one base instead: an A, as Taq and other polymerases without proofreading leave on a PCR product, or a T, as a vector made for those products carries (TA cloning, and TOPO, where a topoisomerase joins the same ends without a ligase). A T end does not fit another T end, so such a vector cannot close on itself; but one base pair per junction ligates poorly with T4 DNA ligase.</source>
+        <translation>Zwei Enden passen, wenn beide glatt sind oder beide 5&apos;-Überhänge oder beide 3&apos;-Überhänge gleicher Länge mit komplementären Basen. Beim Auffüllen ergänzt eine Polymerase mit dNTPs (Klenow, T4-DNA-Polymerase) einen 5&apos;-Überhang: Das Ende wird glatt, die Überhangbasen bleiben als Doppelstrang. Beim Abbauen verschwindet der Überhang (T4-DNA-Polymerase bei 3&apos;-Überhängen, Mung-Bean-Nuklease bei beiden): Das Ende wird glatt, die Basen fehlen. Ein glattes Ende passt zu jedem anderen glatten Ende, darum ergeben glatte Ligationen viele Produkte. Ein Teil mit zwei glatten Enden kann stattdessen einen 3&apos;-Überhang aus einer Base bekommen: ein A, wie Taq und andere Polymerasen ohne Korrekturlesen es an ein PCR-Produkt hängen, oder ein T, wie ihn ein dafür gebauter Vektor trägt (TA-Klonierung, und TOPO, wo eine Topoisomerase dieselben Enden ohne Ligase verbindet). Ein T-Ende passt nicht zu einem zweiten T-Ende, ein solcher Vektor kann sich also nicht selbst schließen; ein Basenpaar je Naht ligiert aber schlecht mit T4-DNA-Ligase.</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>Product</source>
+        <translation>Produkt</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Orientation</source>
+        <translation>Orientierung</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+40"/>
+        <source>Length (bp)</source>
+        <translation>Länge (bp)</translation>
+    </message>
+    <message>
+        <location line="-40"/>
+        <source>Nicks</source>
+        <translation>Nicks</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Products</source>
+        <translation>Produkte</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Every molecule these parts can make. The vector keeps its direction; an insert reads forward when it runs as in its own record and reversed when it is turned round. The vector closed on itself is the background. A nick is a junction where only one strand has a 5&apos; phosphate: the host repairs it.</source>
+        <translation>Jedes Molekül, das diese Teile bilden können. Der Vektor behält seine Richtung; ein Insert liest vorwärts, wenn es wie in seinem eigenen Datensatz verläuft, und revers, wenn es gedreht ist. Der Vektor, der sich auf sich selbst schließt, ist der Hintergrund. Ein Nick ist eine Verbindung, an der nur ein Strang ein 5&apos;-Phosphat hat: Der Wirt repariert ihn.</translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>Vector : insert (molar)</source>
+        <translation>Vektor : Insert (molar)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Name of the construct</source>
+        <translation>Name des Konstrukts</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Part</source>
+        <translation>Teil</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>ng</source>
+        <translation>ng</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>pmol</source>
+        <translation>pmol</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Amounts</source>
+        <translation>Mengen</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>pmol = ng * 1000 / (bp * 650). The inserts are weighed so that each has the chosen molar excess over the vector; 50 ng of vector and three times as many molecules of insert is the usual start. The lengths are those of the treated parts.</source>
+        <translation>pmol = ng * 1000 / (bp * 650). Die Inserts werden so eingewogen, dass jedes den gewählten molaren Überschuss über den Vektor hat; 50 ng Vektor und dreimal so viele Insert-Moleküle sind der übliche Anfang. Die Längen sind die der behandelten Teile.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Create Construct</source>
+        <translation>Konstrukt erstellen</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <location line="+15"/>
+        <location line="+9"/>
+        <location line="+195"/>
+        <source>Insert {0}</source>
+        <translation>Insert {0}</translation>
+    </message>
+    <message>
+        <location line="-188"/>
+        <source>no fragment</source>
+        <translation>kein Fragment</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Choose a product.</source>
+        <translation>Ein Produkt wählen.</translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <source>left end</source>
+        <translation>linkes Ende</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>right end</source>
+        <translation>rechtes Ende</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Leave as it is</source>
+        <translation>Unverändert lassen</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Fill in</source>
+        <translation>Auffüllen</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Trim</source>
+        <translation>Abbauen</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Leave blunt</source>
+        <translation>Glatt lassen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Add 3&apos; A (Taq)</source>
+        <translation>3&apos;-A anhängen (Taq)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Add 3&apos; T (T-vector)</source>
+        <translation>3&apos;-T anhängen (T-Vektor)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{0}, both ends</source>
+        <translation>{0}, beide Enden</translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <source>Fits</source>
+        <translation>Passt</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Construct</source>
+        <translation>Konstrukt</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Construct, other orientation</source>
+        <translation>Konstrukt, andere Orientierung</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Vector alone (background)</source>
+        <translation>Vektor allein (Hintergrund)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Linear molecule only</source>
+        <translation>Nur lineares Molekül</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>The ends of the vector do not fit each other: it cannot close on itself.</source>
+        <translation>Die Enden des Vektors passen nicht zueinander: Er kann sich nicht auf sich selbst schließen.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The vector can close on itself: dephosphorylate it, the insert brings the phosphate.</source>
+        <translation>Der Vektor kann sich auf sich selbst schließen: dephosphorylieren, das Insert bringt das Phosphat mit.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>The vector has no 5&apos; phosphate; the insert brings it.</source>
+        <translation>Der Vektor hat kein 5&apos;-Phosphat; das Insert bringt es mit.</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>No molecule forms.</source>
+        <translation>Es entsteht kein Molekül.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>forward</source>
+        <translation>vorwärts</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>reversed</source>
+        <translation>revers</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>none</source>
+        <translation>keine</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
-        <location filename="../main_window.py" line="+451"/>
+        <location filename="../main_window.py" line="+468"/>
         <location line="+6"/>
         <source>Cannot open file</source>
         <translation>Datei kann nicht geöffnet werden</translation>
@@ -2550,7 +3461,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>von Hand gesetzt</translation>
     </message>
     <message>
-        <location line="+73"/>
+        <location line="+75"/>
         <source>Not in the enzyme data, left out: {0}</source>
         <translation>Nicht in den Enzymdaten, ausgelassen: {0}</translation>
     </message>
@@ -2570,7 +3481,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>Im Leseraster {0} ringsum kein Stoppcodon: dort kein ORF</translation>
     </message>
     <message>
-        <location line="+382"/>
+        <location line="+391"/>
         <source>Design Primers</source>
         <translation>Primer entwerfen</translation>
     </message>
@@ -2630,7 +3541,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>Das Protein des gewählten Features oder der gewählten Basen zeigen</translation>
     </message>
     <message>
-        <location line="+326"/>
+        <location line="+338"/>
         <source>Feature</source>
         <translation>Feature</translation>
     </message>
@@ -2648,7 +3559,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         </translation>
     </message>
     <message>
-        <location line="+191"/>
+        <location line="+192"/>
         <source>1 message</source>
         <translation>1 Meldung</translation>
     </message>
@@ -2663,7 +3574,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>{0} AS</translation>
     </message>
     <message>
-        <location line="-369"/>
+        <location line="-373"/>
         <source>&amp;Primers</source>
         <translation>&amp;Primer</translation>
     </message>
@@ -2672,7 +3583,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation type="vanished">Ali&amp;gnments</translation>
     </message>
     <message>
-        <location line="+214"/>
+        <location line="+217"/>
         <source>circular</source>
         <translation>zirkulär</translation>
     </message>
@@ -2682,7 +3593,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>linear</translation>
     </message>
     <message>
-        <location line="-818"/>
+        <location line="-832"/>
         <source>Map</source>
         <translation>Karte</translation>
     </message>
@@ -2693,12 +3604,12 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
     </message>
     <message>
         <location line="+6"/>
-        <location line="+729"/>
+        <location line="+743"/>
         <source>Sequence</source>
         <translation>Sequenz</translation>
     </message>
     <message>
-        <location line="-709"/>
+        <location line="-723"/>
         <source>Features</source>
         <translation>Features</translation>
     </message>
@@ -2743,7 +3654,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>Kein ORF unter den ORF-Einstellungen.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+38"/>
         <source>Start page ({0})</source>
         <translation>Startseite ({0})</translation>
     </message>
@@ -3014,7 +3925,12 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>Keine Tr&amp;anslation</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <source>&amp;Automatic Reading Frame</source>
+        <translation>A&amp;utomatisches Leseraster</translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>&amp;3 Reading Frames</source>
         <translation>&amp;3 Leseraster</translation>
     </message>
@@ -3022,6 +3938,11 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <location line="+1"/>
         <source>&amp;6 Reading Frames</source>
         <translation>&amp;6 Leseraster</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Translate each CDS, and each ORF where none is annotated, in its own frame</source>
+        <translation>Jedes CDS, und wo keines annotiert ist, jeden ORF in seinem eigenen Leseraster translatieren</translation>
     </message>
     <message>
         <location line="+9"/>
@@ -3044,12 +3965,12 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>Über &amp;Qt</translation>
     </message>
     <message>
-        <location line="+105"/>
+        <location line="+108"/>
         <source>&amp;File</source>
         <translation>&amp;Datei</translation>
     </message>
     <message>
-        <location line="+605"/>
+        <location line="+609"/>
         <source>Selection</source>
         <translation>Auswahl</translation>
     </message>
@@ -3064,7 +3985,12 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>FASTA (*.fasta *.faa *.fa)</translation>
     </message>
     <message>
-        <location line="+212"/>
+        <location line="+161"/>
+        <source>{0} is open in another tab. Close it there first, then save again.</source>
+        <translation>{0} ist in einem anderen Reiter offen. Zuerst dort schließen, dann erneut speichern.</translation>
+    </message>
+    <message>
+        <location line="+81"/>
         <source>{0}, version {1}
 
 Built with Python, Qt for Python (PySide6, LGPL) and Biopython.
@@ -3073,6 +3999,8 @@ Restriction enzymes from REBASE ({2}):
 {3}
 
 Digest markers computed from NCBI GenBank records; bands of the DNA ladders of New England Biolabs from www.neb.com.
+
+The licence of {0} (GPL) does not cover the data of REBASE, New England Biolabs and Promega. Ask them before you use these data commercially.
 
 Protein sequences from UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</source>
         <translation>{0}, Version {1}
@@ -3084,10 +4012,17 @@ Restriktionsenzyme aus REBASE ({2}):
 
 Größenmarker für den Verdau berechnet aus Datensätzen von NCBI GenBank; Banden der DNA-Marker von New England Biolabs nach www.neb.com.
 
+Die Lizenz von {0} (GPL) umfasst nicht die Daten von REBASE, New England Biolabs und Promega. Vor einer kommerziellen Nutzung dieser Daten bitte dort nachfragen.
+
 Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</translation>
     </message>
     <message>
-        <location line="-1188"/>
+        <location line="+16"/>
+        <source>A program of its own, which may be passed on only free of charge.</source>
+        <translation>Ein eigenes Programm; es darf nur kostenlos weitergegeben werden.</translation>
+    </message>
+    <message>
+        <location line="-1247"/>
         <source>Open &amp;Recent</source>
         <translation>&amp;Zuletzt geöffnet</translation>
     </message>
@@ -3122,7 +4057,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Ändern</translation>
     </message>
     <message>
-        <location line="+180"/>
+        <location line="+189"/>
         <source>&amp;Edit</source>
         <translation>&amp;Bearbeiten</translation>
     </message>
@@ -3135,12 +4070,12 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation type="vanished">En&amp;zyme</translation>
     </message>
     <message>
-        <location line="-178"/>
+        <location line="-187"/>
         <source>&amp;Names of Isoschizomers</source>
         <translation>Namen &amp;der Isoschizomere</translation>
     </message>
     <message>
-        <location line="+179"/>
+        <location line="+188"/>
         <source>&amp;View</source>
         <translation>&amp;Ansicht</translation>
     </message>
@@ -3165,7 +4100,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>&amp;Hilfe</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+42"/>
         <source>Open a file first.</source>
         <extracomment>The actions that need a file shown; the rest of their state comes and goes.</extracomment>
         <translation>Zuerst eine Datei öffnen.</translation>
@@ -3201,7 +4136,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>&amp;Wiederholen: {0}</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>nt</source>
         <translation>nt</translation>
     </message>
@@ -3256,7 +4191,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>({0} waren schon dort)</translation>
     </message>
     <message>
-        <location line="+185"/>
+        <location line="+215"/>
         <source>PNG image (*.png)</source>
         <translation>PNG-Bild (*.png)</translation>
     </message>
@@ -3276,7 +4211,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>{0} exportiert</translation>
     </message>
     <message>
-        <location line="-133"/>
+        <location line="-163"/>
         <source>Not a sequence. Search feature names instead?</source>
         <translation>Keine Sequenz. Stattdessen Feature-Namen suchen?</translation>
     </message>
@@ -3294,16 +4229,18 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <location line="-92"/>
         <location line="+106"/>
         <location line="+22"/>
+        <location line="+29"/>
         <source>Cannot save file</source>
         <translation>Datei kann nicht gespeichert werden</translation>
     </message>
     <message>
-        <location line="-11"/>
+        <location line="-40"/>
+        <location line="+21"/>
         <source>Save as</source>
         <translation>Speichern unter</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+35"/>
         <source>Export map</source>
         <translation>Karte exportieren</translation>
     </message>
@@ -3355,7 +4292,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
 <context>
     <name>ManageTab</name>
     <message>
-        <location filename="../tabs/manage.py" line="+31"/>
+        <location filename="../tabs/manage.py" line="+33"/>
         <source>Manage</source>
         <translation>Verwalten</translation>
     </message>
@@ -3418,12 +4355,13 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     </message>
     <message>
         <location line="+28"/>
+        <location filename="../map_editor_inspector.py" line="+495"/>
         <source>Align</source>
         <translation>Ausrichten</translation>
     </message>
     <message>
         <location line="+16"/>
-        <location filename="../map_editor_inspector.py" line="+479"/>
+        <location filename="../map_editor_inspector.py" line="+11"/>
         <source>Distribute</source>
         <translation>Verteilen</translation>
     </message>
@@ -3431,7 +4369,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <location line="+17"/>
         <location line="+9"/>
         <location filename="../map_editor_inspector.py" line="+7"/>
-        <location line="+299"/>
+        <location line="+291"/>
         <source>Hide</source>
         <translation>Ausblenden</translation>
     </message>
@@ -3454,8 +4392,8 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     <message>
         <location line="+12"/>
         <location line="+4"/>
-        <location filename="../map_editor_inspector.py" line="-168"/>
-        <location line="+30"/>
+        <location filename="../map_editor_inspector.py" line="-212"/>
+        <location line="+24"/>
         <source>Show</source>
         <translation>Zeigen</translation>
     </message>
@@ -3523,7 +4461,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     </message>
     <message>
         <location line="+24"/>
-        <location filename="../map_editor_inspector.py" line="-157"/>
+        <location filename="../map_editor_inspector.py" line="-99"/>
         <source>Reset</source>
         <translation>Zurücksetzen</translation>
     </message>
@@ -3545,7 +4483,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../map_editor_inspector.py" line="+143"/>
+        <location filename="../map_editor_inspector.py" line="+91"/>
         <source>Enzymes</source>
         <translation>Enzyme</translation>
     </message>
@@ -3575,45 +4513,102 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Name und Länge</translation>
     </message>
     <message>
-        <location filename="../map_editor_files.py" line="+86"/>
+        <location filename="../map_editor_files.py" line="+96"/>
         <source>a file of map edits</source>
         <translation>Datei mit Kartenbearbeitungen</translation>
     </message>
     <message>
         <location line="+27"/>
         <location line="+5"/>
-        <location line="+164"/>
+        <location line="+348"/>
         <source>{0} is not {1}.</source>
         <translation>{0} ist keine {1}.</translation>
     </message>
     <message>
-        <location line="-161"/>
+        <location line="-345"/>
         <source>{0} was written by a newer version.</source>
         <translation>{0} wurde von einer neueren Version geschrieben.</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+73"/>
+        <source>Publication</source>
+        <translation>Fachartikel</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>For a figure in a journal: one column wide, unique cutters only, without primers and ORFs.</source>
+        <translation>Für eine Abbildung in einer Zeitschrift: eine Spalte breit, nur Einzelschneider, ohne Primer und ORFs.</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>For a talk: the size of a slide, transparent, bold names, unique cutters only, without scale, primers and ORFs.</source>
+        <translation>Für einen Vortrag: so groß wie eine Folie, transparent, fette Namen, nur Einzelschneider, ohne Skala, Primer und ORFs.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>For a poster: large, bold names and strong dark lines, unique cutters only.</source>
+        <translation>Für ein Poster: groß, fette Namen und kräftige dunkle Linien, nur Einzelschneider.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>Grayscale</source>
         <translation>Graustufen</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <location filename="../map_editor_inspector.py" line="-556"/>
+        <location line="-16"/>
+        <location filename="../map_editor_inspector.py" line="-531"/>
         <source>Poster</source>
         <translation>Poster</translation>
     </message>
     <message>
-        <location line="+69"/>
+        <location line="+206"/>
         <source>A style needs a name.</source>
         <translation>Ein Stil braucht einen Namen.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-57"/>
+        <location line="+59"/>
         <source>There is already a style called {0}.</source>
         <translation>Einen Stil namens {0} gibt es schon.</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="-186"/>
+        <source>For printing in black and white: each class of features in its own gray. Size and what is shown stay as they are.</source>
+        <translation>Für den Schwarzweißdruck: jede Klasse von Features in einem eigenen Grau. Größe und was gezeigt wird bleiben, wie sie sind.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Overview</source>
+        <translation>Übersicht</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Only the features: hides enzymes, primers and ORFs. The size stays as it is.</source>
+        <translation>Nur die Features: blendet Enzyme, Primer und ORFs aus. Die Größe bleibt, wie sie ist.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Cloning</source>
+        <translation>Klonierung</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>For planning a cloning: unique cutters in bold, primers stay, the size as exported.</source>
+        <translation>Zum Planen einer Klonierung: Einzelschneider fett, Primer bleiben, die Größe wie beim Export.</translation>
+    </message>
+    <message>
+        <location line="+106"/>
+        <location line="+18"/>
+        <source>There is no style called {0}.</source>
+        <translation>Einen Stil namens {0} gibt es nicht.</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Imported style</source>
+        <translation>Importierter Stil</translation>
+    </message>
+    <message>
+        <location line="+65"/>
         <location line="+3"/>
         <source>a file of map styles</source>
         <translation>Datei mit Kartenstilen</translation>
@@ -3639,18 +4634,19 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Artikel, zwei Spalten</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../map_editor_files.py" line="-266"/>
+        <location filename="../map_editor_inspector.py" line="+1"/>
         <source>Slide</source>
         <translation>Folie</translation>
     </message>
     <message>
-        <location line="+117"/>
-        <location line="+211"/>
+        <location filename="../map_editor_inspector.py" line="+117"/>
+        <location line="+239"/>
         <source>More Colors...</source>
         <translation>Weitere Farben...</translation>
     </message>
     <message>
-        <location line="-203"/>
+        <location line="-231"/>
         <source>Several</source>
         <translation>Mehrere</translation>
     </message>
@@ -3661,33 +4657,33 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     </message>
     <message>
         <location line="+19"/>
-        <location line="+181"/>
+        <location line="+209"/>
         <location line="+6"/>
-        <location line="+350"/>
-        <location line="+147"/>
+        <location line="+339"/>
+        <location line="+155"/>
         <location line="+10"/>
         <source>Color</source>
         <translation>Farbe</translation>
     </message>
     <message>
-        <location line="-587"/>
+        <location line="-584"/>
         <source>Label</source>
         <translation>Beschriftung</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+595"/>
+        <location line="+592"/>
         <source>Bold</source>
         <translation>Fett</translation>
     </message>
     <message>
-        <location line="-594"/>
-        <location line="+601"/>
+        <location line="-591"/>
+        <location line="+598"/>
         <source>Italic</source>
         <translation>Kursiv</translation>
     </message>
     <message>
-        <location line="-598"/>
+        <location line="-595"/>
         <source>Raise the marked letters</source>
         <translation>Markierte Buchstaben hochstellen</translation>
     </message>
@@ -3705,32 +4701,32 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     <message>
         <location line="+8"/>
         <location line="+72"/>
-        <location line="+160"/>
+        <location line="+183"/>
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location line="-228"/>
-        <location line="+233"/>
+        <location line="-251"/>
+        <location line="+273"/>
         <source>Text size</source>
         <translation>Textgröße</translation>
     </message>
     <message>
-        <location line="-210"/>
+        <location line="-250"/>
         <location line="+37"/>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>Automatic</source>
         <translation>Automatisch</translation>
     </message>
     <message>
-        <location line="-65"/>
+        <location line="-63"/>
         <location line="+2"/>
-        <location line="+531"/>
+        <location line="+528"/>
         <source>Text color</source>
         <translation>Textfarbe</translation>
     </message>
     <message>
-        <location line="-513"/>
+        <location line="-510"/>
         <source>No Fill</source>
         <translation>Keine Füllung</translation>
     </message>
@@ -3766,19 +4762,19 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     </message>
     <message>
         <location line="+2"/>
-        <location line="+314"/>
+        <location line="+303"/>
         <location line="+5"/>
         <source>Line</source>
         <translation>Linie</translation>
     </message>
     <message>
-        <location line="-317"/>
-        <location line="+312"/>
+        <location line="-306"/>
+        <location line="+301"/>
         <source>Outline</source>
         <translation>Umriss</translation>
     </message>
     <message>
-        <location line="-306"/>
+        <location line="-297"/>
         <source>Leader color</source>
         <translation>Farbe der Hinweislinie</translation>
     </message>
@@ -3788,7 +4784,12 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Hinweislinie</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
+        <source>Lines</source>
+        <translation>Linien</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>Arrow head</source>
         <translation>Pfeilspitze</translation>
     </message>
@@ -3803,7 +4804,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Hinter der Karte</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+7"/>
         <source>Align Left</source>
         <translation>Links ausrichten</translation>
     </message>
@@ -3823,28 +4824,32 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Gleiche Höhe</translation>
     </message>
     <message>
-        <location line="+15"/>
-        <location line="+309"/>
+        <location line="+14"/>
+        <location line="+301"/>
         <source>Hide Label</source>
         <translation>Beschriftung ausblenden</translation>
     </message>
     <message>
-        <location line="-306"/>
+        <location line="-298"/>
         <source>Take back every change to what is selected</source>
         <translation>Alle Änderungen am Gewählten zurücknehmen</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+62"/>
+        <source>Custom size</source>
+        <translation>Eigene Größe</translation>
+    </message>
+    <message>
+        <location line="+3"/>
         <source>Made for</source>
         <translation>Gedacht für</translation>
     </message>
     <message>
-        <location line="+13"/>
         <source>Size, font and resolution</source>
-        <translation>Größe, Schrift und Auflösung</translation>
+        <translation type="vanished">Größe, Schrift und Auflösung</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+76"/>
         <source>Width</source>
         <translation>Breite</translation>
     </message>
@@ -3854,22 +4859,22 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Höhe</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+1"/>
         <source>Font</source>
         <translation>Schrift</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="-14"/>
         <source>{0} dpi</source>
         <translation>{0} dpi</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+16"/>
         <source>PNG</source>
         <translation>PNG</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="-78"/>
         <source>White</source>
         <translation>Weiß</translation>
     </message>
@@ -3909,7 +4914,12 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>1-3 Schnitte</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+23"/>
+        <source>Size, font and layout</source>
+        <translation>Größe, Schrift und Anordnung</translation>
+    </message>
+    <message>
+        <location line="+28"/>
         <source>Rearrange when something is hidden</source>
         <translation>Beim Ausblenden neu anordnen</translation>
     </message>
@@ -3919,12 +4929,12 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Was gezeigt wird, nimmt den Platz des Ausgeblendeten ein. Verschobene Beschriftungen bleiben, wo sie sind.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+28"/>
         <source> mm</source>
         <translation> mm</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+79"/>
         <source>Hard to read: the contrast is {0}:1, 4.5:1 is the least.</source>
         <translation>Schwer lesbar: Der Kontrast ist {0}:1, nötig sind mindestens 4,5:1.</translation>
     </message>
@@ -3944,7 +4954,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Füllung</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+35"/>
         <source>Show Only This Enzyme Site</source>
         <translation>Nur diese Schnittstelle zeigen</translation>
     </message>
@@ -3959,7 +4969,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Beschriftung zeigen</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+54"/>
         <source>{0} by {1} pixels</source>
         <translation>{0} × {1} Pixel</translation>
     </message>
@@ -3979,7 +4989,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Änderungen an Dingen, die diese Karte nicht hat, entfallen: {0}</translation>
     </message>
     <message>
-        <location line="+107"/>
+        <location line="+104"/>
         <source>Show All</source>
         <translation>Alles zeigen</translation>
     </message>
@@ -4027,7 +5037,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
 <context>
     <name>MapEditorCommands</name>
     <message>
-        <location filename="../map_editor_commands.py" line="+20"/>
+        <location filename="../map_editor_commands.py" line="+21"/>
         <source>E&amp;dit Map for Export...</source>
         <translation>Karte für den Export be&amp;arbeiten...</translation>
     </message>
@@ -4036,11 +5046,21 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <source>Change colors, labels and more in the picture of the map, then export it</source>
         <translation>Farben, Beschriftungen und mehr im Bild der Karte ändern, dann exportieren</translation>
     </message>
+    <message>
+        <location line="+3"/>
+        <source>Map St&amp;yles...</source>
+        <translation>Kar&amp;tenstile...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Share, import and rename the styles of the map editor</source>
+        <translation>Stile des Karten-Editors teilen, importieren und umbenennen</translation>
+    </message>
 </context>
 <context>
     <name>MapEditorTab</name>
     <message>
-        <location filename="../tabs/map_editor.py" line="+151"/>
+        <location filename="../tabs/map_editor.py" line="+158"/>
         <source>&amp;Undo</source>
         <translation>&amp;Rückgängig</translation>
     </message>
@@ -4076,12 +5096,12 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     </message>
     <message>
         <location line="+2"/>
-        <location line="+93"/>
+        <location line="+96"/>
         <source>Export...</source>
         <translation>Exportieren...</translation>
     </message>
     <message>
-        <location line="-91"/>
+        <location line="-94"/>
         <source>Export the picture as PNG, SVG or PDF</source>
         <translation>Das Bild als PNG, SVG oder PDF exportieren</translation>
     </message>
@@ -4196,17 +5216,22 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Ohne Blau (Tritanopie)</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+41"/>
+        <source>Add</source>
+        <translation>Hinzufügen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Style</source>
         <translation>Stil</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Edits</source>
         <translation>Bearbeitungen</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+7"/>
         <source>Map</source>
         <translation>Karte</translation>
     </message>
@@ -4216,7 +5241,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Eigenschaften</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+12"/>
         <source>Save Edits Next to It</source>
         <translation>Bearbeitungen daneben speichern</translation>
     </message>
@@ -4226,17 +5251,32 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Die Bearbeitungen neben dem Bild speichern, um sie wieder zu öffnen und zu ändern</translation>
     </message>
     <message>
-        <location line="-201"/>
+        <location line="+284"/>
+        <source>Import Styles...</source>
+        <translation>Stile importieren...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Manage Styles...</source>
+        <translation>Stile verwalten...</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Cannot import styles</source>
+        <translation>Stile können nicht importiert werden</translation>
+    </message>
+    <message>
+        <location line="-500"/>
         <source>Edit Map</source>
         <translation>Karte bearbeiten</translation>
     </message>
     <message>
-        <location line="+267"/>
+        <location line="+274"/>
         <source>The map of {0} was edited. Save the edits?</source>
         <translation>Die Karte von {0} wurde bearbeitet. Bearbeitungen speichern?</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+52"/>
         <source>Circular</source>
         <translation>Zirkulär</translation>
     </message>
@@ -4296,32 +5336,29 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>{0} auswählen</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+28"/>
         <source>{0} (for new maps)</source>
         <translation>{0} (für neue Karten)</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Save as Style...</source>
         <translation>Als Stil speichern...</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>For New Maps</source>
-        <translation>Für neue Karten</translation>
+        <translation type="vanished">Für neue Karten</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>None</source>
-        <translation>Keiner</translation>
+        <translation type="vanished">Keiner</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Delete Style</source>
-        <translation>Stil löschen</translation>
+        <translation type="vanished">Stil löschen</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+19"/>
         <source>Save as Style</source>
         <translation>Als Stil speichern</translation>
     </message>
@@ -4343,17 +5380,15 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
         <translation>Stil kann nicht gespeichert werden</translation>
     </message>
     <message>
-        <location line="+5"/>
         <source>Delete the style {0}?</source>
-        <translation>Den Stil {0} löschen?</translation>
+        <translation type="vanished">Den Stil {0} löschen?</translation>
     </message>
     <message>
-        <location line="+6"/>
         <source>Cannot delete style</source>
-        <translation>Stil kann nicht gelöscht werden</translation>
+        <translation type="vanished">Stil kann nicht gelöscht werden</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+12"/>
         <location line="+15"/>
         <location line="+8"/>
         <source>Open edits</source>
@@ -4435,6 +5470,118 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
         <location line="+5"/>
         <source>Copied the picture</source>
         <translation>Bild kopiert</translation>
+    </message>
+</context>
+<context>
+    <name>MapStyles</name>
+    <message>
+        <location filename="../map_editor_styles.py" line="+30"/>
+        <source>Import map styles</source>
+        <translation>Kartenstile importieren</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Map styles (*{0} *.json)</source>
+        <translation>Kartenstile (*{0} *.json)</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Imported: {0}.</source>
+        <translation>Importiert: {0}.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Already there: {0}.</source>
+        <translation>Schon vorhanden: {0}.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The file holds no styles.</source>
+        <translation>Die Datei enthält keine Stile.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Map Styles</source>
+        <translation>Kartenstile</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>A style keeps how whole classes and kinds look on a map, and the size, font and background of the picture; single labels and their places stay with the map. Apply one in the map editor under Style, and save your own there.
+
+Export gives a style to a colleague as a file; Import adds the styles of such a file and never replaces one you have: a style of the same name that looks different comes in with a number.</source>
+        <translation>Ein Stil hält fest, wie ganze Klassen und Arten auf einer Karte aussehen, dazu Größe, Schrift und Hintergrund des Bilds; einzelne Beschriftungen und ihre Plätze bleiben bei der Karte. Angewendet wird ein Stil im Karten-Editor unter „Stil“; dort lassen sich auch eigene speichern.
+
+Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die Stile einer solchen Datei hinzu und ersetzt nie einen vorhandenen: Ein Stil gleichen Namens, der anders aussieht, kommt mit einer Nummer dazu.</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Rename</source>
+        <translation>Umbenennen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Delete</source>
+        <translation>Löschen</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Import</source>
+        <translation>Importieren</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Export</source>
+        <translation>Exportieren</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Use for new maps</source>
+        <translation>Für neue Karten verwenden</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <source>Built in</source>
+        <translation>Mitgeliefert</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Sets size and font</source>
+        <translation>Setzt Größe und Schrift</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Rename Style</source>
+        <translation>Stil umbenennen</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Delete Style</source>
+        <translation>Stil löschen</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Delete the style {0}?</source>
+        <translation>Den Stil {0} löschen?</translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>Export map style</source>
+        <translation>Kartenstil exportieren</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Map style (*{0})</source>
+        <translation>Kartenstil (*{0})</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Exported {0}</source>
+        <translation>{0} exportiert</translation>
     </message>
 </context>
 <context>
@@ -4535,6 +5682,11 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
     </message>
     <message>
         <location line="+4"/>
+        <source>{name}: written as {written!r}, because Clone Manager files cannot hold all its characters.</source>
+        <translation>{name}: als {written!r} geschrieben, weil Clone-Manager-Dateien nicht alle Zeichen des Namens aufnehmen können.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>{file}: the enzymes chosen for display in Clone Manager are not imported.</source>
         <translation>{file}: Die in Clone Manager zur Anzeige gewählten Enzyme werden nicht importiert.</translation>
     </message>
@@ -4874,7 +6026,142 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
         <translation>die Überlappung der Reads kann nicht negativ sein</translation>
     </message>
     <message>
+        <location line="+4"/>
+        <source>{record}: PCR needs double-stranded DNA as the template</source>
+        <translation>{record}: Für eine PCR muss die Vorlage doppelsträngige DNA sein</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{primer} does not bind {record}</source>
+        <translation>{primer} bindet nicht an {record}</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>{first} and {second} read in the same direction on {record}, so there is nothing between them to amplify</source>
+        <translation>{first} und {second} lesen auf {record} in dieselbe Richtung, zwischen ihnen gibt es also nichts zu vervielfältigen</translation>
+    </message>
+    <message>
         <location line="+5"/>
+        <source>{first} and {second} point away from each other on {record}; only a ring would give a product, across its origin</source>
+        <translation>{first} und {second} zeigen auf {record} voneinander weg; nur ein Ring ergäbe ein Produkt, über den Ursprung hinweg</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{first} and {second} are too far apart on {record}: the shortest product would be {size} bp, and products up to {limit} bp are simulated</source>
+        <translation>{first} und {second} liegen auf {record} zu weit auseinander: das kürzeste Produkt wäre {size} bp lang, simuliert werden Produkte bis {limit} bp</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>{record}: only double-stranded DNA can be digested</source>
+        <translation>{record}: Nur doppelsträngige DNA lässt sich verdauen</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{record} is not cut: a ring has no ends to join</source>
+        <translation>{record} ist nicht geschnitten: Ein Ring hat keine Enden zum Verbinden</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{left} | {right}: only one strand has a 5&apos; phosphate, one nick stays open</source>
+        <translation>{left} | {right}: Nur ein Strang hat ein 5&apos;-Phosphat, ein Nick bleibt offen</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>at most {most} parts can be joined at once</source>
+        <translation>höchstens {most} Teile lassen sich auf einmal verbinden</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>too many ways to join these parts (more than {most} molecules): blunt or identical ends fit everywhere; join fewer parts</source>
+        <translation>zu viele Möglichkeiten, diese Teile zu verbinden (mehr als {most} Moleküle): Glatte oder gleiche Enden passen überall; weniger Teile verbinden</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>no 5&apos; phosphate on either side of the junction {junctions}: one side must be phosphorylated</source>
+        <translation>auf keiner Seite der Verbindung {junctions} sitzt ein 5&apos;-Phosphat: Eine Seite muss phosphoryliert sein</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>incompatible ends, these fit no end of the other parts: {ends}</source>
+        <translation>unverträgliche Enden, sie passen zu keinem Ende der anderen Teile: {ends}</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>the ends fit in pairs, but no arrangement joins every part once</source>
+        <translation>die Enden passen paarweise, aber keine Anordnung verbindet jedes Teil genau einmal</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{part}: its left end ({end})</source>
+        <translation>{part}: sein linkes Ende ({end})</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>{part}: its right end ({end})</source>
+        <translation>{part}: sein rechtes Ende ({end})</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>blunt</source>
+        <translation>glatt</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>{kind} overhang {bases}</source>
+        <translation>{kind}-Überhang {bases}</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>{first}; {rest}</source>
+        <translation>{first}; {rest}</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>a blunt end does not fit an overhang</source>
+        <translation>ein glattes Ende passt nicht zu einem Überhang</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>a {first} overhang does not fit a {second} overhang</source>
+        <translation>ein {first}-Überhang passt nicht zu einem {second}-Überhang</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>the overhangs are {first} and {second} bases long; they must be equally long</source>
+        <translation>die Überhänge sind {first} und {second} Basen lang; sie müssen gleich lang sein</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>the overhangs {first} and {second} are not complementary</source>
+        <translation>die Überhänge {first} und {second} sind nicht komplementär</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>a ligation needs a vector and inserts, every part with its own name</source>
+        <translation>eine Ligation braucht einen Vektor und Inserts, jedes Teil mit eigenem Namen</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>no molecule forms: {reason}</source>
+        <translation>es entsteht kein Molekül: {reason}</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>no ring forms, only a linear molecule: one end of the vector fits nothing</source>
+        <translation>es entsteht kein Ring, nur ein lineares Molekül: Ein Ende des Vektors passt zu nichts</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>a one-base overhang (TA cloning) ligates poorly with T4 DNA ligase; a Blunt/TA ligase mix is the usual remedy</source>
+        <translation>ein Überhang von einer Base (TA-Klonierung) ligiert schlecht mit T4-DNA-Ligase; ein Blunt/TA-Ligase-Mix hilft üblicherweise</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>without a 5&apos; phosphate on the vector the insert must bring one (phosphorylate the insert, e.g. a PCR product, before ligation)</source>
+        <translation>ohne 5&apos;-Phosphat am Vektor muss das Insert eines mitbringen (das Insert, z. B. ein PCR-Produkt, vor der Ligation phosphorylieren)</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>the part lies outside the template</source>
         <translation>der Teil liegt außerhalb des Templates</translation>
     </message>
@@ -5004,7 +6291,112 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
         <translation>das Vektorrückgrat ist kürzer als die Überlappung</translation>
     </message>
     <message>
+        <location line="+4"/>
+        <source>an overhang has no bases</source>
+        <translation>ein Überhang hat keine Basen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>{site}: an overhang must be a single sequence</source>
+        <translation>{site}: ein Überhang muss eine einzelne Sequenz sein</translation>
+    </message>
+    <message>
         <location line="+3"/>
+        <source>{site}: overhangs of this shape (T...A) ligate very badly</source>
+        <translation>{site}: Überhänge dieser Form (T...A) ligieren sehr schlecht</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{site}: this overhang is its own reverse complement and ligates to another copy of itself</source>
+        <translation>{site}: dieser Überhang ist sein eigenes Reverskomplement und ligiert mit einer weiteren Kopie seiner selbst</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>{site}: this overhang is one base from its own reverse complement</source>
+        <translation>{site}: dieser Überhang unterscheidet sich in einer Base von seinem eigenen Reverskomplement</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{site} and {other} are the same overhang</source>
+        <translation>{site} und {other} sind derselbe Überhang</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{site} and {other} differ in one base: ends that agree in all but one base ligate wrongly</source>
+        <translation>{site} und {other} unterscheiden sich in einer Base: Enden, die bis auf eine Base übereinstimmen, ligieren falsch</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>{site} and {other} are reverse complements and ligate to each other</source>
+        <translation>{site} und {other} sind Reverskomplemente und ligieren miteinander</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{site} and {other} are one base from being reverse complements: they ligate to each other</source>
+        <translation>{site} und {other} sind bis auf eine Base Reverskomplemente: Sie ligieren miteinander</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>{part}: its left end is not a {size}-base 5&apos; overhang, which is what {enzyme} leaves</source>
+        <translation>{part}: das linke Ende ist kein 5&apos;-Überhang von {size} Basen, wie ihn {enzyme} hinterlässt</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>{part}: its right end is not a {size}-base 5&apos; overhang, which is what {enzyme} leaves</source>
+        <translation>{part}: das rechte Ende ist kein 5&apos;-Überhang von {size} Basen, wie ihn {enzyme} hinterlässt</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>{part}: {count} site(s) of {enzyme} inside it; the part would be cut to pieces (use another enzyme or remove the site)</source>
+        <translation>{part}: {count} Schnittstelle(n) von {enzyme} im Teil; es würde in Stücke geschnitten (ein anderes Enzym wählen oder die Schnittstelle entfernen)</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{part}: {count} site(s) of {enzyme} that methylation blocks; unmethylated DNA (a PCR product) would be cut there</source>
+        <translation>{part}: {count} Schnittstelle(n) von {enzyme}, die die Methylierung sperrt; unmethylierte DNA (ein PCR-Produkt) würde dort geschnitten</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{part}: methylation may stop {enzyme} at {count} of its site(s), so whether the part survives depends on how the DNA was grown</source>
+        <translation>{part}: Die Methylierung kann {enzyme} an {count} seiner Schnittstelle(n) hindern; ob das Teil heil bleibt, hängt davon ab, wie die DNA vermehrt wurde</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{part}: no part begins with its right overhang {overhang}</source>
+        <translation>{part}: kein Teil beginnt mit dem rechten Überhang {overhang} dieses Teils</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{part}: more than one part begins with its right overhang {overhang}</source>
+        <translation>{part}: mehr als ein Teil beginnt mit dem rechten Überhang {overhang} dieses Teils</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>the chain does not close into a ring: {last} ends in {right}, {first} begins with {left}</source>
+        <translation>die Kette schließt sich nicht zum Ring: {last} endet auf {right}, {first} beginnt mit {left}</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>the product still holds {count} site(s) of {enzyme}: it would be cut again (the tails must leave no site behind)</source>
+        <translation>das Produkt trägt noch {count} Schnittstelle(n) von {enzyme}: Es würde erneut geschnitten (die 5&apos;-Anhänge dürfen keine Schnittstelle zurücklassen)</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{vector}: a destination vector must be a ring</source>
+        <translation>{vector}: Ein Zielvektor muss ein Ring sein</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{vector}: cut with {enzyme}, exactly one piece should be free of its sites, but {count} are</source>
+        <translation>{vector}: Mit {enzyme} geschnitten, sollte genau ein Stück frei von dessen Schnittstellen sein, es sind aber {count}</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>NEB E1601: 0.05 pmol of every fragment (insert to vector 1:1) in 20 µl, cycling between 37 °C and 16 °C and 5 min at 60 °C at the end; BsmBI-v2 assemblies run at 42 °C instead of 37 °C</source>
+        <translation>NEB E1601: 0,05 pmol jedes Fragments (Insert zu Vektor 1:1) in 20 µl, Zyklen zwischen 37 °C und 16 °C und zum Schluss 5 min bei 60 °C; BsmBI-v2-Ansätze laufen bei 42 °C statt 37 °C</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>the stretch lies outside the template</source>
         <translation>der Abschnitt liegt außerhalb des Templates</translation>
     </message>
@@ -5032,6 +6424,90 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
         <location line="+1"/>
         <source>nothing would change</source>
         <translation>es würde sich nichts ändern</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>the stretch is not inside a CDS, so its reading frame is not known</source>
+        <translation>der Abschnitt liegt in keinem CDS, sein Leseraster ist also nicht bekannt</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>the codons of the stretch reach past the coding sequence</source>
+        <translation>die Codons des Abschnitts reichen über die codierende Sequenz hinaus</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>the codons of the stretch lie in more than one CDS, so there is more than one protein to keep</source>
+        <translation>die Codons des Abschnitts liegen in mehr als einem CDS, es wäre also mehr als ein Protein zu erhalten</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>the sites of {enzyme} lie too far apart for one pair of primers; take them out one stretch at a time</source>
+        <translation>die Stellen von {enzyme} liegen zu weit auseinander für ein Primerpaar; nacheinander in je einem Abschnitt entfernen</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>{record}: only double-stranded DNA recombines</source>
+        <translation>{record}: Nur doppelsträngige DNA rekombiniert</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{record} carries no {wanted} site; found: {found}</source>
+        <translation>{record} trägt keine {wanted}-Stelle; gefunden: {found}</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{record}: {site} is missing</source>
+        <translation>{record}: {site} fehlt</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>{record}: {site} is there {count} times; the reaction needs it once</source>
+        <translation>{record}: {site} steht {count}-mal da; die Reaktion braucht sie einmal</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{record}: {first} and {second} read in the same direction; in a Gateway vector one of the two lies on the other strand</source>
+        <translation>{record}: {first} und {second} sind gleich gerichtet; in einem Gateway-Vektor liegt eine der beiden auf dem Gegenstrang</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{record}: {first} and {second} point away from each other, so on a linear molecule nothing lies between them</source>
+        <translation>{record}: {first} und {second} zeigen voneinander weg, auf einem linearen Molekül liegt also nichts zwischen ihnen</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{record}: {first} and {second} leave no bases on one of their sides</source>
+        <translation>{record}: {first} und {second} lassen auf einer Seite keine Base übrig</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>carries ccdB: this molecule does not grow in ordinary E. coli, only in a ccdB-resistant strain</source>
+        <translation>trägt ccdB: Dieses Molekül wächst nicht in gewöhnlichem E. coli, nur in einem ccdB-resistenten Stamm</translation>
+    </message>
+    <message>
+        <source>the stretch lies in more than one CDS, so there is more than one protein to keep</source>
+        <translation type="vanished">der Abschnitt liegt in mehr als einem CDS, es wäre also mehr als ein Protein zu erhalten</translation>
+    </message>
+    <message>
+        <location line="-37"/>
+        <source>{enzyme} already cuts in this stretch</source>
+        <translation>{enzyme} schneidet in diesem Abschnitt bereits</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>{enzyme} does not cut in this stretch</source>
+        <translation>{enzyme} schneidet in diesem Abschnitt nicht</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>no silent change makes a site for {enzyme} here</source>
+        <translation>keine stille Änderung erzeugt hier eine Stelle für {enzyme}</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>no silent change removes every site of {enzyme} here</source>
+        <translation>keine stille Änderung entfernt hier jede Stelle von {enzyme}</translation>
     </message>
 </context>
 <context>
@@ -5511,6 +6987,11 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
     </message>
     <message>
         <location line="+1"/>
+        <source>Clone Manager alignment (*.am4)</source>
+        <translation>Clone-Manager-Alignment (*.am4)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>PNG image of the view (*.png)</source>
         <translation>PNG-Bild der Ansicht (*.png)</translation>
     </message>
@@ -5567,7 +7048,7 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
 <context>
     <name>MutagenesisDialog</name>
     <message>
-        <location filename="../cloning_dialogs.py" line="+7"/>
+        <location filename="../cloning_dialogs.py" line="+27"/>
         <source>Replace bases</source>
         <translation>Basen ersetzen</translation>
     </message>
@@ -5582,12 +7063,27 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
         <translation>Basen löschen</translation>
     </message>
     <message>
+        <location line="+1"/>
+        <source>Add a site, silently</source>
+        <translation>Stelle still einfügen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Remove a site, silently</source>
+        <translation>Stelle still entfernen</translation>
+    </message>
+    <message>
         <location line="+14"/>
         <source>the new bases</source>
         <translation>die neuen Basen</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+5"/>
+        <source>Enzyme</source>
+        <translation>Enzym</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>What</source>
         <translation>Was</translation>
     </message>
@@ -5597,17 +7093,16 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
         <translation>Durch</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Change</source>
         <translation>Änderung</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>The positions are those of the sequence shown; an insertion puts the new bases in front of the base given and removes nothing. Long changes are shared between the two primers.</source>
-        <translation>Die Positionen sind die der gezeigten Sequenz; eine Insertion setzt die neuen Basen vor die angegebene Base und entfernt nichts. Lange Änderungen werden auf beide Primer verteilt.</translation>
+        <translation type="vanished">Die Positionen sind die der gezeigten Sequenz; eine Insertion setzt die neuen Basen vor die angegebene Base und entfernt nichts. Lange Änderungen werden auf beide Primer verteilt.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+39"/>
         <source>Before base</source>
         <translation>Vor Base</translation>
     </message>
@@ -5617,18 +7112,23 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
         <translation>Basen</translation>
     </message>
     <message>
-        <location line="-14"/>
+        <location line="-26"/>
         <source>The two primers meet at the change and point away from each other; the new bases ride on their 5&apos; ends. The product is ligated and the template digested afterwards (a KLD step).</source>
         <translation>Die beiden Primer treffen sich an der Änderung und zeigen voneinander weg; die neuen Basen sitzen an ihren 5&apos;-Enden. Das Produkt wird danach ligiert und das Template verdaut (ein KLD-Schritt).</translation>
     </message>
     <message>
-        <location line="+43"/>
-        <location line="+23"/>
+        <location line="-10"/>
+        <source>The positions are those of the sequence shown; an insertion puts the new bases in front of the base given and removes nothing. Long changes are shared between the two primers. A silent change needs a stretch inside a CDS: every codon it touches may become another codon of the same residue, so the protein stays as it is. Removing takes out every site of the enzyme in the stretch, adding puts in one.</source>
+        <translation>Die Positionen sind die der gezeigten Sequenz; eine Insertion setzt die neuen Basen vor die angegebene Base und entfernt nichts. Lange Änderungen werden auf beide Primer verteilt. Eine stille Änderung braucht einen Abschnitt in einem CDS: Jedes Codon, das er berührt, darf ein anderes Codon derselben Aminosäure werden, das Protein bleibt also, wie es ist. Entfernen nimmt jede Stelle des Enzyms im Abschnitt heraus, Einfügen setzt eine hinein.</translation>
+    </message>
+    <message>
+        <location line="+71"/>
+        <location line="+40"/>
         <source>Nothing would change.</source>
         <translation>Es würde sich nichts ändern.</translation>
     </message>
     <message>
-        <location line="-15"/>
+        <location line="-32"/>
         <source>before</source>
         <translation>vorher</translation>
     </message>
@@ -5638,12 +7138,50 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
         <translation>nachher</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+12"/>
+        <location line="+17"/>
+        <location line="+10"/>
+        <source>Choose an enzyme.</source>
+        <translation>Ein Enzym wählen.</translation>
+    </message>
+    <message>
+        <location line="-24"/>
+        <source>{0} reads {1}; the protein stays as it is.</source>
+        <translation>{0} liest {1}; das Protein bleibt, wie es ist.</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+77"/>
+        <source>%n base(s) changed</source>
+        <translation>
+            <numerusform>%n Base geändert</numerusform>
+            <numerusform>%n Basen geändert</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+5"/>
+        <source>%n silent change(s); the protein stays as it is.</source>
+        <translation>
+            <numerusform>%n stille Änderung; das Protein bleibt, wie es ist.</numerusform>
+            <numerusform>%n stille Änderungen; das Protein bleibt, wie es ist.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+3"/>
         <source>{0}: the molecule becomes {1} bp.</source>
         <translation>{0}: Das Molekül wird {1} bp lang.</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+17"/>
+        <source>Silent change at {0}: {1} becomes {2}</source>
+        <translation>Stille Änderung bei {0}: {1} wird {2}</translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>silent mutagenesis</source>
+        <translation>stille Mutagenese</translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>mutagenesis</source>
         <translation>Mutagenese</translation>
     </message>
@@ -6081,6 +7619,11 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
     </message>
     <message>
         <location line="+1"/>
+        <source>Clone Manager alignment (*.am4)</source>
+        <translation>Clone-Manager-Alignment (*.am4)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>PNG image of the view (*.png)</source>
         <translation>PNG-Bild der Ansicht (*.png)</translation>
     </message>
@@ -6157,7 +7700,7 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
 <context>
     <name>PasteDialog</name>
     <message>
-        <location filename="../tabs/pairwise.py" line="-715"/>
+        <location filename="../tabs/pairwise.py" line="-716"/>
         <source>Paste Sequence</source>
         <translation>Sequenz einfügen</translation>
     </message>
@@ -6195,6 +7738,124 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
         <location line="+7"/>
         <source>Paste a sequence first.</source>
         <translation>Zuerst eine Sequenz einfügen.</translation>
+    </message>
+</context>
+<context>
+    <name>PcrCommands</name>
+    <message>
+        <location filename="../pcr_commands.py" line="+21"/>
+        <source>Simulate PC&amp;R...</source>
+        <translation>PCR &amp;simulieren...</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>See the products two primers make, overhangs included, and run them on a gel</source>
+        <translation>Zeigt die Produkte zweier Primer samt Überhängen und lässt sie auf einem Gel laufen</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>Show a file first.</source>
+        <translation>Zeige zuerst eine Datei.</translation>
+    </message>
+</context>
+<context>
+    <name>PcrDialog</name>
+    <message>
+        <location filename="../pcr_dialog.py" line="+37"/>
+        <source>Simulate PCR</source>
+        <translation>PCR simulieren</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Primer 1</source>
+        <translation>Primer 1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Primer 2</source>
+        <translation>Primer 2</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Length (bp)</source>
+        <translation>Länge (bp)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Forward primer</source>
+        <translation>Vorwärtsprimer</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+2"/>
+        <source>5&apos; overhang</source>
+        <translation>5&apos;-Überhang</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Reverse primer</source>
+        <translation>Rückwärtsprimer</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Template</source>
+        <translation>Template</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Products</source>
+        <translation>Produkte</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>PCR</source>
+        <translation>PCR</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Pick a primer of your list or type its sequence, 5&apos; to 3&apos;. Every product the two primers can make is listed, shortest first, up to {0} bp: a primer binds where its 3&apos; end pairs with the template, on either strand, and two sites make a product when they face each other. The 5&apos; part of a primer that does not bind (a restriction site, an overlap, a tag) is in the product and makes it longer than the stretch it amplifies; a base where a primer does not pair with the template is the primer&apos;s, not the template&apos;s. The features of the template come along. The simulation knows no temperature, cycles or yield. Add to Gel runs the products next to the digests; Create Record saves the chosen product as a file of its own.</source>
+        <translation>Wähle einen Primer aus deiner Liste oder tippe seine Sequenz, 5&apos; nach 3&apos;. Jedes Produkt, das die beiden Primer machen können, steht in der Liste, das kürzeste zuerst, bis {0} bp: Ein Primer bindet dort, wo sein 3&apos;-Ende mit dem Template paart, auf jedem Strang, und zwei Stellen ergeben ein Produkt, wenn sie einander zugewandt sind. Der 5&apos;-Teil eines Primers, der nicht bindet (eine Restriktionsschnittstelle, eine Überlappung, ein Tag), gehört zum Produkt und macht es länger als das amplifizierte Stück; eine Base, an der ein Primer nicht mit dem Template paart, ist die des Primers, nicht die des Templates. Die Features des Templates kommen mit. Die Simulation kennt weder Temperatur noch Zyklen noch Ausbeute. „Zum Gel hinzufügen“ lässt die Produkte neben den Verdaus laufen; „Datensatz erstellen“ speichert das gewählte Produkt als eigene Datei.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Create Record</source>
+        <translation>Datensatz erstellen</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Add to Gel</source>
+        <translation>Zum Gel hinzufügen</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>Pick a primer or type its sequence</source>
+        <translation>Primer wählen oder Sequenz eingeben</translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Primer{0}</source>
+        <translation>Primer{0}</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>Choose two primers.</source>
+        <translation>Zwei Primer wählen.</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <location line="+2"/>
+        <source>none</source>
+        <translation>keine</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>Choose two primers first.</source>
+        <translation>Zuerst zwei Primer wählen.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>There is no product to create.</source>
+        <translation>Es gibt kein Produkt zum Erstellen.</translation>
     </message>
 </context>
 <context>
@@ -6784,7 +8445,7 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
 <context>
     <name>PrimerPlanner</name>
     <message>
-        <location filename="../primer_planning.py" line="+101"/>
+        <location filename="../primer_planning.py" line="+118"/>
         <source>Open a sequence first.</source>
         <translation>Zuerst eine Sequenz öffnen.</translation>
     </message>
@@ -6814,12 +8475,12 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
         <translation>Datensatz {0}</translation>
     </message>
     <message>
-        <location line="+137"/>
+        <location line="+253"/>
         <source>{0} for {1}</source>
         <translation>{0} für {1}</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+38"/>
         <source>&amp;Cloning Primers</source>
         <translation>&amp;Klonierungsprimer</translation>
     </message>
@@ -6845,6 +8506,16 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
     </message>
     <message>
         <location line="+3"/>
+        <source>With att&amp;B Tails (Gateway BP)...</source>
+        <translation>Mit att&amp;B-Tails (Gateway BP)...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Primers whose tails are the attB sites a BP reaction recombines</source>
+        <translation>Primer, deren Tails die attB-Stellen sind, die eine BP-Reaktion rekombiniert</translation>
+    </message>
+    <message>
+        <location line="+3"/>
         <source>For &amp;Mutagenesis...</source>
         <translation>Für &amp;Mutagenese...</translation>
     </message>
@@ -6852,6 +8523,16 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
         <location line="+2"/>
         <source>Back-to-back primers that change, insert or delete bases</source>
         <translation>Rücken an Rücken liegende Primer, die Basen ändern, einfügen oder löschen</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>For Golden Gate &amp;Assembly...</source>
+        <translation>Für Golden-Gate-&amp;Assembly...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Primers with type IIS tails for several parts, and the ring they make</source>
+        <translation>Primer mit 5&apos;-Anhängen für Typ-IIS-Enzyme für mehrere Teile und der Ring, den sie ergeben</translation>
     </message>
 </context>
 <context>
@@ -7042,7 +8723,7 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
     <name>Printing</name>
     <message>
         <location filename="../export.py" line="+114"/>
-        <location filename="../printing.py" line="+113"/>
+        <location filename="../printing.py" line="+111"/>
         <source>Printing could not be started.</source>
         <translation>Der Druck ließ sich nicht starten.</translation>
     </message>
@@ -7422,7 +9103,7 @@ dazu Größe, Schrift und Hintergrund, aber keine einzelnen Beschriftungen.</tra
 <context>
     <name>RestrictionCloningDialog</name>
     <message>
-        <location filename="../cloning_dialogs.py" line="-477"/>
+        <location filename="../cloning_dialogs.py" line="-665"/>
         <source>Enzymes</source>
         <translation>Enzyme</translation>
     </message>
@@ -8396,7 +10077,7 @@ Die empfohlenen Werte übernehmen und neu entwerfen?
 <context>
     <name>StructureCommands</name>
     <message>
-        <location filename="../structure_commands.py" line="+38"/>
+        <location filename="../structure_commands.py" line="+37"/>
         <source>Secondary &amp;Structure...</source>
         <translation>Sekundär&amp;struktur...</translation>
     </message>
@@ -8449,7 +10130,7 @@ Das dauert {4}. Die Faltung läuft im Hintergrund und lässt sich abbrechen.</tr
 <context>
     <name>StructureRun</name>
     <message>
-        <location filename="../structure_run.py" line="+71"/>
+        <location filename="../structure_run.py" line="+99"/>
         <source>less than a second</source>
         <translation>weniger als eine Sekunde</translation>
     </message>
@@ -8470,7 +10151,7 @@ Das dauert {4}. Die Faltung läuft im Hintergrund und lässt sich abbrechen.</tr
         <translation>etwa {0} Minuten</translation>
     </message>
     <message>
-        <location line="+83"/>
+        <location line="+85"/>
         <source>The fold stopped (exit {0}){1}</source>
         <translation>Die Faltung wurde beendet (Code {0}){1}</translation>
     </message>
@@ -8933,6 +10614,70 @@ Das dauert {4}. Die Faltung läuft im Hintergrund und lässt sich abbrechen.</tr
         <location line="+12"/>
         <source>Added {0} and {1} to the primer list.</source>
         <translation>{0} und {1} zur Primerliste hinzugefügt.</translation>
+    </message>
+</context>
+<context>
+    <name>_PartBox</name>
+    <message>
+        <location filename="../ligation_dialog.py" line="-441"/>
+        <source>Choose Enzymes...</source>
+        <extracomment>Inserts a ligation takes. Blunt ends fit everywhere, so more parts make ``(n - 1)! * 2 ** (n - 1)`` products (``core/cloning/construct.py``).</extracomment>
+        <translation>Enzyme wählen...</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Dephosphorylated (CIP, rSAP)</source>
+        <translation>Dephosphoryliert (CIP, rSAP)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Phosphorylated (T4 PNK)</source>
+        <translation>Phosphoryliert (T4 PNK)</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Record</source>
+        <translation>Datensatz</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cut with</source>
+        <translation>Geschnitten mit</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Fragment</source>
+        <translation>Fragment</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <location line="+41"/>
+        <source>Choose Enzymes</source>
+        <translation>Enzyme wählen</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>No sequence is open.</source>
+        <translation>Keine Sequenz offen.</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Uncut</source>
+        <translation>Ungeschnitten</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{0}: {1} bp, {2} | {3}</source>
+        <translation>{0}: {1} bp, {2} | {3}</translation>
     </message>
 </context>
 <context>

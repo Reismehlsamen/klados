@@ -21,12 +21,11 @@ from core.analysis.structure import (
     MAX_SODIUM_MM,
     MIN_SODIUM_MM,
     StructureError,
-    is_available,
     prepare,
     sodium_equivalent_mm,
 )
 from gui.commands import SEPARATOR
-from gui.structure_run import duration_text, estimate
+from gui.structure_run import duration_text, estimate, is_available
 from gui.tabs.structure import FoldTarget, StructureTab, title
 
 
@@ -53,7 +52,7 @@ class StructureCommands:
         self.copy_structure_action.setToolTip(
             self.tr("Copy the sequence and its structure in brackets")
         )
-        # Without ViennaRNA, which Klados does not come with, there is nothing to fold with.
+        # Without ViennaRNA, which Klados does not ask for, there is nothing to fold with.
         for action in (self.structure_action, self.refold_action, self.copy_structure_action):
             action.setVisible(is_available())
         self.update_structure_actions()

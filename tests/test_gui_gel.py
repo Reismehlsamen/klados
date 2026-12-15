@@ -37,10 +37,14 @@ from gui.commands import SEPARATOR as S
 from gui.digest_dialogs import LaneDialog
 from gui.fragment_table import FragmentTableModel
 from gui.gel_layout import (
+    MAX_AGAROSE,
     MAX_LANE_WIDTH,
+    MIN_AGAROSE,
+    REFERENCE_MINUTES,
     RUN_OFF,
     BandSpec,
     GelLayout,
+    GelRun,
     LaneSpec,
     Metrics,
     migration,
@@ -226,6 +230,78 @@ def test_fragments_too_small_to_see_are_gathered() -> None:
     plain = GelLayout([_lane(3_000, 20, 7)], 500, 400, METRICS)
     assert plain.run_off == 0 and not plain.gathered
     assert len(plain.bands) == 3
+
+
+def test_agarose_decides_which_lengths_the_gel_separates() -> None:
+    # The rows of the table of Sambrook, Fritsch & Maniatis (1989), in bp.
+    for percent, smallest, largest in ((0.7, 800, 10_000), (1.2, 400, 6_000), (1.5, 200, 3_000)):
+        assert GelRun(percent).separation() == pytest.approx((smallest, largest))
+    assert GelRun(2.0).separation() == pytest.approx((100, 2_000))
+    # In between, the ends move evenly on the logarithmic scale: 0.95 % is the middle of 0.7
+    # and 1.2 %, so each end is the geometric mean of the two.
+    smallest, largest = GelRun(0.95).separation()
+    assert smallest == pytest.approx((800 * 400) ** 0.5)
+    assert largest == pytest.approx((10_000 * 6_000) ** 0.5)
+    # More agarose, smaller fragments.
+    ends = [GelRun(percent).separation() for percent in (0.7, 1.0, 1.5, 2.0)]
+    assert all(a[0] > b[0] and a[1] > b[1] for a, b in pairwise(ends))
+
+
+def test_only_the_agarose_of_the_table_and_a_run_that_takes_time_are_a_gel() -> None:
+    assert (MIN_AGAROSE, MAX_AGAROSE) == (0.7, 2.0)
+    for percent in (0.5, 0.69, 2.01, 3.0):
+        with pytest.raises(ValueError):
+            GelRun(percent)
+    for minutes in (0, -5):
+        with pytest.raises(ValueError):
+            GelRun(1.0, minutes)
+
+
+def test_the_reference_run_brings_the_smallest_fragment_to_the_end() -> None:
+    top, bottom = GelRun(1.2, REFERENCE_MINUTES).scale()
+    assert (top, bottom) == pytest.approx((6_000, 400))
+    layout = GelLayout([_lane(6_000, 1_000, 400)], 300, 300, METRICS, GelRun(1.2))
+    assert layout.y_of(6_000) == pytest.approx(layout.run_top)
+    assert layout.y_of(400) == pytest.approx(layout.run_bottom)
+    assert layout.y_of(6_000) < layout.y_of(1_000) < layout.y_of(400)
+    assert not layout.gathered
+
+
+def _run_fraction(layout: GelLayout, size: int) -> float:
+    """How far down the gel a fragment is, 0 at the top of the run and 1 at its end."""
+    return (layout.y_of(size) - layout.run_top) / (layout.run_bottom - layout.run_top)
+
+
+def test_a_longer_run_takes_fragments_further_and_some_off_the_gel() -> None:
+    sizes = [1_500, 800, 300]
+    short, standard, long = (
+        GelLayout([_lane(*sizes)], 300, 300, METRICS, GelRun(1.5, minutes))
+        for minutes in (30, REFERENCE_MINUTES, 120)
+    )
+    for size in (1_500, 800):
+        assert _run_fraction(short, size) < _run_fraction(standard, size)
+        assert _run_fraction(standard, size) < _run_fraction(long, size)
+    assert [band.size for band in standard.bands] == sizes and not standard.gathered
+    # Twice the time: the end of the gel is at the geometric mean of the range (200 and
+    # 3,000 bp), and what is shorter ran off; it is gathered as fragments too small to see.
+    assert long.run_off == pytest.approx((200 * 3_000) ** 0.5)
+    assert [band.size for band in long.bands] == [1_500, 800]
+    gathered = long.gathered_of(0)
+    assert gathered is not None and gathered.indices == (2,)
+
+
+def test_long_fragments_bunch_at_the_wells_of_a_dense_gel() -> None:
+    lanes = [_lane(8_000, 5_000, 1_000)]
+    dense = GelLayout(lanes, 300, 300, METRICS, GelRun(2.0))
+    loose = GelLayout(lanes, 300, 300, METRICS, GelRun(0.7))
+    # Above 2 kb nothing separates in 2 % agarose, in 0.7 % it does.
+    assert dense.y_of(8_000) == dense.y_of(5_000) == pytest.approx(dense.run_top)
+    assert loose.y_of(8_000) < loose.y_of(5_000) < loose.y_of(1_000)
+
+
+def test_without_a_run_the_scale_follows_the_fragments() -> None:
+    layout = GelLayout([_lane(10_000, 100)], 300, 300, METRICS)
+    assert (layout.top_size, layout.bottom_size) == pytest.approx((12_500, 80))
 
 
 def test_finding_bands() -> None:

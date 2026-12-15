@@ -19,16 +19,24 @@ from core.model.edit import (
     replace_feature,
 )
 from core.model.feature import Feature, Qualifier
-from core.model.history import OPERATION_IMPORT, HistoryEntry, SequenceChange
+from core.model.history import (
+    IMPORT_OPERATIONS,
+    OPERATION_IMPORT,
+    OPERATION_IMPORT_CHANGED,
+    HistoryEntry,
+    SequenceChange,
+)
 from core.model.location import JoinOperator, Location, Segment, Strand
 from core.model.primer import Primer
 from core.model.record import Metadata, Reference, SequenceRecord, Topology
 from core.model.trace import TRACE_BASES, Trace
 
 __all__ = [
+    "IMPORT_OPERATIONS",
     "IUPAC_DNA",
     "IUPAC_RNA",
     "OPERATION_IMPORT",
+    "OPERATION_IMPORT_CHANGED",
     "TRACE_BASES",
     "Feature",
     "HistoryEntry",

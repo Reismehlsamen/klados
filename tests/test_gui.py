@@ -572,6 +572,41 @@ def test_clicking_places_the_cursor_and_dragging_selects(loaded: MainWindow) -> 
     assert loaded.selection.location is None
 
 
+def test_holding_the_button_shows_the_position(loaded: MainWindow, qapp) -> None:
+    view = loaded.sequence_view
+    viewport, label = view.viewport(), view._held_position
+    inside = QPointF(view.layout_.metrics.char_width / 2, 0)
+    view._hold_timer.setInterval(0)
+
+    # a click alone shows nothing, not even later
+    _click(viewport, _boundary_point(view, 4) + inside)
+    qapp.processEvents()
+    assert not label.isVisible()
+
+    _mouse(viewport, QEvent.Type.MouseButtonPress, _boundary_point(view, 24) + inside)
+    assert not label.isVisible()
+    qapp.processEvents()
+    assert label.isVisible() and label.text() == "25"
+    assert label.geometry().bottom() < _boundary_point(view, 24).y()
+    assert viewport.rect().contains(label.geometry())
+
+    # it follows the pointer, stays inside the view, and goes with the button
+    _mouse(viewport, QEvent.Type.MouseMove, _boundary_point(view, 0) + inside)
+    assert label.text() == "1"
+    assert viewport.rect().contains(label.geometry())
+    _mouse(viewport, QEvent.Type.MouseMove, QPointF(inside.x(), viewport.height() + 500))
+    assert viewport.rect().contains(label.geometry())
+    _mouse(viewport, QEvent.Type.MouseButtonRelease, _boundary_point(view, 0) + inside)
+    assert not label.isVisible()
+
+    # another record takes it away
+    _mouse(viewport, QEvent.Type.MouseButtonPress, _boundary_point(view, 4) + inside)
+    qapp.processEvents()
+    assert label.isVisible()
+    view.set_record(view.record)
+    assert not label.isVisible()
+
+
 def test_sequence_view_is_drawn(loaded: MainWindow) -> None:
     loaded.feature_view.selectRow(SPANS_ORIGIN)
     assert _drawn_fills(loaded.sequence_view) >= REFERENCE_CLASSES

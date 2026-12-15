@@ -1,4 +1,4 @@
-"""Reading Clone Manager sequence files (``.cm5``) and alignments (``.am4``).
+"""Reading Clone Manager sequence files (``.cm5``), reading and writing alignments (``.am4``).
 
 The format is not published; what is read here was worked out from sample
 files and checked by translating the coding features.
@@ -27,13 +27,16 @@ An alignment has a top record of type ``0x000a`` (a sequence file: ``0x0000``). 
 row is a field ``0x0409``, an embedded record with ``0x0800`` the row with ``-`` in gaps,
 ``0x0801`` the file it came from, ``0x0c00`` the name and ``0x0c01`` the description.
 Their numbers (``0x0900`` to ``0x090a``) and the top fields ``0x0800`` and ``0x0900``
-look like ranges and display settings and are not needed for the rows.
+look like ranges and display settings and are not needed for the rows. They are written
+as in a sample file: ``0x0903`` and ``0x0909`` are the letters of the row
+without gaps, ``0x0908`` is 1, ``0x0902`` and ``0x090a`` are 0. The file a row came from
+is written empty. ``0x0900`` and ``0x0901`` of a row are optional and left out.
 """
 
 from __future__ import annotations
 
 import struct
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from pathlib import Path
 
 from core.io.formats import SequenceFileError
@@ -61,6 +64,10 @@ _NAME = 0x0C00
 _DESCRIPTION = 0x0C01
 
 _ALIGNMENT_ROW = 0x0409
+_ALIGNMENT_ROW_RECORD = 0x0009
+_ALIGNMENT_VERSION = 4
+# Display settings not understood, as a sample file has them.
+_ALIGNMENT_SETTINGS = struct.pack("<8H", 1, 4, 1, 2, 0, 0, 0, 0)
 
 _FEATURE_START = 0x0901
 _FEATURE_END = 0x0902
@@ -123,6 +130,44 @@ def clone_manager_alignment_rows(data: bytes) -> tuple[list[tuple[str, str]], li
         raise ValueError(str(exc)) from exc
     warnings = [Message("clonemanager.alignment_settings")]
     return rows, warnings
+
+
+def clone_manager_alignment(rows: Sequence[tuple[str, str]]) -> tuple[bytes, list[str]]:
+    """The (name, letters) rows as a Clone Manager alignment, and warnings about changed names."""
+    fields: list[tuple[int, bytes]] = []
+    warnings: list[str] = []
+    for name, letters in rows:
+        encoded = name.encode("cp1252", errors="replace")
+        written = encoded.decode("cp1252")
+        if written != name:
+            warnings.append(Message("clonemanager.name_changed", name=name, written=written))
+        residues = struct.pack("<i", len(letters) - letters.count("-"))
+        zero, one = struct.pack("<i", 0), struct.pack("<i", 1)
+        row = [
+            (_SEQUENCE, letters.encode("ascii") + b"\0"),
+            (0x0801, b"\0"),
+            (0x0902, zero),
+            (0x0903, residues),
+            (0x0908, one),
+            (0x0909, residues),
+            (0x090A, zero),
+            (_NAME, encoded + b"\0"),
+            (_DESCRIPTION, encoded + b"\0"),
+        ]
+        fields.append((_ALIGNMENT_ROW, _record_bytes(_ALIGNMENT_ROW_RECORD, row)))
+    fields += [(0x0800, _ALIGNMENT_SETTINGS), (0x0900, struct.pack("<i", 0))]
+    top = _record_bytes(_ALIGNMENT_RECORD, fields)
+    return MAGIC + struct.pack("<I", _ALIGNMENT_VERSION) + top, warnings
+
+
+def _record_bytes(record_type: int, fields: list[tuple[int, bytes]]) -> bytes:
+    """The fields as a record, the reverse of ``_record``; the end tag states 4 bytes, has none."""
+    descriptors = [(tag, len(value)) for tag, value in fields] + [(_END, 4)]
+    return (
+        struct.pack("<HH", record_type, len(descriptors))
+        + b"".join(struct.pack("<HHI", tag, 0, length) for tag, length in descriptors)
+        + b"".join(value for _, value in fields)
+    )
 
 
 def _top(data: bytes) -> tuple[int, list[tuple[int, bytes]]]:

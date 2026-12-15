@@ -4,6 +4,11 @@ A digest tab cuts one record of its source file, the one shown when it opened, a
 its own lanes and ladder choice: two tabs on two files cut each their own way. It
 computes the digests itself (``core.analysis.record_analysis.analyse``, without ORFs) and
 follows edits of the source, a new kind of the record, the methylation and the ladders.
+
+The products of a PCR run in lanes after the digests. A PCR lane is a pair of primers, not
+its products: they are simulated again with every change of the source, as the digests are.
+Agarose and run time are the tab's, like its ladder: with ``Fit to bands`` the scale follows
+the bands, with a percentage it is that of a real run (``gui/gel_layout.py``).
 A click on a band or a row marks the fragment here; a double click shows the source with
 the bases of the fragment selected, since a selection in a hidden map would be unseen.
 """
@@ -17,10 +22,13 @@ from PySide6.QtCore import QCoreApplication, QItemSelectionModel, QLocale, Qt
 from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
+    QDoubleSpinBox,
     QLabel,
     QListWidget,
+    QSpinBox,
     QSplitter,
     QTableView,
+    QVBoxLayout,
     QWidget,
 )
 
@@ -35,13 +43,16 @@ from core.analysis import (
 )
 from core.analysis.ladder import LADDER_AUTOMATIC, LADDER_NONE, chosen_ladder_names, ladder_key
 from core.analysis.record_analysis import AnalysisSettings, RecordAnalysis, analyse
-from core.model import SequenceRecord
+from core.cloning.pcr import PcrResult, simulate_pcr
+from core.model import Primer, SequenceRecord
 from gui.digest_dialogs import LaneDialog
 from gui.fragment_table import FragmentTableModel
+from gui.gel_layout import MAX_AGAROSE, MIN_AGAROSE, REFERENCE_MINUTES, GelRun
 from gui.gel_view import GelLane, GelWidget
+from gui.i18n import message_text
 from gui.panel import Panel, secondary, tool_button
 from gui.settings import ladder_defaults
-from gui.spacing import SPACE_S
+from gui.spacing import SPACE_M, SPACE_S
 from gui.table_style import style_table
 from gui.tabs.base import TaskTab
 
@@ -90,6 +101,12 @@ class DigestTab(TaskTab):
         self.ladder_choice = LADDER_AUTOMATIC
         self._result = RecordAnalysis(None, RecordKind.SEQUENCE, AnalysisSettings(orfs=None))
         self._ladders_before = 0  # ladder lanes left of the first sample lane
+        #: The primer pair of each PCR lane and what they make on the record now.
+        self._pcr: tuple[tuple[Primer, Primer], ...] = ()
+        self._pcr_results: tuple[PcrResult, ...] = ()
+        #: Percent of agarose of the gel, or ``None`` to fit the scale to the bands.
+        self.agarose: float | None = None
+        self.minutes = REFERENCE_MINUTES
 
         self.gel = GelWidget()
         self.gel.band_clicked.connect(self._on_band_clicked)
@@ -102,8 +119,34 @@ class DigestTab(TaskTab):
         self.ladder_combo.activated.connect(
             lambda row: self.set_ladder_choice(self.ladder_combo.itemData(row))
         )
+        # Below the least agarose there is data for stands "Fit to bands".
+        self.agarose_box = QDoubleSpinBox()
+        self.agarose_box.setDecimals(1)
+        self.agarose_box.setSingleStep(0.1)
+        self.agarose_box.setRange(round(MIN_AGAROSE - 0.1, 1), MAX_AGAROSE)
+        self.agarose_box.setSuffix(" %")
+        self.agarose_box.setSpecialValueText(self.tr("Fit to bands"))
+        self.agarose_box.setToolTip(
+            self.tr("Agarose of the gel; the scale then follows a real run, not the bands")
+        )
+        self.minutes_box = QSpinBox()
+        self.minutes_box.setRange(10, 240)
+        self.minutes_box.setSingleStep(5)
+        self.minutes_box.setSuffix(self.tr(" min"))
+        self.minutes_box.setValue(round(REFERENCE_MINUTES))
+        self.minutes_box.setEnabled(False)
+        self.minutes_box.setToolTip(
+            self.tr(
+                "Run time: after {0} minutes the smallest fragment the agarose separates "
+                "has reached the end of the gel"
+            ).format(round(REFERENCE_MINUTES))
+        )
+        self.agarose_box.valueChanged.connect(self._on_run_changed)
+        self.minutes_box.valueChanged.connect(self._on_run_changed)
         self.gel_panel = Panel(self.tr("Gel"), self.gel)
         self.gel_panel.add_tool(self.ladder_combo)
+        self.gel_panel.add_tool(self.agarose_box)
+        self.gel_panel.add_tool(self.minutes_box)
         self.gel_panel.add_tool_separator()
         for action in (window.export_gel_action, window.print_gel_action, window.ladders_action):
             self.gel_panel.add_tool(tool_button(action))
@@ -129,7 +172,20 @@ class DigestTab(TaskTab):
                 self.current_lane(), self.fragment_model.fragment_index(index.row())
             )
         )
-        self.fragments_panel = Panel(self.tr("Fragments"), self.fragment_view)
+        # A PCR lane has no fragments: its products, in words, take the table's place.
+        self.pcr_label = QLabel()
+        self.pcr_label.setWordWrap(True)
+        self.pcr_label.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
+        self.pcr_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.pcr_label.setContentsMargins(SPACE_M + 2, SPACE_S, SPACE_S, SPACE_S)
+        self.pcr_label.hide()
+        fragments_body = QWidget()
+        fragments_layout = QVBoxLayout(fragments_body)
+        fragments_layout.setContentsMargins(0, 0, 0, 0)
+        fragments_layout.setSpacing(0)
+        fragments_layout.addWidget(self.fragment_view)
+        fragments_layout.addWidget(self.pcr_label, stretch=1)
+        self.fragments_panel = Panel(self.tr("Fragments"), fragments_body)
 
         # Lanes on the left, the gel in the middle with the fragments of the chosen lane
         # under it: the gel gets the most room, and a band and its row sit near each other.
@@ -203,6 +259,82 @@ class DigestTab(TaskTab):
         """What a lane is called: its enzymes, or that nothing cut."""
         return " + ".join(enzyme.name for enzyme in enzymes) or self.tr("Uncut")
 
+    # ------------------------------------------------------------------ PCR lanes
+
+    @property
+    def pcr_lanes(self) -> list[tuple[Primer, Primer]]:
+        """The primers of each PCR lane, which run after the digests."""
+        return list(self._pcr)
+
+    @property
+    def pcr_results(self) -> tuple[PcrResult, ...]:
+        """What each PCR lane makes on the record now; empty if it cannot be a template."""
+        return self._pcr_results
+
+    def add_pcr_lane(self, first: Primer, second: Primer) -> None:
+        """Add a lane with the products of two primers and show it chosen."""
+        self._pcr = (*self._pcr, (first, second))
+        self._cut(self._result.record, self._result.kind)
+        self.set_current_lane(len(self.digests) + len(self._pcr) - 1)
+
+    def remove_pcr_lane(self, index: int) -> None:
+        self._pcr = self._pcr[:index] + self._pcr[index + 1 :]
+        self._cut(self._result.record, self._result.kind)
+
+    def pcr_title(self, pair: tuple[Primer, Primer]) -> str:
+        return self.tr("PCR {0} + {1}").format(pair[0].name, pair[1].name)
+
+    def current_pcr_lane(self) -> int | None:
+        """The PCR lane that is chosen, or ``None`` if a digest or nothing is."""
+        row = self.lane_list.currentRow() - len(self.digests)
+        return row if 0 <= row < len(self._pcr) else None
+
+    def pcr_text(self, result: PcrResult | None) -> str:
+        """What a PCR lane holds in words: each product with its overhangs, then why
+        there is none, or what is wrong."""
+        if result is None:
+            return ""
+        lines = [
+            self.tr("{0} bp, with overhangs of {1} bases ({2}) and {3} ({4})").format(
+                QLocale().toString(product.size),
+                QLocale().toString(len(product.forward_overhang)),
+                product.forward.name,
+                QLocale().toString(len(product.reverse_overhang)),
+                product.reverse.name,
+            )
+            for product in result.products
+        ]
+        return "\n".join([*lines, *map(message_text, result.problems)])
+
+    # ------------------------------------------------------------------ agarose and run time
+
+    def run(self) -> GelRun | None:
+        """The gel as cast and run, or ``None`` if its scale follows the bands."""
+        return None if self.agarose is None else GelRun(self.agarose, self.minutes)
+
+    def set_run(self, agarose: float | None, minutes: float | None = None) -> None:
+        """Cast the gel with ``agarose`` percent (``None`` to fit the scale to the bands) and
+        run it ``minutes``, or as long as before."""
+        self.agarose = agarose
+        if minutes is not None:
+            self.minutes = minutes
+        for box, value in (
+            (
+                self.agarose_box,
+                round(self.agarose_box.minimum(), 1) if agarose is None else agarose,
+            ),
+            (self.minutes_box, round(self.minutes)),
+        ):
+            box.blockSignals(True)
+            box.setValue(value)
+            box.blockSignals(False)
+        self.minutes_box.setEnabled(agarose is not None)
+        self.show_gel()
+
+    def _on_run_changed(self) -> None:
+        percent = round(self.agarose_box.value(), 1)
+        self.set_run(percent if percent >= MIN_AGAROSE else None, self.minutes_box.value())
+
     def refresh(self) -> None:
         """Cut the record of the source as it is now, taken as the kind it is now."""
         source = self.source
@@ -229,6 +361,12 @@ class DigestTab(TaskTab):
             lanes=self._lanes,
         )
         self._result = analyse(record, kind, settings, self._result)
+        rules = self.main_window.binding_rules
+        self._pcr_results = (
+            tuple(simulate_pcr(record, *pair, rules=rules) for pair in self._pcr)
+            if record is not None and self._result.cuts_apply
+            else ()
+        )
         self.show_gel()
 
     # ------------------------------------------------------------------ ladders
@@ -245,6 +383,7 @@ class DigestTab(TaskTab):
         """The ladders on the gel: the one picked, or those the settings name for the
         sizes of the fragments on it. The one for long fragments comes first."""
         sizes = [fragment.length for cut in self.digests for fragment in cut.fragments]
+        sizes += [product.size for result in self._pcr_results for product in result.products]
         names = chosen_ladder_names(self.ladder_choice, sizes, ladder_defaults())
         found = [self.main_window.ladders.get(name) for name in names]
         return [ladder for ladder in found if ladder is not None]
@@ -306,12 +445,18 @@ class DigestTab(TaskTab):
                 (self.lane_title(enzymes), cut)
                 for enzymes, cut in zip(self._lanes, self.digests, strict=True)
             ]
-            self._draw(
-                record.name,
-                f"{self.main_window._length_text(len(record))}  ·  {topology}  ·  {methylated}",
-                self.gel_ladders(),
-                lanes,
+            pcr = [
+                (self.pcr_title(pair), [product.size for product in result.products])
+                for pair, result in zip(self._pcr, self._pcr_results, strict=True)
+            ]
+            subtitle = (
+                f"{self.main_window.length_text(len(record))}  ·  {topology}  ·  {methylated}"
             )
+            if self.agarose is not None:
+                subtitle += "  ·  " + self.tr("{0} % agarose, {1} min").format(
+                    QLocale().toString(self.agarose, "f", 1), QLocale().toString(self.minutes)
+                )
+            self._draw(record.name, subtitle, self.gel_ladders(), lanes, pcr=pcr)
         self.main_window.update_digest_actions()
 
     def _draw(
@@ -321,39 +466,43 @@ class DigestTab(TaskTab):
         ladders: Sequence[Ladder],
         lanes: Sequence[tuple[str, Digest]],
         message: str = "",
+        pcr: Sequence[tuple[str, Sequence[int]]] = (),
     ) -> None:
-        """Show the digests of one molecule next to the ladders.
+        """Show the digests of one molecule and the products of PCRs next to the ladders.
 
-        The first ladder runs left of the digests, any further one right of them. With
+        The first ladder runs left of the lanes, any further one right of them. With
         ``message`` there is no gel; the text says why.
         """
-        kept = self.current_lane()
+        kept = self.lane_list.currentRow()
         self._ladders_before = 1 if ladders else 0
 
+        shown = [GelLane.for_digest(name, digest) for name, digest in lanes]
+        shown += [GelLane.for_sizes(name, sizes) for name, sizes in pcr]
         gel_lanes = [GelLane.for_ladder(ladder) for ladder in ladders[:1]]
-        gel_lanes += [GelLane.for_digest(name, digest) for name, digest in lanes]
+        gel_lanes += shown
         gel_lanes += [GelLane.for_ladder(ladder) for ladder in ladders[1:]]
         if message or not gel_lanes:
             self.gel.set_message(message or self.tr("Choose enzymes to see their digests."))
         else:
-            self.gel.set_gel(title, subtitle, gel_lanes)
+            self.gel.set_gel(title, subtitle, gel_lanes, self.run())
 
         self.lane_list.blockSignals(True)
         self.lane_list.clear()
-        for number, (name, digest) in enumerate(lanes, start=1):
+        names = [name for name, _ in lanes] + [name for name, _ in pcr]
+        for number, (name, lane) in enumerate(zip(names, shown, strict=True), start=1):
             self.lane_list.addItem(f"{number}   {name}")
-            item = self.lane_list.item(number - 1)
-            item.setToolTip(GelLane.for_digest(name, digest).summary())
+            self.lane_list.item(number - 1).setToolTip(lane.summary())
         self.lane_list.blockSignals(False)
-        self.lanes_panel.set_info(QLocale().toString(len(lanes)) if lanes else "")
-        row = min(kept, len(lanes) - 1) if kept is not None else (0 if lanes else -1)
+        self.lanes_panel.set_info(QLocale().toString(len(shown)) if shown else "")
+        row = min(kept, len(shown) - 1) if kept >= 0 else (0 if shown else -1)
         self.lane_list.setCurrentRow(row)
         # The row may be the same as before with other fragments in it.
-        self._show_fragments(self.current_lane())
+        self._show_fragments(self.lane_list.currentRow())
 
     def current_lane(self) -> int | None:
+        """The digest lane that is chosen, or ``None`` if a PCR lane or nothing is."""
         row = self.lane_list.currentRow()
-        return row if row >= 0 else None
+        return row if 0 <= row < len(self.digests) else None
 
     def set_current_lane(self, lane: int) -> None:
         self.lane_list.setCurrentRow(lane)
@@ -398,15 +547,26 @@ class DigestTab(TaskTab):
 
     # ------------------------------------------------------------------ internals
 
-    def _show_fragments(self, lane: int | None) -> None:
+    def _show_fragments(self, row: int | None) -> None:
+        """Show what the lane in this row of the list holds: the fragments of a digest, or
+        the products of a PCR in words."""
         digests = self.digests
-        digest = digests[lane] if lane is not None and lane < len(digests) else None
+        digest = digests[row] if row is not None and 0 <= row < len(digests) else None
+        pcr = row - len(digests) if row is not None else -1
+        result = self._pcr_results[pcr] if 0 <= pcr < len(self._pcr_results) else None
         self.fragment_model.set_digest(digest)
         self.fragments_panel.set_info(
             QLocale().toString(len(digest.fragments)) if digest is not None else ""
         )
         self.blocked_label.setText(self.methylation_text(digest))
         self.blocked_label.setVisible(bool(self.blocked_label.text()))
+        shows_pcr = result is not None
+        self.pcr_label.setText(self.pcr_text(result))
+        self.pcr_label.setVisible(shows_pcr)
+        self.fragment_view.setVisible(not shows_pcr)
+        self.fragments_panel.title_label.setText(
+            self.tr("Products") if shows_pcr else self.tr("Fragments")
+        )
         self.gel.set_selected(None, None)
 
     def methylation_text(self, digest: Digest | None) -> str:
@@ -515,3 +675,7 @@ class DigestTab(TaskTab):
         index = self.current_lane()
         if index is not None:
             self.remove_lane(index)
+            return
+        index = self.current_pcr_lane()
+        if index is not None:
+            self.remove_pcr_lane(index)

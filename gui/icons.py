@@ -158,15 +158,32 @@ _LINE_ICONS = {
 }
 
 # The program's own symbol: a plasmid ring with three features on it.
+# The Klados mark: a plasmid map of four features on a graphite tile.
 _APP_ICON = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">'
-    '<rect x="3" y="3" width="58" height="58" rx="13" fill="#1d5fb4"/>'
-    '<circle cx="32" cy="32" r="17" stroke="#ffffff" stroke-opacity=".45" stroke-width="3.5"/>'
-    '<path d="M32 15A17 17 0 0 1 48.17 26.75" stroke="#ffffff" stroke-width="8"/>'
-    '<path d="M40.5 46.72A17 17 0 0 1 22.25 45.93" stroke="#f2a33a" stroke-width="8"/>'
-    '<path d="M16.03 37.81A17 17 0 0 1 16.03 26.19" stroke="#4fd49a" stroke-width="8"/>'
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">'
+    '<rect width="256" height="256" rx="51" fill="#1f2329"/>'
+    '<path fill="#009e73" d="M136 40.36A88 88 0 0 1 214.97 141.44'
+    'L172.9 130.95A45 45 0 0 0 136 83.72Z"/>'
+    '<path fill="#2484c6" d="M211.1 156.96A88 88 0 0 1 111.53 214.45'
+    'L123.48 172.77A45 45 0 0 0 169.03 146.48Z"/>'
+    '<path fill="#e69f00" d="M96.15 210.04A88 88 0 0 1 44.69 99.66'
+    'L84.29 117.3A45 45 0 0 0 108.1 168.36Z"/>'
+    '<path fill="#cc79a7" d="M51.19 85.05A88 88 0 0 1 120 40.36'
+    'L120 83.72A45 45 0 0 0 90.8 102.68Z"/>'
     "</svg>"
 )
+
+# Up to 20 px the mark has its own drawing with a thicker ring, or the four colours run together.
+_APP_ICON_SMALL = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">'
+    '<rect width="16" height="16" rx="3" fill="#1f2329"/>'
+    '<path fill="#009e73" d="M9 1.07A7 7 0 0 1 14.96 8.71L12 7.97A4 4 0 0 0 9 4.13Z"/>'
+    '<path fill="#2484c6" d="M14.48 10.65A7 7 0 0 1 7.05 14.94L7.89 12A4 4 0 0 0 11.52 9.91Z"/>'
+    '<path fill="#e69f00" d="M5.13 14.38A7 7 0 0 1 1.26 6.1L4.06 7.34A4 4 0 0 0 5.97 11.45Z"/>'
+    '<path fill="#cc79a7" d="M2.08 4.27A7 7 0 0 1 7 1.07L7 4.13A4 4 0 0 0 4.87 5.51Z"/>'
+    "</svg>"
+)
+SMALL_FROM = 20
 
 
 def _line_svg(body: str) -> str:
@@ -178,27 +195,34 @@ def _line_svg(body: str) -> str:
 
 
 class _SvgIconEngine(QIconEngine):
-    """Paints an SVG drawing; ``recolour`` replaces its colour by the palette's text colour."""
+    """Paints an SVG drawing; ``recolour`` replaces its colour by the palette's text colour,
+    ``small`` is a drawing of its own for sizes up to ``SMALL_FROM`` pixels."""
 
-    def __init__(self, svg: str, recolour: bool, shell: bool = False, tab: bool = False) -> None:
+    def __init__(
+        self, svg: str, recolour: bool, shell: bool = False, tab: bool = False, small: str = ""
+    ) -> None:
         super().__init__()
         self._svg = svg
+        self._small = small
         self._recolour = recolour
         self._shell = shell
         self._tab = tab
         self._renderers: dict[str, QSvgRenderer] = {}
 
     def clone(self) -> QIconEngine:
-        return _SvgIconEngine(self._svg, self._recolour, self._shell, self._tab)
+        return _SvgIconEngine(self._svg, self._recolour, self._shell, self._tab, self._small)
 
     def paint(self, painter: QPainter, rect: QRect, mode: QIcon.Mode, state: QIcon.State) -> None:
         # The chosen tab (state On) lies on the document's ground, the others on graphite.
         shell = self._shell or (self._tab and state is QIcon.State.Off)
         colour = _colour_for(mode, shell) if self._recolour else QColor()
-        key = colour.name() if colour.isValid() else ""
+        name = colour.name() if colour.isValid() else ""
+        small = bool(self._small) and max(rect.width(), rect.height()) <= SMALL_FROM
+        key = f"small:{name}" if small else name
         renderer = self._renderers.get(key)
         if renderer is None:
-            svg = self._svg.replace(_COLOUR, key) if key else self._svg
+            svg = self._small if small else self._svg
+            svg = svg.replace(_COLOUR, name) if name else svg
             renderer = QSvgRenderer(QByteArray(svg.encode("utf-8")))
             self._renderers[key] = renderer
         painter.save()
@@ -244,7 +268,7 @@ def icon(name: str, *, shell: bool = False, tab: bool = False) -> QIcon:
 def app_icon() -> QIcon:
     """The program's own icon, for windows and the about box."""
     if "app" not in _cache:
-        _cache["app"] = QIcon(_SvgIconEngine(_APP_ICON, recolour=False))
+        _cache["app"] = QIcon(_SvgIconEngine(_APP_ICON, recolour=False, small=_APP_ICON_SMALL))
     return _cache["app"]
 
 

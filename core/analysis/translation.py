@@ -11,6 +11,7 @@ of a circular molecule is not translated.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import cache
 
 from Bio.Data import CodonTable
 from Bio.Seq import translate as _bio_translate
@@ -37,6 +38,22 @@ def translate(sequence: str, table: int = STANDARD_TABLE) -> str:
     sequence = normalize_nucleotides(sequence)
     complete = len(sequence) - len(sequence) % 3
     return str(_bio_translate(sequence[:complete], table=table))
+
+
+@cache
+def synonymous_codons(table: int = STANDARD_TABLE) -> dict[str, tuple[str, ...]]:
+    """For every codon of a genetic code, the codons that give the same residue.
+
+    Each group holds the codon itself. Stop codons are synonyms of one another, because
+    they all read as ``*``. The groups come from the codon table, so there is none of our
+    own to keep right.
+    """
+    code = CodonTable.unambiguous_dna_by_id[table]
+    groups: dict[str, list[str]] = {}
+    for codon, residue in code.forward_table.items():
+        groups.setdefault(residue, []).append(codon)
+    groups["*"] = list(code.stop_codons)
+    return {codon: tuple(group) for group in groups.values() for codon in group}
 
 
 @dataclass(frozen=True, slots=True)
@@ -71,6 +88,10 @@ class FrameTranslation:
         first = max(0, -(-(highest - (end - 1)) // 3))
         last = min(count - 1, (highest - start) // 3)
         return [(highest - 3 * k, self.protein[k]) for k in range(last, first - 1, -1)]
+
+    def frames_between(self, start: int, end: int) -> tuple[int, ...]:
+        """The reading frame, as for a line of genes (``core.analysis.gene_lines``)."""
+        return (self.frame,)
 
 
 def translate_frame(sequence: str, frame: int, table: int = STANDARD_TABLE) -> FrameTranslation:

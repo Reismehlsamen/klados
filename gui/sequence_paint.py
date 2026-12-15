@@ -14,13 +14,14 @@ and one more step there.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from PySide6.QtCore import QLineF, QRectF, Qt
 from PySide6.QtGui import QFont, QFontDatabase, QFontMetricsF, QPainter, QPainterPath, QPen
 
-from core.analysis import CutSite, FrameTranslation
+from core.analysis import CutSite
+from core.analysis.gene_lines import TranslationLine
 from core.analysis.orf import Orf
 from core.model import Location, Segment, SequenceRecord, complement
 from gui.feature_style import FeatureClass, Theme, class_of, is_displayed
@@ -146,7 +147,7 @@ def lay_out(
     width: float,
     *,
     strands: int,
-    frames: Sequence[int] = (),
+    translation_lines: int = 0,
     cuts: Sequence[CutSite] = (),
     orfs: Sequence[Orf] = (),
     primer_sites: Sequence[PrimerSite] = (),
@@ -159,7 +160,9 @@ def lay_out(
     of a ``previous`` layout is taken over, which after an edit is everything in front
     of it; the result is the same as without.
     """
-    metrics = sequence_metrics(fonts, len(record), strands=strands, translation_lines=len(frames))
+    metrics = sequence_metrics(
+        fonts, len(record), strands=strands, translation_lines=translation_lines
+    )
     features = [
         (index, feature.location)
         for index, feature in enumerate(record.features)
@@ -183,15 +186,14 @@ def lay_out(
 class SequenceContent:
     """What the rows show; the same for the screen and a printout.
 
-    ``translation`` gives the translation of one of ``frames``; the view keeps them in a
-    cache, a printout works them out once. ``cuts`` are numbered as in the layout.
+    ``translations`` are the lines of protein, as many as in the layout; ``cuts`` are
+    numbered as in the layout.
     """
 
     record: SequenceRecord
     layout: SequenceLayout
     fonts: SequenceFonts
-    translation: Callable[[int], FrameTranslation]
-    frames: tuple[int, ...] = ()
+    translations: tuple[TranslationLine, ...] = ()
     cuts: tuple[CutSite, ...] = ()
     orfs: tuple[Orf, ...] = ()
     primer_sites: tuple[PrimerSite, ...] = ()
@@ -369,21 +371,20 @@ def _paint_cuts(
 def _paint_translations(
     painter: QPainter, content: SequenceContent, theme: Theme, row: int, y_offset: float
 ) -> None:
-    """One line of protein per reading frame, each residue under the middle base of its
-    codon."""
+    """The lines of protein, each residue under the middle base of its codon, and the
+    reading frame in front."""
     layout = content.layout
     metrics = layout.metrics
     start = layout.row_start(row)
     count = layout.row_length(row)
     stop_colour = theme.class_text(FeatureClass.TERMINATOR)
     painter.setFont(content.fonts.sequence)
-    for line, frame in enumerate(content.frames):
+    for line, translation in enumerate(content.translations):
         y = layout.translation_top(row, line) - y_offset
         painter.setPen(theme.muted)
-        painter.drawText(
-            QRectF(0, y, _gutter(metrics), metrics.line_height), _ALIGN_RIGHT, f"{frame:+d}"
-        )
-        for position, residue in content.translation(frame).residues_between(start, start + count):
+        frames = "/".join(f"{f:+d}" for f in translation.frames_between(start, start + count))
+        painter.drawText(QRectF(0, y, _gutter(metrics), metrics.line_height), _ALIGN_RIGHT, frames)
+        for position, residue in translation.residues_between(start, start + count):
             painter.setPen(stop_colour if residue == "*" else theme.secondary_ink)
             painter.drawText(
                 QRectF(

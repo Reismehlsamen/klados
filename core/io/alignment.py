@@ -1,9 +1,9 @@
-"""Reading and writing alignments as aligned FASTA and in the Clustal format.
+"""Reading and writing alignments as aligned FASTA, in the Clustal format and for Clone Manager.
 
-Clone Manager alignments (``.am4``) can be read, too (``core/io/_clonemanager.py``);
-their rows go through the same checks.
+Clone Manager alignments (``.am4``) are described in ``core/io/_clonemanager.py``; their
+rows go through the same checks, but keep their names as they are.
 
-Both take rows of equal length, a name and the letters with ``-`` in gaps:
+The other two take rows of equal length, a name and the letters with ``-`` in gaps:
 
 - **FASTA**: one record per row, the gaps kept, 60 letters per line.
 - **Clustal**: the header ``CLUSTAL W (1.83) multiple sequence alignment``, then blocks
@@ -11,7 +11,7 @@ Both take rows of equal length, a name and the letters with ``-`` in gaps:
   conservation line (``*`` identical, ``:`` similar, blank otherwise) if one is given.
   Names are padded to a common width; Clustal names cannot contain blanks.
 
-Names must not be empty and cannot contain blanks in either format; such names are
+Names must not be empty and cannot contain blanks in either of the two; such names are
 written with ``_`` and two rows of the same name get ``_2``, ``_3``; each change is
 returned as a warning, as everywhere in ``core/io``. Files are written atomically.
 
@@ -33,11 +33,16 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from core.io._clonemanager import clone_manager_alignment_rows, is_clone_manager_alignment
+from core.io._clonemanager import (
+    clone_manager_alignment,
+    clone_manager_alignment_rows,
+    is_clone_manager_alignment,
+)
 from core.io.formats import SequenceFileError
-from core.io.writer import write_text_atomically
+from core.io.writer import write_bytes_atomically, write_text_atomically
 from core.messages import Message
 
+CLONE_MANAGER_ALIGNMENT_SUFFIX = ".am4"
 LINE = 60
 CLUSTAL_HEADER = "CLUSTAL W (1.83) multiple sequence alignment"
 
@@ -45,21 +50,20 @@ CLUSTAL_HEADER = "CLUSTAL W (1.83) multiple sequence alignment"
 class AlignmentFormat(enum.Enum):
     FASTA = "fasta"
     CLUSTAL = "clustal"
+    CLONE_MANAGER = "clonemanager"
 
     @property
     def extensions(self) -> tuple[str, ...]:
         return {
             AlignmentFormat.FASTA: (".fasta", ".fa", ".fas"),
             AlignmentFormat.CLUSTAL: (".aln", ".clustal"),
+            AlignmentFormat.CLONE_MANAGER: (CLONE_MANAGER_ALIGNMENT_SUFFIX,),
         }[self]
-
-
-CLONE_MANAGER_ALIGNMENT_SUFFIX = ".am4"
 
 
 def readable_alignment_suffixes() -> tuple[str, ...]:
     """File name suffixes of the alignments ``read_alignment`` reads, with the dot."""
-    return (*(s for fmt in AlignmentFormat for s in fmt.extensions), CLONE_MANAGER_ALIGNMENT_SUFFIX)
+    return tuple(s for fmt in AlignmentFormat for s in fmt.extensions)
 
 
 def is_alignment_file(path: Path) -> bool:
@@ -153,6 +157,11 @@ def write_alignment(
         ValueError: if the rows are not an alignment.
         SequenceFileError: if the file cannot be written.
     """
+    if fmt is AlignmentFormat.CLONE_MANAGER:
+        _check(rows)
+        data, warnings = clone_manager_alignment(rows)
+        write_bytes_atomically(Path(path), data)
+        return warnings
     if fmt is AlignmentFormat.FASTA:
         text, warnings = fasta_alignment_text(rows)
     else:

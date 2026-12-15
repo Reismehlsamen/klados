@@ -1,4 +1,4 @@
-"""Secondary structures without ViennaRNA, which Klados does not bring: nothing else may break.
+"""Secondary structures without ViennaRNA, which Klados does not ask for: nothing else may break.
 
 These tests run with and without the library, so they take it away themselves.
 """

@@ -6,6 +6,23 @@ range; long fragments bunch together near the wells, and where exactly a band en
 depends on agarose, buffer, voltage and time. The picture shows which bands to expect
 and in which order, not distances to measure.
 
+Left to itself the gel fits its scale to what is on it (below). Given a :class:`GelRun`
+the scale is that of a real run instead, from the agarose and the time:
+
+- Agarose decides which lengths the gel can tell apart. The table of the effective range of
+  separation of linear DNA (Sambrook, Fritsch & Maniatis 1989, Molecular Cloning, 2nd ed.,
+  p. 6.5) gives for 0.7 % 0.8 to 10 kb, for 1.2 % 0.4 to 6 kb, for 1.5 % 0.2 to 3 kb and for
+  2.0 % 0.1 to 2 kb; in between both ends move evenly on the logarithmic scale, and there
+  is no value outside 0.7 to 2.0 %. The top of the scale is the longest length of the range:
+  anything longer is not told apart and bunches at the wells, as it does on a real gel.
+- The distance a fragment runs grows linearly with the time. After :data:`REFERENCE_MINUTES`
+  the shortest length of the range has reached the end of the gel; after half as long the
+  fragments that reach it are much shorter, after twice as long those below the geometric
+  mean of the range have run off, which is how a gel is over-run. What ran off is drawn as
+  the pale band of fragments too small to see.
+- The minutes are a unit, not a measurement: the gel is as long as the run of
+  :data:`REFERENCE_MINUTES` makes it, whatever voltage, buffer and length the real one has.
+
 The scale is fitted to what is on the gel: its top stands for a length a little above
 the longest fragment, its bottom for one a little below the shortest. Next to a ladder
 the scale ends at a fifth of the smallest ladder band, though. Shorter fragments cannot
@@ -19,6 +36,7 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass
+from itertools import pairwise
 
 from gui.map_layout import spread
 
@@ -30,8 +48,45 @@ _MIN_RATIO = 10.0
 RUN_OFF = 5.0
 _GATHERED_ZONE = 16.0  # room at the bottom of the gel for the bands of gathered fragments
 
+# Effective range of separation by agarose, in percent: (percent, shortest, longest) in bp.
+_SEPARATION = ((0.7, 800, 10_000), (1.2, 400, 6_000), (1.5, 200, 3_000), (2.0, 100, 2_000))
+MIN_AGAROSE, MAX_AGAROSE = _SEPARATION[0][0], _SEPARATION[-1][0]
+# The run that takes the shortest length of the range to the end of the gel. An assumption
+# that no source backs, as is the whole unit.
+REFERENCE_MINUTES = 60.0
+
 MAX_LANE_WIDTH = 60.0
 MIN_LANE_WIDTH = 12.0
+
+
+@dataclass(frozen=True, slots=True)
+class GelRun:
+    """A gel cast with ``agarose`` percent and run for ``minutes`` (see the module header)."""
+
+    agarose: float
+    minutes: float = REFERENCE_MINUTES
+
+    def __post_init__(self) -> None:
+        if not MIN_AGAROSE <= self.agarose <= MAX_AGAROSE:
+            raise ValueError(f"there is no data for {self.agarose} % agarose")
+        if self.minutes <= 0:
+            raise ValueError("a run takes time")
+
+    def separation(self) -> tuple[float, float]:
+        """The shortest and the longest length that the agarose tells apart, in bp."""
+        for (low, small, large), (high, small_end, large_end) in pairwise(_SEPARATION):
+            if self.agarose <= high:
+                at = (self.agarose - low) / (high - low)
+                return (
+                    math.exp(math.log(small) + at * (math.log(small_end) - math.log(small))),
+                    math.exp(math.log(large) + at * (math.log(large_end) - math.log(large))),
+                )
+        raise AssertionError("the agarose was checked")
+
+    def scale(self) -> tuple[float, float]:
+        """The lengths that the top and the bottom of the gel stand for."""
+        shortest, longest = self.separation()
+        return longest, longest * (shortest / longest) ** (REFERENCE_MINUTES / self.minutes)
 
 
 @dataclass(frozen=True, slots=True)
@@ -154,14 +209,23 @@ class GelLayout:
     """
 
     def __init__(
-        self, lanes: Sequence[LaneSpec], width: float, height: float, metrics: Metrics
+        self,
+        lanes: Sequence[LaneSpec],
+        width: float,
+        height: float,
+        metrics: Metrics,
+        run: GelRun | None = None,
     ) -> None:
         self.lanes = tuple(lanes)
         self.metrics = metrics
         sizes = [band.size for lane in self.lanes for band in lane.bands]
         ladder_sizes = [band.size for lane in self.lanes if lane.is_ladder for band in lane.bands]
-        self.run_off = run_off_limit(ladder_sizes)
-        self.top_size, self.bottom_size = scale_limits(sizes, ladder_sizes)
+        if run is None:
+            self.run_off = run_off_limit(ladder_sizes)
+            self.top_size, self.bottom_size = scale_limits(sizes, ladder_sizes)
+        else:  # what has run beyond the end of the gel is gone, like what is too small to see
+            self.top_size, self.bottom_size = run.scale()
+            self.run_off = self.bottom_size
 
         count = max(len(self.lanes), 1)
         label_room = metrics.label_width + metrics.label_gap

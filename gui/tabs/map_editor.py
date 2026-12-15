@@ -50,17 +50,22 @@ from gui.map_editor_edits import (
 from gui.map_editor_files import (
     EDITS_SUFFIX,
     MapStyle,
-    MapStyles,
-    default_styles_path,
     read_edits,
     write_edits,
 )
 from gui.map_editor_inspector import Inspector
 from gui.map_editor_source import MapSource
+from gui.map_editor_styles import choose_and_import, import_summary
 from gui.map_view import MapMode
 from gui.panel import TOOL_ICON_SIZE, Panel, secondary, tool_button
 from gui.primer_style import PrimerSite
-from gui.settings import map_details_shown, map_style, save_map_details_shown, save_map_style
+from gui.settings import (
+    map_details_shown,
+    map_lines_shown,
+    map_style,
+    save_map_details_shown,
+    save_map_lines_shown,
+)
 from gui.spacing import SPACE_S, SPACE_XS
 from gui.tabs.base import TaskTab
 
@@ -108,7 +113,7 @@ class MapEditorTab(TaskTab):
         self._latest: ShownMap | None = None
         self._map: ShownMap | None = None
         self.sessions = MapSessions(self)
-        self.styles = MapStyles(default_styles_path(), self)
+        self.styles = window.map_styles
         self._session: MapEditSession | None = None
         self._copied: Style | None = None
         self._last_directory = Path.home()
@@ -128,6 +133,8 @@ class MapEditorTab(TaskTab):
         self.canvas.zoom_changed.connect(self._update_zoom)
         self.inspector.details_button.setChecked(map_details_shown())
         self.inspector.details_button.toggled.connect(save_map_details_shown)
+        self.inspector.lines_button.setChecked(map_lines_shown())
+        self.inspector.lines_button.toggled.connect(save_map_lines_shown)
         self._update()
         self.refresh()
 
@@ -226,6 +233,7 @@ class MapEditorTab(TaskTab):
 
     def _build_layout(self) -> None:
         self.style_menu = QMenu(self)
+        self.style_menu.setToolTipsVisible(True)
         self.style_menu.aboutToShow.connect(self._fill_style_menu)
         edits_menu = QMenu(self)
         edits_menu.addActions([self.open_edits_action, self.save_edits_action])
@@ -238,20 +246,22 @@ class MapEditorTab(TaskTab):
         view_menu.addSeparator()
         view_menu.addActions(list(self.preview_actions.values()))
 
+        add_menu = QMenu(self)
+        add_menu.addActions([self.text_action, self.arrow_action, self.frame_action])
+
+        # Left what changes the picture, right what looks at it, keeps it or takes it away.
         bar = QHBoxLayout()
         bar.setSpacing(2)
         for action in (self.undo_action, self.redo_action):
             bar.addWidget(tool_button(action))
         bar.addSpacing(10)
-        for action in (self.text_action, self.arrow_action, self.frame_action):
-            bar.addWidget(tool_button(action, text=True))
-        bar.addSpacing(10)
+        bar.addWidget(self._menu_button(self.tr("Add"), "add", add_menu))
         bar.addWidget(self._menu_button(self.tr("Style"), "style", self.style_menu))
-        bar.addWidget(self._menu_button(self.tr("Edits"), "edit", edits_menu))
         bar.addStretch(1)
         self.view_button = self._menu_button("", "view", view_menu)
         bar.addWidget(self.view_button)
         bar.addSpacing(10)
+        bar.addWidget(self._menu_button(self.tr("Edits"), "save", edits_menu))
         bar.addWidget(tool_button(self.copy_action, text=True))
         self.export_button = QPushButton(icon("export"), self.tr("Export..."))
         self.export_button.setToolTip(self.export_action.toolTip())
@@ -269,6 +279,8 @@ class MapEditorTab(TaskTab):
         body.setChildrenCollapsible(False)
 
         self.hint_label = secondary(QLabel())
+        # It names styles from other people's files.
+        self.hint_label.setTextFormat(Qt.TextFormat.PlainText)
         self.save_next_button = QPushButton(self.tr("Save Edits Next to It"))
         self.save_next_button.setToolTip(
             self.tr("Save the edits beside the picture, to open and change them again")
@@ -359,7 +371,9 @@ class MapEditorTab(TaskTab):
         )
 
     def _first_edits(self) -> MapEdits:
-        style = self.styles.get(map_style())
+        # Reading the styles can move the style for new maps: read them first.
+        styles = self.styles.all()
+        style = next((style for style in styles if style.name == map_style()), None)
         if style is None:
             return NO_EDITS
         return style.applied_to(NO_EDITS, circular=self._map.mode is MapMode.CIRCULAR)
@@ -539,29 +553,32 @@ class MapEditorTab(TaskTab):
     def _fill_style_menu(self) -> None:
         menu = self.style_menu
         menu.clear()
+        self.styles.reload()
+        groups = (self.styles.built_in(), self.styles.own())
         default = map_style()
-        for style in self.styles.all():
-            text = style.name.replace("&", "&&")
-            if style.name == default:
-                text = self.tr("{0} (for new maps)").format(text)
-            menu.addAction(text, lambda style=style: self._session.apply_style(style))
+        for styles in groups:
+            if styles and not menu.isEmpty():
+                menu.addSeparator()
+            for style in styles:
+                text = style.name.replace("&", "&&")
+                if style.name == default:
+                    text = self.tr("{0} (for new maps)").format(text)
+                action = menu.addAction(text, lambda style=style: self._session.apply_style(style))
+                action.setToolTip(style.description)
         menu.addSeparator()
         menu.addAction(self.tr("Save as Style..."), self._choose_and_save_style)
-        usual = menu.addMenu(self.tr("For New Maps"))
-        for name, text in [("", self.tr("None"))] + [(s.name, s.name) for s in self.styles.all()]:
-            action = usual.addAction(
-                text.replace("&", "&&"), lambda name=name: save_map_style(name)
-            )
-            action.setCheckable(True)
-            action.setChecked(name == default)
-        own = self.styles.own()
-        delete = menu.addMenu(self.tr("Delete Style"))
-        delete.setEnabled(bool(own))
-        for style in own:
-            delete.addAction(
-                style.name.replace("&", "&&"), lambda name=style.name: self._delete_style(name)
-            )
+        menu.addAction(self.tr("Import Styles..."), self._import_styles)
+        menu.addAction(self.tr("Manage Styles..."), self.main_window.show_map_styles)
         menu.setEnabled(self._session is not None)
+
+    def _import_styles(self) -> None:
+        try:
+            result = choose_and_import(self, self.styles)
+        except EditsError as exc:
+            QMessageBox.critical(self, self.tr("Cannot import styles"), str(exc))
+            return
+        if result is not None:
+            self.hint_label.setText(import_summary(*result))
 
     def _choose_and_save_style(self) -> None:
         if self._session is None:
@@ -593,15 +610,6 @@ class MapEditorTab(TaskTab):
             QMessageBox.critical(self, self.tr("Cannot save style"), str(exc))
             return False
         return True
-
-    def _delete_style(self, name: str) -> None:
-        answer = QMessageBox.question(self, APP_NAME, self.tr("Delete the style {0}?").format(name))
-        if answer != QMessageBox.StandardButton.Yes:
-            return
-        try:
-            self.styles.delete(name)
-        except EditsError as exc:
-            QMessageBox.critical(self, self.tr("Cannot delete style"), str(exc))
 
     # -------------------------------------------------------------------- edits
 

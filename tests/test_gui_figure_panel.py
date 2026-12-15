@@ -16,7 +16,7 @@ def test_methylation_change_updates_the_legend_at_once(
     legend = window.map_panel.legend_label
     assert "Dam and Dcm methylation" in legend.text()
     window.set_methylation(frozenset())
-    assert "methylation not taken into account" in legend.text()
+    assert "Methylation not taken into account" in legend.text()
     assert window.map_panel.change_action.menu() is not None  # "Change" offers the choices
 
 

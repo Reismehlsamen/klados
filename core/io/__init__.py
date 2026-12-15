@@ -3,8 +3,8 @@
 Reads GenBank, FASTA, EMBL, SnapGene and ABI chromatograms; writes GenBank and FASTA.
 Sanger reads with their chromatograms (or, from FASTQ, their qualities) come from
 ``read_traces``; alignments are read
-and written as FASTA or Clustal by ``read_alignment`` and ``write_alignment``;
-``read_alignment`` also reads Clone Manager alignments.
+and written as FASTA, Clustal or Clone Manager files by ``read_alignment`` and
+``write_alignment``.
 """
 
 from core.io._biopython import parse_location

@@ -4,12 +4,21 @@ Desktop software for molecular cloning and sequence analysis, for Windows 10/11 
 It covers the everyday work of a molecular biology lab: looking at and annotating plasmids, designing
 and checking primers, planning clonings, digests and gels, and aligning Sanger reads.
 
-> **Status: alpha (version 0.1.0).** Not released yet. Calculations are tested against published
-> reference values (`tests/reference/`), but not everything has been confirmed at the bench. Check
-> results that matter before you order oligos or run an experiment; see the disclaimer below.
+> **Status: alpha.** Calculations are tested against published reference values (`tests/reference/`),
+> but not everything has been confirmed at the bench. Check results that matter before you order
+> oligos or run an experiment; see the disclaimer below.
+
+![A plasmid map with the sequence below it and the enzymes that cut once](images/map-and-enzymes.png)
 
 *Klados* comes from Greek *klados*, "branch" or "twig"; the word "clone" derives from Greek *klōn*,
 likewise "twig". Until December 2026 the project was called Virga.
+
+## Download
+
+For Windows 10 and 11: the setup program `Klados-<version>-setup.exe` is attached to each version under
+[Releases](https://github.com/Reismehlsamen/klados/releases). It installs for the current user, without
+administrator rights. It is not signed, so Windows SmartScreen may warn before the first start; choose
+"More info", then "Run anyway".
 
 ## What it does
 
@@ -33,9 +42,13 @@ likewise "twig". Until December 2026 the project was called Virga.
   multiple alignment with MAFFT.
 - **History:** the construction history of a plasmid is kept in the GenBank `COMMENT`.
 
-## Install and run
+| | |
+| --- | --- |
+| ![The linear map with cut sites, the sequence translated in three frames and a search](images/sequence-and-translation.png) | ![A virtual digest of the plasmid on a gel between two markers](images/digest-and-gel.png) |
 
-Klados is not on PyPI yet. Python 3.12 or newer.
+## Run from source
+
+Klados is not on PyPI. Python 3.12 or newer.
 
 ```bash
 python -m venv .venv
@@ -74,6 +87,10 @@ version**; see [LICENSE](LICENSE). Third-party components and data are listed in
 
 As permitted by section 7(b) of the GPL, modified versions must keep this copyright notice and the
 attribution "Klados by Paul Abel" in their source code.
+
+The GPL covers the code, not the data of others that come with it: ask REBASE, New England Biolabs and
+Promega before you use their data commercially. ViennaRNA, which the setup program brings for secondary
+structures, may be passed on only free of charge.
 
 **Disclaimer.** Klados is research software and comes with no warranty, as stated in the licence. A wrong
 melting temperature or overhang can cost weeks in the lab, so verify what matters.

@@ -402,6 +402,7 @@ def save_mafft_path(path: str) -> None:
 
 _MAP_STYLE_KEY = "maps/editor_style"
 _MAP_DETAILS_KEY = "maps/editor_details_shown"
+_MAP_LINES_KEY = "maps/editor_lines_shown"
 
 
 def map_style() -> str:
@@ -414,9 +415,18 @@ def save_map_style(name: str) -> None:
 
 
 def map_details_shown() -> bool:
-    """Whether the map editor shows size, font and resolution."""
+    """Whether the map editor shows size, font and layout."""
     return _flag(settings().value(_MAP_DETAILS_KEY, False))
 
 
 def save_map_details_shown(shown: bool) -> None:
     settings().setValue(_MAP_DETAILS_KEY, bool(shown))
+
+
+def map_lines_shown() -> bool:
+    """Whether the map editor shows outline and leader of a feature."""
+    return _flag(settings().value(_MAP_LINES_KEY, False))
+
+
+def save_map_lines_shown(shown: bool) -> None:
+    settings().setValue(_MAP_LINES_KEY, bool(shown))

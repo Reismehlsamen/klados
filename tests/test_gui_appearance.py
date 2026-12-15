@@ -5,8 +5,9 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from PySide6.QtCore import QMimeData, QSize, Qt, QUrl
+from PySide6.QtCore import QByteArray, QMimeData, QSize, Qt, QUrl
 from PySide6.QtGui import QColor, QFontDatabase, QFontInfo, QIcon, QImage, QPainter, QPalette
+from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import QLabel
 
 from core.analysis import FRAMES
@@ -52,6 +53,22 @@ def test_icons_follow_screen_scaling(qapp) -> None:
 
 def test_app_icon(qapp) -> None:
     assert _opaque_pixels(icons.app_icon().pixmap(QSize(32, 32)).toImage()) > 500
+
+
+def _drawn(svg: str, size: int) -> QImage:
+    image = QImage(size, size, QImage.Format.Format_ARGB32_Premultiplied)
+    image.fill(0)
+    painter = QPainter(image)
+    QSvgRenderer(QByteArray(svg.encode("utf-8"))).render(painter)
+    painter.end()
+    return image
+
+
+@pytest.mark.parametrize(("size", "svg"), [(16, icons._APP_ICON_SMALL), (32, icons._APP_ICON)])
+def test_app_icon_small_drawing(qapp, size, svg) -> None:
+    # Title bars and tabs get the thicker drawing; from 21 px on the large one is scaled.
+    image = icons.app_icon().pixmap(QSize(size, size)).toImage()
+    assert image.convertToFormat(QImage.Format.Format_ARGB32_Premultiplied) == _drawn(svg, size)
 
 
 def test_unknown_icon(qapp) -> None:

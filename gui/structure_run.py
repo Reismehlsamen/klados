@@ -3,14 +3,14 @@
 ViennaRNA holds Python's interpreter lock while it folds, so a thread would not help. The
 fold runs as a separate process instead, started with ``QProcess`` like MAFFT, which also
 lets a run be cancelled: during development ``python -m core.analysis.structure IN OUT``,
-in the packaged program the program itself with ``--fold-worker IN OUT``
-(``installer/entry_point.py``). Request and answer are JSON files in a temporary folder
+in the packaged program the fold program next to it (``installer/build.py``), because
+ViennaRNA's licence does not fit the GPL. Request and answer are JSON files in a temporary folder
 (``core.analysis.structure.main``), not standard input and output, which a windowed
 program on Windows may not have.
 
 Before a fold the window says how long it will take: the measured table of
 ``core/analysis/structure.py``, scaled by how fast this computer folds a short test
-sequence (measured once per session, about 0.3 s), plus the start of the process.
+sequence (measured once per session), plus the start of the process.
 """
 
 from __future__ import annotations
@@ -22,14 +22,19 @@ from pathlib import Path
 
 from PySide6.QtCore import QCoreApplication, QObject, QProcess, Signal
 
+from core.analysis import structure
 from core.analysis.structure import (
+    CALIBRATION_SECONDS,
+    CALIBRATION_SEQUENCE,
+    DEFAULT_TEMPERATURE,
+    STANDARD_SODIUM_MM,
     Fold,
     StructureError,
-    calibrate,
     check_conditions,
     estimate_seconds,
     prepare,
 )
+from gui.appinfo import FOLD_PROGRAM
 
 WORKER_START_SECONDS = 0.5
 _REQUEST = "request.json"
@@ -42,20 +47,43 @@ def _tr(text: str) -> str:
     return QCoreApplication.translate("StructureRun", text)
 
 
+def _fold_program() -> Path:
+    """Where the installer puts the fold program: in a folder next to the packaged Klados."""
+    suffix = ".exe" if sys.platform == "win32" else ""
+    return Path(sys.executable).resolve().parent / FOLD_PROGRAM / f"{FOLD_PROGRAM}{suffix}"
+
+
+def is_available() -> bool:
+    """Whether secondary structures can be folded here."""
+    if getattr(sys, "frozen", False):
+        return _fold_program().is_file()
+    return structure.is_available()
+
+
 def worker_command(input_path: Path, output_path: Path) -> tuple[str, list[str], Path | None]:
     """Program, arguments and working folder (``None``: any) of the fold process."""
     files = [str(input_path), str(output_path)]
     if getattr(sys, "frozen", False):
-        return sys.executable, ["--fold-worker", *files], None
+        return str(_fold_program()), files, None
     project = Path(__file__).resolve().parent.parent
     return sys.executable, ["-m", "core.analysis.structure", *files], project
 
 
 def speed_factor() -> float:
-    """How many times as long folding takes here as where the table was measured."""
+    """How many times as long folding takes here as where the table was measured; 1 if the
+    test fold fails."""
     global _speed
     if _speed is None:
-        _speed = calibrate()
+        run = FoldRun()
+        run.start(
+            CALIBRATION_SEQUENCE,
+            is_rna=True,
+            temperature=DEFAULT_TEMPERATURE,
+            sodium_mm=STANDARD_SODIUM_MM,
+        )
+        run.wait(20_000)
+        run.cancel()
+        _speed = run.seconds / CALIBRATION_SECONDS if run.seconds else 1.0
     return _speed
 
 
@@ -88,6 +116,7 @@ class FoldRun(QObject):
         super().__init__(parent)
         self._process: QProcess | None = None
         self._folder: tempfile.TemporaryDirectory | None = None
+        self.seconds = 0.0  # the last fold took, without the start of the process
 
     @property
     def is_running(self) -> bool:
@@ -151,6 +180,7 @@ class FoldRun(QObject):
             answer = {}
         self._cleanup()
         if "fold" in answer:
+            self.seconds = float(answer["seconds"])
             self.finished.emit(Fold.from_json(answer["fold"]))
         elif "error" in answer:
             self.failed.emit(str(answer["error"]))

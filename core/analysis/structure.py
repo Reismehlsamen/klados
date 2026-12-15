@@ -1,11 +1,16 @@
 """Secondary structure: how a stretch of DNA or RNA folds on itself.
 
-This module is the only place that imports ViennaRNA (Python module ``RNA``). Klados does not
-come with it and does not ask for it, because its licence (redistribution only without a fee)
-is probably not compatible with the GPL. Without it everything else works, the window leaves
-its commands out, :func:`is_available` says so and :func:`fold` raises
+This module is the only place that imports ViennaRNA (Python module ``RNA``). Its licence
+(redistribution only without a fee) does not fit the GPL, so Klados does not ask for it, and the
+packaged Klados does not contain it: this file alone is built with ViennaRNA into a program
+of its own, which Klados starts (``installer/build.py``, ``gui/structure_run.py``). **It
+therefore imports nothing else from Klados.** Without ViennaRNA everything else works, the
+window leaves its commands out, :func:`is_available` says so and :func:`fold` raises
 :class:`StructureUnavailable`. The module returns :class:`Fold`, never a
 ViennaRNA object, so that the library can be replaced.
+
+Additional permission under section 7 of the GNU GPL version 3: this file may be combined
+with ViennaRNA, and the result conveyed, although ViennaRNA stays under its own licence.
 
 What is computed
 ================
@@ -53,12 +58,12 @@ Running time
 
 ViennaRNA holds Python's interpreter lock while it folds, so a thread would freeze the
 program. The user interface therefore runs the fold as a separate process through
-:func:`main` (``python -m core.analysis.structure IN OUT``, or the packaged program with
-``--fold-worker IN OUT``), which can also be stopped. :func:`estimate_seconds` gives the
+:func:`main` (``python -m core.analysis.structure IN OUT``, or the packaged fold program
+with ``IN OUT``), which can also be stopped. :func:`estimate_seconds` gives the
 expected time from a table measured with ViennaRNA 2.8.0 (27.11.2026, development
 container, one random sequence per length, structure and partition function together; the
-partition function is most of it); :func:`calibrate` measures how much faster or slower the
-computer at hand is.
+partition function is most of it); how much faster or slower the computer at hand is shows
+:data:`CALIBRATION_SEQUENCE`.
 """
 
 from __future__ import annotations
@@ -77,7 +82,7 @@ from typing import Final
 
 try:
     import RNA
-except ImportError:  # Klados does not come with ViennaRNA: see is_available()
+except ImportError:  # Klados does not ask for ViennaRNA: see is_available()
     RNA = None
 
 MAX_LENGTH: Final = 3000
@@ -108,7 +113,7 @@ class StructureUnavailable(StructureError):
 
 
 def is_available() -> bool:
-    """Whether ViennaRNA is installed; Klados does not come with it."""
+    """Whether ViennaRNA is installed (for the packaged Klados see gui/structure_run.py)."""
     return RNA is not None
 
 
@@ -309,7 +314,7 @@ REFERENCE_SECONDS: Final[dict[bool, tuple[tuple[int, float], ...]]] = {
 
 def estimate_seconds(length: int, *, is_rna: bool, speed: float = 1.0) -> float:
     """Expected seconds to fold ``length`` bases on a computer ``speed`` times as slow as
-    the one the table was measured on (see :func:`calibrate`).
+    the one the table was measured on (see :data:`CALIBRATION_SECONDS`).
 
     Between the measured lengths the time is interpolated on a log-log scale; below them it
     falls with the cube of the length, above them it grows as between the last two.
@@ -327,23 +332,8 @@ def estimate_seconds(length: int, *, is_rna: bool, speed: float = 1.0) -> float:
 
 
 CALIBRATION_SEQUENCE: Final = "".join(random.Random(200).choices("ACGU", k=200))
-# Seconds the calibration fold took where the table was measured (best of two, as
-# calibrate() measures).
+# Seconds this fold took, as RNA under standard conditions, where the table was measured.
 CALIBRATION_SECONDS: Final = 0.08
-
-
-def calibrate() -> float:
-    """How many times as long a fold takes here as where the table was measured.
-
-    Folds a fixed RNA of 200 bases twice, with its partition function (about 0.16 s), and
-    keeps the faster run.
-    """
-    best = math.inf
-    for _ in range(2):
-        start = time.perf_counter()
-        fold(CALIBRATION_SEQUENCE, is_rna=True)
-        best = min(best, time.perf_counter() - start)
-    return best / CALIBRATION_SECONDS
 
 
 # --- Worker -----------------------------------------------------------------------------

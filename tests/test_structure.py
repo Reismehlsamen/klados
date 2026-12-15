@@ -22,7 +22,6 @@ from core.analysis.structure import (
     STANDARD_SODIUM_MM,
     Fold,
     StructureError,
-    calibrate,
     estimate_seconds,
     fold,
     main,
@@ -209,10 +208,6 @@ def test_estimate_scales_with_the_speed_of_the_computer() -> None:
     assert estimate_seconds(450, is_rna=True, speed=2.0) == pytest.approx(
         2 * estimate_seconds(450, is_rna=True)
     )
-
-
-def test_calibration_gives_a_positive_factor() -> None:
-    assert 0 < calibrate() < 100
 
 
 # --- How sure the structure is -------------------------------------------------------------

@@ -143,6 +143,29 @@ C^AATTG, KpnI GGTAC^C, SmaI CCC^GGG); the test comments show how each one is put
 The expected values do not come from pydna or from any commercial program. pydna (BSD) could serve as
 a second route later (`pydna.assembly2`), as a development dependency only.
 
+## Silent mutagenesis
+
+`tests/test_cloning_silent.py` checks `silent_changes` in `core/cloning/mutagenesis.py`. The
+expectations come from the standard genetic code (Glu GAA/GAG, Phe TTT/TTC, Lys AAA/AAG, Gly GGN,
+Pro CCN, Trp TGG and Met ATG with no second codon) and the REBASE sites EcoRI GAATTC, BamHI GGATCC,
+MscI TGGCCA, NdeI CATATG, worked out by hand. Every solution is checked again on an independent
+route: the changed record is built with `core.model.replace_bases`, translated with
+`translate_feature` and searched with `find_cut_sites`, not with the site counting inside the module
+under test.
+
+| Reference | What it checks |
+| --- | --- |
+| `ATGAAAGAGTTTAAAGGGTAA` (M K E F K G *): GAG TTT becomes GAA TTC, which reads GAATTC; two bases change and the shortest differing stretch is `GTTT` -> `ATTC` | a site put in, the trimmed change, the translation |
+| The same gene as its reverse complement, as `complement(1..21)` | a CDS on the bottom strand |
+| The same gene with a leading base and `/codon_start=2` | the codon offset of a CDS |
+| `AAA GGG` (Lys Gly) with EcoRI: no synonym of either begins GAA, and the flanking bases do not help | a goal the code cannot reach is a message, not an approximation |
+| `ATGGAATTCAAAGAATTCGGGTAA` (M E F K E F G *) with two EcoRI sites: each one breaks in its first codon (GAA -> GAG) or its second (TTC -> TTT), so there are four ways of two base changes; over the first site alone there are two ways of one | every site of the stretch, and only those |
+| `TGGCCA` (Trp Pro) with MscI: three ways out over both codons, none over the tryptophan alone, where the site reaches out of the stretch | a site that hangs out of the changeable codons |
+| `CATATG` over a start codon with NdeI | the first codon of a CDS is left alone |
+| A stretch in no CDS, one that starts in front of its CDS, one in two CDS | the reading frame is never guessed |
+| pBR322 (J01749.1): the single BamHI site (GGATCC at 375..380) lies inside *tet* (86..1276); one base is enough to remove it, and the Tet protein is unchanged | the real-world case, and that the primers of the change rebuild the molecule |
+| Two EcoRI sites in one gene, 60 and 63 bases apart, padded so primers have room: either site breaks in its first codon (GAA -> GAG) or its second (TTC -> TTT), so the ways out span 64 to 70 bases | a change wider than a pair of primers can carry is dropped, and a stretch with none left is refused |
+
 ## Ladders
 
 The size ladders (`core/analysis/data/ladders.json`) are written by
@@ -264,9 +287,57 @@ about 0.15 pmol).
 | Insert whose one end fits: only a linear molecule; nothing fits: no product and the ends named; three-fragment ligation | linear product, errors |
 | 50 ng of 5000 bp and of 500 bp; 4 kb vector 50 ng with 1 kb insert at 3:1 is 37.5 ng | amounts |
 
+`tests/test_cloning_ends.py` checks `Part.blunted`, `Part.tailed` and `construct.mismatch` (the treatment of
+ends before a ligation) by hand-written sequences; `tests/test_gui_ligation.py` runs the dialog on them, with
+the same NEB amounts.
+
+| Reference | What it checks |
+| --- | --- |
+| EcoRI end filled in on both sides ligates to `GAATTAATTC` (`CCCGAATTCAAAA` gives a 17 bp ring) | fill-in of a 5' overhang keeps the span and the phosphate |
+| HindIII ends filled in ligate to `AAGCTAGCTT`, which contains NheI `GCTAGC` | the known fill-in hybrid site |
+| Trimming a 3' or 5' overhang removes exactly its bases; features on them are clipped or gone | trimming |
+| A blunt end cannot be filled in or trimmed; only a 5' overhang can be filled in | refused treatments |
+| Blunt/overhang, 5'/3', 2 against 4 bases, `AGCT` against `AATT`: each has its own reason code | why two ends do not fit |
+| A-tailing `GGATCC` gives the span `TGGATCCA`, an A protruding at both 3' ends; a T-tailed vector takes an A-tailed insert but not itself | the one-base 3' tail of TA cloning |
+| Only a blunt end takes a tail, and only one unambiguous base | refused tails |
+| 4000 bp vector 50 ng, 1000 bp insert at 3:1: 37.5 ng, 0.0192 and 0.0577 pmol; at 1:1 12.5 ng | amounts shown in the dialog |
+
 ## alphafold_gfp_summary.json
 
 The answer of AlphaFold DB (EMBL-EBI, CC BY 4.0) on 2026-12-09 to
 `https://alphafold.ebi.ac.uk/api/sequence/summary?id=f4ab4243622ddcc76e0b9b6d249b172a&type=md5`,
 cut down to the fields `core/io/alphafold_db.py` reads. The checksum is the one AlphaFold DB gives for GFP
 (UniProt P42212); two UniProt entries have this sequence.
+
+## pDONRamp_GQ231553.1.gb
+
+Unchanged NCBI GenBank record (no restrictions by NCBI), fetched with E-utilities on 2026-12-15. A donor
+vector for Gateway BP, 5,406 bp, circular, submitted 2009 by J. Song. Its submitter annotated
+`misc_recomb 374..605` as `attP1`, `misc_recomb complement(2558..2789)` as `attP2`, and the genes `ccdB`,
+`cmR` and `ampR`; the two sites lie in opposite directions around `ccdB`, as every Gateway vector has them.
+It is the only `attP` source this project uses: `core/cloning/gateway.py` holds no `attP`, `attL` or `attR`
+sequence at all; the module docstring says why.
+
+## Gateway (`tests/test_cloning_gateway.py`)
+
+`attB1` and `attB2` are the 25 bases Hartley et al. 2000 (Genome Res 10:1788, doi:10.1101/gr.143000,
+PMC310948) print in their methods. `attP1` and `attP2` are cut out of the file above by the positions its
+submitter annotated. `attL` and `attR` are then worked out **by hand** from those four, with the rule that
+the reaction swaps inside the seven-base overlap: `attL = attP-left + overlap + attB-right` and
+`attR = attB-left + overlap + attP-right`. The overlap sits eight bases into `attB` and 82 bases into
+`attP`, so the arithmetic gives 99 and 158 bases.
+
+| Reference | What it checks |
+| --- | --- |
+| `attL` 99 bases, `attR` 158, and 99 + 158 == 25 + 232 | the reaction loses and gains no base |
+| `attL1` ends with `GTACAAAAAAGCAGGCT` (the end of `attB1`), `attL2` with `GTACAAGAAAGCTGGGT`, and `attL1` begins `AAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAAC` | the crossover is in the overlap, as the research notes predicted |
+| `GTACAAA` stands three times in pDONRamp but only one site is found | the 15-base core, against the mirror of a site in its own reverse complement |
+| `attB`, `attP`, `attL`, `attR` of the same number are told apart | the kind follows from the flanks alone |
+| The BP products against `donor[2700:] + donor[:462] + insert[19:159]` and the three pieces of the insert around `donor[462:2700]`, cut out with plain slicing | both molecules, base for base |
+| BP of a circular `attB` plasmid, then LR of its two products, gives back the plasmid and the donor | the round trip; the expectation is the input, not a second run of the same calculation |
+| `ccdB` lands in the byproduct, the gene in the clone, and the halves of `attP1` are partial (`<`/`>`) | features carried over |
+| Two donors, an LR on the molecules of a BP, one site only, two sites the same way round, one site twice | every reason a reaction fails, each with its own code |
+| The primer tails are `GGGGACAAGTTTGTACAAAAAAGCAGGCT` and `GGGGACCACTTTGTACAAGAAAGCTGGGT`, and their product carries `attB1` and `attB2` | the four G and the sites, as Hartley prints them |
+| Either molecule reverse-complemented gives the very same clone | which strand a file was written on is no part of the reaction |
+| Two molecules named alike that annotate their site alike keep two partial features | a crossover makes a new site, it never joins the old annotation again |
+| `attB2` left and reading leftwards, `attB1` right and reading rightwards | the primers swapped: nothing lies between the crossovers |

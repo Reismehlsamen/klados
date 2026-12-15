@@ -11,7 +11,7 @@ import pytest
 from PySide6.QtCore import QEvent, QPointF, QSizeF, Qt
 from PySide6.QtGui import QColor, QFont, QGuiApplication, QImage, QMouseEvent
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox
+from PySide6.QtWidgets import QApplication, QFileDialog, QInputDialog, QMessageBox
 
 from core.analysis import find_cut_sites, rebase_enzymes
 from core.io import read_file
@@ -51,6 +51,7 @@ from gui.map_editor_edits import (
     purpose_canvas,
 )
 from gui.map_editor_files import (
+    STYLE_SUFFIX,
     EditsFile,
     MapStyle,
     MapStyles,
@@ -61,6 +62,7 @@ from gui.map_editor_files import (
 from gui.map_editor_source import MapSource
 from gui.map_editor_text import SYMBOLS, RunEdit
 from gui.map_view import MapMode, export_map
+from gui.settings import map_style, save_map_style
 from gui.tabs.map_editor import MapEditorTab
 
 REFERENCE = Path(__file__).parent / "reference"
@@ -631,9 +633,13 @@ def test_a_style_reaches_what_was_edited_and_keeps_the_rest(session):
     session.set_style("Fill", fill="#123456", italic=True)
     session.set_text(group, plain_runs("AmpR"))
     session.change(session.edits.with_style("role:feature", text_size=20), "Size")
-    grayscale, poster = built_in_styles()
-    session.apply_style(grayscale)
-    session.apply_style(poster)
+    session.set_max_cuts(2)
+    styles = {style.name: style for style in built_in_styles()}
+    session.apply_style(styles["Grayscale"])
+    # A style only for the looks leaves the enzymes shown alone.
+    assert session.edits.max_cuts == 2
+    session.apply_style(styles["Poster"])
+    assert session.purpose() is Purpose.POSTER and session.edits.max_cuts == 1
     edits = session.edits
     # The style's fill wins over the single feature's; nothing else of it is lost.
     assert edits.style(f"group:{group}") == Style(italic=True)
@@ -877,7 +883,122 @@ def test_a_damaged_file_of_styles_is_not_overwritten(qapp, tmp_path):
     assert styles.own() == [] and styles.problem()
     with pytest.raises(EditsError):
         styles.save(MapStyle("Thesis", NO_EDITS))
+    shared = share(tmp_path, "Talk", NO_EDITS)
+    with pytest.raises(EditsError):
+        styles.import_file(shared)
     assert path.read_text(encoding="utf-8") == "{damaged"
+
+
+def share(folder: Path, name: str, edits: MapEdits) -> Path:
+    """A file with one style, as a colleague would send it."""
+    theirs = MapStyles(folder / f"{name} theirs.json")
+    theirs.save(MapStyle(name, edits))
+    path = folder / f"{name}{STYLE_SUFFIX}"
+    theirs.export(name, path)
+    return path
+
+
+def test_a_style_is_shared_and_imported(qapp, tmp_path):
+    edits = MapEdits(styles={"class:coding": Style(fill="#0c447c")}, max_cuts=1)
+    shared = share(tmp_path, "Thesis", edits)
+    path = tmp_path / "Map Styles.json"
+    styles = MapStyles(path)
+    assert styles.import_file(shared) == (["Thesis"], [])
+    assert styles.get("Thesis").edits == edits and MapStyles(path).is_own("Thesis")
+    # The same again is already there, and nothing is written.
+    before = path.read_text(encoding="utf-8")
+    assert styles.import_file(shared) == ([], ["Thesis"])
+    assert path.read_text(encoding="utf-8") == before
+    # Another look under a name that is taken comes in with a number, never replacing.
+    other = share(tmp_path / "other", "thesis", MapEdits(max_cuts=2))
+    assert styles.import_file(other) == (["thesis (2)"], [])
+    assert styles.get("Thesis").edits.max_cuts == 1
+    # Imported once more, that copy is found under its number.
+    assert styles.import_file(other) == ([], ["thesis (2)"])
+
+
+def test_a_style_keeps_the_font_chosen_unless_it_has_one(qapp):
+    canvas = purpose_canvas(Purpose.TWO_COLUMNS, circular=True, font_family="Arial")
+    for style in built_in_styles():
+        edits = style.applied_to(MapEdits(canvas=canvas), circular=True)
+        assert edits.canvas.font_family == "Arial", style.name
+    own = MapStyle("Mine", MapEdits(canvas=dataclasses.replace(canvas, font_family="Georgia")))
+    assert own.applied_to(MapEdits(canvas=canvas), circular=True).canvas.font_family == "Georgia"
+
+
+def test_an_own_style_with_the_name_of_a_built_in_one_gets_a_number(qapp, tmp_path):
+    path = tmp_path / "Map Styles.json"
+    # "Slide (2)" is one of the user's own already: the next free number is 3.
+    entries = [
+        {"name": "Slide", "edits": {"max_cuts": 1}},
+        {"name": "Slide (2)", "edits": {"max_cuts": 3}},
+    ]
+    data = {"format": "klados-map-styles", "version": 1, "styles": entries}
+    path.write_text(json.dumps(data), encoding="utf-8")
+    save_map_style("Slide")
+    try:
+        # Written back at once: read again, nothing moves.
+        for _ in range(2):
+            styles = MapStyles(path)
+            own = [(style.name, style.edits.max_cuts) for style in styles.own()]
+            assert own == [("Slide (2)", 3), ("Slide (3)", 1)]
+            assert map_style() == "Slide (3)"
+        assert "Slide (3)" in path.read_text(encoding="utf-8")
+    finally:
+        save_map_style("")
+
+
+def test_styles_changed_outside_are_read_again(qapp, tmp_path):
+    path = tmp_path / "Map Styles.json"
+    path.write_text("{damaged", encoding="utf-8")
+    styles = MapStyles(path)
+    assert styles.problem()
+    path.unlink()
+    styles.reload()
+    styles.save(MapStyle("Thesis", NO_EDITS))
+    assert MapStyles(path).is_own("Thesis")
+
+
+def test_imported_names_are_tidy_and_never_those_of_built_in_styles(qapp, tmp_path):
+    path = tmp_path / f"several{STYLE_SUFFIX}"
+    data = edits_to_data(MapEdits(max_cuts=3))
+    names = ["Poster", "  two\nlines ", "", "x" * 200]
+    styles = [{"name": name, "edits": data} for name in names]
+    content = {"format": "klados-map-styles", "version": 1, "styles": styles}
+    path.write_text(json.dumps(content), encoding="utf-8")
+    added, present = MapStyles(tmp_path / "Map Styles.json").import_file(path)
+    assert added == ["Poster (2)", "two lines", "Imported style", "x" * 80] and not present
+
+
+def test_only_files_of_styles_are_imported(qapp, tmp_path):
+    edits_file = tmp_path / "map.kladosmap"
+    write_edits(edits_file, EditsFile(NO_EDITS, "pUC19", 2686, True))
+    newer = tmp_path / f"newer{STYLE_SUFFIX}"
+    content = {"format": "klados-map-styles", "version": 99, "styles": []}
+    newer.write_text(json.dumps(content), encoding="utf-8")
+    styles = MapStyles(tmp_path / "Map Styles.json")
+    for path in (edits_file, newer):
+        with pytest.raises(EditsError):
+            styles.import_file(path)
+    assert not (tmp_path / "Map Styles.json").exists()
+
+
+def test_a_renamed_style_stays_the_one_for_new_maps(qapp, tmp_path):
+    styles = MapStyles(tmp_path / "Map Styles.json")
+    styles.save(MapStyle("Thesis", NO_EDITS))
+    styles.save(MapStyle("Talk", NO_EDITS))
+    save_map_style("Thesis")
+    try:
+        assert styles.rename("Thesis", " Lab ") == "Lab" and map_style() == "Lab"
+        for taken in ("talk", "Poster", " "):
+            with pytest.raises(EditsError):
+                styles.rename("Lab", taken)
+        with pytest.raises(EditsError):
+            styles.rename("Grayscale", "Mine")
+        styles.delete("Lab")
+        assert map_style() == ""
+    finally:
+        save_map_style("")
 
 
 @pytest.mark.parametrize("style", range(len(built_in_styles())))
@@ -1230,17 +1351,24 @@ def test_a_line_of_text_keeps_its_runs(qapp):
     assert field.runs() == runs
 
 
+def choose(combo, data) -> None:
+    """Pick an entry of a combo box as a user does."""
+    combo.setCurrentIndex(combo.findData(data))
+    combo.activated.emit(combo.currentIndex())
+
+
 def test_the_panel_of_the_picture(editor):
     session, panel = editor.session, editor.inspector
-    panel.purpose_button(Purpose.SLIDE).click()
+    choose(panel.purpose_combo, Purpose.SLIDE)
     assert session.purpose() is Purpose.SLIDE
     assert session.edits.canvas.background == TRANSPARENT
     panel.paper_width_spin.setValue(200.0)
     assert session.canvas().width == pytest.approx(200 / 25.4 * 72)
     assert session.purpose() is None
+    assert panel.purpose_combo.currentText() == "Custom size"
     panel.role_box(MapRole.LEGEND).click()
     assert not session.is_shown(MapRole.LEGEND)
-    panel.purpose_button(Purpose.EXPORT).click()
+    choose(panel.purpose_combo, Purpose.EXPORT)
     assert session.edits.canvas == Canvas()
 
 
@@ -1503,9 +1631,73 @@ def test_a_style_is_saved_from_the_edits(editor, tmp_path):
     assert session.edits.style("class:coding").fill == "#0c447c"
 
 
+def test_every_editor_and_the_manage_tab_share_the_styles(loaded, editor):
+    # Each with a list of its own wrote back a stale list and lost the styles of others.
+    assert editor.styles is loaded.map_styles
+    assert any(e.action is loaded.map_styles_action for e in loaded.commands.entries())
+    loaded.map_styles_action.trigger()
+    assert loaded.task_tabs[-1].stack.currentWidget().windowTitle() == "Map Styles"
+
+
+def test_the_page_of_map_styles(loaded, qapp, tmp_path, monkeypatch):
+    loaded.map_styles.set_path(tmp_path / "Map Styles.json")
+    loaded.map_styles.save(MapStyle("Thesis", NO_EDITS))
+    page = loaded.show_manage("map_styles")
+    try:
+        assert page.current_name() == "Thesis" and page.export_button.isEnabled()
+        page.new_maps_box.click()
+        assert map_style() == "Thesis"
+        monkeypatch.setattr(QInputDialog, "getText", lambda *a, **k: ("Lab", True))
+        page._rename()
+        assert map_style() == "Lab" and page.new_maps_box.isChecked()
+        page.select_data("Poster")
+        assert not page.delete_button.isEnabled() and not page.new_maps_box.isChecked()
+        shared = share(tmp_path, "Talk", MapEdits(max_cuts=2))
+        monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *a, **k: (str(shared), ""))
+        page._import()
+        assert page.current_name() == "Talk" and "Talk" in page.message.text()
+        monkeypatch.setattr(
+            QFileDialog, "getSaveFileName", lambda *a, **k: (str(tmp_path / "out"), "")
+        )
+        page._export()
+        assert MapStyles(tmp_path / "again.json").import_file(tmp_path / "out.kladosstyle")
+    finally:
+        save_map_style("")
+
+
+def test_styles_are_imported_in_the_editor(editor, tmp_path, monkeypatch):
+    editor.styles.set_path(tmp_path / "Map Styles.json")
+    shared = share(tmp_path, "Talk", NO_EDITS)
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *a, **k: (str(shared), ""))
+    editor._import_styles()
+    assert editor.styles.is_own("Talk") and "Talk" in editor.hint_label.text()
+    editor._fill_style_menu()
+    texts = [action.text() for action in editor.style_menu.actions()]
+    assert "Talk" in texts and "Manage Styles..." in texts
+
+
+def test_lines_of_a_feature_fold_away(editor):
+    session, panel = editor.session, editor.inspector
+    panel.lines_button.setChecked(False)
+    session.select([coding(session)[0]])
+    assert not panel.lines_button.isHidden() and panel.lines_box.isHidden()
+    panel.lines_button.setChecked(True)
+    assert not panel.lines_box.isHidden()
+    panel.lines_button.setChecked(False)
+    # The line of the backbone is the thing itself.
+    session.select(["backbone"])
+    assert panel.lines_button.isHidden() and not panel.lines_box.isHidden()
+    cuts = [s.group for s in session.source.subjects(MapRole.ENZYME)]
+    session.select(cuts[:2])
+    assert not panel.align_button.isHidden() and not panel.distribute_action.isEnabled()
+    session.select(cuts[:3])
+    assert panel.distribute_action.isEnabled()
+
+
 def test_everything_in_the_panel_fits_its_width(editor, qapp):
     session, panel = editor.session, editor.inspector
     panel.details_button.setChecked(True)
+    panel.lines_button.setChecked(True)
     cuts = tuple(s.group for s in session.source.subjects(MapRole.ENZYME))
     for group in [(), (coding(session)[0],), ("title",), ("backbone",), cuts[:1], cuts]:
         session.select(group)

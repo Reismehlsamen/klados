@@ -48,7 +48,14 @@ def test_a_table_that_does_not_apply_loses_its_tab(qapp) -> None:
 
 
 def test_main_window_has_the_tool_tabs(window: MainWindow) -> None:
-    assert window.tool_panel.keys() == ["features", "enzymes", "primers", "orfs", "alignments"]
+    assert window.tool_panel.keys() == [
+        "features",
+        "enzymes",
+        "primers",
+        "orfs",
+        "alignments",
+        "history",
+    ]
 
 
 def test_primers_have_no_enzyme_tab(loaded: MainWindow) -> None:
@@ -74,12 +81,12 @@ def test_tool_tab_is_kept_per_file(window: MainWindow, reference_dir) -> None:
 def test_tool_legend_follows_the_tab(loaded: MainWindow) -> None:
     tools = loaded.tool_panel
     tools.set_current("orfs")
-    assert "ORFs of at least" in tools.legend_label.text()
-    assert tools.change_action is loaded.settings_action
+    assert tools.legend_label.isHidden()
     tools.set_current("primers")
     assert "Tm: SantaLucia" in tools.legend_label.text()
     tools.set_current("enzymes")
-    assert "Cut sites of" in tools.legend_label.text()
+    assert "methylation taken into account" in tools.legend_label.text()
+    assert tools.change_action is loaded.conditions_action
     tools.set_current("features")
     assert tools.legend_label.isHidden()
 

@@ -33,7 +33,8 @@ The rules:
   lines with a blank; Klados reads it from the text of the file instead.
 - ``Sequence-Hash`` is the start of the SHA-256 of the sequence (upper case). If it does
   not match, the sequence was changed by another program after Klados wrote the history;
-  the history is kept, and the reader says so.
+  the history is kept, and the reader says so and adds a step of its own operation
+  (``import-changed``), which comes back from the block like any other.
 - A block that cannot be read is not taken over in part; the reader says why.
 
 Only GenBank carries the block. ``core.io.writer`` warns when FASTA would lose a step.

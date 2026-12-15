@@ -2,11 +2,11 @@
 
     python installer/build.py                build dist/<name>/ and check that it starts
     python installer/build.py --installer    additionally build the Windows setup program
-    ... --with-viennarna                     secondary structures too, not to be handed on
 
-The application folder is built with PyInstaller. The setup program is built from
-``setup.iss`` with Inno Setup and therefore only on Windows; it installs per user,
-without administrator rights.
+The application folder is built with PyInstaller. In it lie two more programs, which Klados
+starts as separate processes: MAFFT (Windows only) and the fold program with ViennaRNA. The
+setup program is built from ``setup.iss`` with Inno Setup and therefore only on Windows; it
+installs per user, without administrator rights.
 
 Name and version are taken from ``gui/appinfo.py`` and ``core/__init__.py``, so they are
 defined in one place only.
@@ -19,13 +19,14 @@ import os
 import shutil
 import subprocess
 import sys
+from importlib import metadata
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from core import __version__  # noqa: E402
-from gui.appinfo import APP_NAME, EXECUTABLE_NAME  # noqa: E402
+from gui.appinfo import APP_NAME, EXECUTABLE_NAME, FOLD_PROGRAM  # noqa: E402
 
 INSTALLER_DIR = PROJECT_ROOT / "installer"
 DIST_DIR = PROJECT_ROOT / "dist"
@@ -46,16 +47,11 @@ def main() -> int:
     parser.add_argument(
         "--installer", action="store_true", help="also build the Windows setup program"
     )
-    parser.add_argument(
-        "--with-viennarna",
-        action="store_true",
-        help="bundle ViennaRNA (secondary structures); its licence is probably not compatible "
-        "with the GPL, so such a package is not for others",
-    )
     arguments = parser.parse_args()
 
     release_translations()
-    build_application(with_viennarna=arguments.with_viennarna)
+    build_application()
+    build_fold_program()
     for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
         shutil.copy(PROJECT_ROOT / name, APP_DIR)
     if sys.platform == "win32":
@@ -77,16 +73,8 @@ def release_translations() -> None:
         raise SystemExit(f"{QM_FILE} is missing: the German translation was not built")
 
 
-def build_application(*, with_viennarna: bool) -> None:
+def build_application() -> None:
     import PyInstaller.__main__
-
-    # Left out unless asked for, even where it is installed. With it come its compiled module
-    # and the libraries next to it, and its licence (COPYING) in the package metadata.
-    structure_options = (
-        ["--collect-binaries", "RNA", "--copy-metadata", "ViennaRNA"]
-        if with_viennarna
-        else ["--exclude-module", "RNA"]
-    )
 
     PyInstaller.__main__.run(
         [
@@ -97,6 +85,9 @@ def build_application(*, with_viennarna: bool) -> None:
             # suspicious of it than of an executable that unpacks itself on every start.
             "--onedir",
             "--windowed",
+            # The program file shows the Klados mark in Explorer and the taskbar.
+            "--icon",
+            str(PROJECT_ROOT / "installer" / "klados.ico"),
             "--noconfirm",
             "--clean",
             "--paths",
@@ -122,7 +113,9 @@ def build_application(*, with_viennarna: bool) -> None:
             # Biopython's matrix files, which no import leads to.
             "--collect-data",
             "Bio.Align.substitution_matrices",
-            *structure_options,
+            # ViennaRNA's licence does not fit the GPL: see build_fold_program().
+            "--exclude-module",
+            "RNA",
             "--distpath",
             str(DIST_DIR),
             "--workpath",
@@ -131,6 +124,38 @@ def build_application(*, with_viennarna: bool) -> None:
             str(BUILD_DIR),
         ]
     )
+
+
+def build_fold_program() -> None:
+    """Build the program that folds secondary structures, next to the application.
+
+    It is ``core/analysis/structure.py`` alone with ViennaRNA, whose licence does not fit the
+    GPL of primer3: neither program contains the other's library.
+    """
+    import PyInstaller.__main__
+
+    PyInstaller.__main__.run(
+        [
+            str(PROJECT_ROOT / "core" / "analysis" / "structure.py"),
+            "--name",
+            FOLD_PROGRAM,
+            "--onedir",
+            # Not --windowed: Klados starts it without a window anyway and reads its errors.
+            "--console",
+            "--noconfirm",
+            "--clean",
+            "--collect-binaries",
+            "RNA",
+            "--distpath",
+            str(APP_DIR),
+            "--workpath",
+            str(BUILD_DIR / "pyinstaller"),
+            "--specpath",
+            str(BUILD_DIR),
+        ]
+    )
+    licence = next(file for file in metadata.files("ViennaRNA") if file.name == "COPYING")
+    shutil.copyfile(licence.locate(), APP_DIR / FOLD_PROGRAM / "LICENSE-ViennaRNA.txt")
 
 
 def bundle_mafft() -> None:

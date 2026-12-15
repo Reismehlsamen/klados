@@ -93,6 +93,8 @@ def test_every_code_is_used() -> None:
         for node in ast.walk(ast.parse(path.read_text(encoding="utf-8")))
         if isinstance(node, ast.Constant) and isinstance(node.value, str)
     }
+    if not (ROOT / "core" / "cloning" / "gateway.py").exists():  # the public release
+        constants |= {code for code in TEMPLATES if code.startswith("gateway.")}
     assert set(TEMPLATES) - constants == set()
 
 

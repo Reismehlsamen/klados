@@ -17,17 +17,21 @@ Nothing here is legal advice.
 | pyopal (bundles Opal) | MIT | Protein search: local alignment of library proteins against the six translated reading frames |
 | scoring-matrices, archspec (through pyopal) | MIT; Apache-2.0 OR MIT | |
 
-## Not included: ViennaRNA
-
-Klados neither contains nor asks for [ViennaRNA](https://www.tbi.univie.ac.at/RNA/) (Lorenz et al. 2011,
-Algorithms Mol Biol 6:26): its licence allows redistribution only free of charge, which is probably not
-compatible with the GPL. `core/analysis/structure.py` uses it where somebody has installed it.
-
 ## Programs called as separate processes
 
 | Program | Licence | Use |
 | --- | --- | --- |
 | MAFFT 7.526 | Core: BSD. The Windows package also contains parts of MSYS (GPL). | Multiple alignment. Not linked. The Windows installer bundles the official package unchanged; see [installer/MAFFT-LICENSE.txt](installer/MAFFT-LICENSE.txt) for the licence text, the checksum and the places to get the sources (MAFFT and MSYS2). Katoh & Standley (2013) Mol Biol Evol 30:772-780. |
+| `klados-fold` with [ViennaRNA](https://www.tbi.univie.ac.at/RNA/) | ViennaRNA's own licence, in the setup as `klados-fold/LICENSE-ViennaRNA.txt` | Secondary structures. Lorenz et al. (2011) Algorithms Mol Biol 6:26; Institute for Theoretical Chemistry, University of Vienna. |
+
+**ViennaRNA may not be sold.** Its licence permits any use, commercial use included, but redistribution
+only without a fee (other than media costs) and with credit to its authors. This also holds for a setup
+program that contains `klados-fold`; without that folder Klados is under the GPL alone and works, except
+for secondary structures. Who wants to put ViennaRNA into a commercial product has to ask its authors.
+
+`klados-fold` consists of `core/analysis/structure.py`, ViennaRNA and the Python runtime, without the rest
+of Klados or Primer3. That file carries an additional permission under section 7 of the GPL for it. The
+source code of Klados does not contain ViennaRNA and does not install it (only the extra `build` does).
 
 ## Fonts (bundled in `gui/fonts/`)
 
@@ -43,14 +47,16 @@ then contains its bootloader and the Python runtime (PSF License). Inno Setup bu
 
 ## Data shipped with Klados
 
-Whether these files may be redistributed with a public release is **not yet confirmed** for the first
-three rows. The build scripts in `tools/` can create all of them again from the public sources.
+The GPL covers Klados's own code. It gives no rights in the data of others listed here. The owners of the
+first three rows have **not confirmed** that their data may be passed on. **Ask them before you use these
+data commercially or pass them on**: REBASE (rebase.neb.com), New England Biolabs, Promega. The data files
+can be created again from the public sources with the scripts in `tools/`.
 
 | File | Source | Note |
 | --- | --- | --- |
-| `core/analysis/data/enzymes.json`, `methylation.json` | REBASE (Roberts et al., Nucleic Acids Res. 2023, doi:10.1093/nar/gkac975), Dam/Dcm sensitivity gaps filled from the literature | REBASE carries a copyright notice and names no licence for redistribution of derived files. To be clarified with REBASE. |
-| `core/analysis/data/ladders.json` | Digest markers computed from NCBI GenBank records; band sizes and masses of the New England Biolabs DNA ladders from the public product pages of NEB | Facts about laboratory products, not software content. Product names are trademarks of NEB and are used descriptively. To be clarified. |
-| Polymerase profiles (buffers and annealing rules) | Public product protocols of Promega (GoTaq, Pfu) and New England Biolabs (Q5) | As above; product names are trademarks of their owners. To be clarified. |
+| `core/analysis/data/enzymes.json`, `methylation.json` | REBASE (Roberts et al., Nucleic Acids Res. 2023, doi:10.1093/nar/gkac975), Dam/Dcm sensitivity gaps filled from the literature | REBASE carries a copyright notice and names no licence for redistribution of derived files. |
+| `core/analysis/data/ladders.json` | Digest markers computed from NCBI GenBank records; band sizes and masses of the New England Biolabs DNA ladders from the public product pages of NEB | Facts about laboratory products, not software content. Product names are trademarks of NEB and are used descriptively. |
+| Polymerase profiles (buffers and annealing rules) | Public product protocols of Promega (GoTaq, Pfu) and New England Biolabs (Q5) | As above; product names are trademarks of their owners. |
 | `core/annotation/data/standard.json` | Cut from public NCBI GenBank records at the places their submitters annotated; each entry names its accession number | NCBI places no restrictions on the use of GenBank data; submitters may claim rights of their own. |
 | `core/annotation/data/proteins.json` | Protein sequences of 11 entries of UniProtKB/Swiss-Prot (The UniProt Consortium); each entry names its accession and version | CC BY 4.0: credit UniProt when the data is shipped (info window). Built by `tools/build_protein_library.py`. |
 | `tests/reference/alphafold_gfp_summary.json` | Answer of the AlphaFold Protein Structure Database (EMBL-EBI, Google DeepMind; Varadi et al., Nucleic Acids Res. 2024, doi:10.1093/nar/gkad1011) | CC BY 4.0 |

@@ -250,6 +250,33 @@ def _heading(text: str = "") -> QLabel:
     return label
 
 
+def _expander(text: str) -> QToolButton:
+    """A switch that folds the part under it away."""
+    button = QToolButton()
+    button.setText(text)
+    button.setAutoRaise(True)
+    button.setCheckable(True)
+    button.setArrowType(Qt.ArrowType.RightArrow)
+    button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+    button.toggled.connect(
+        lambda shown: button.setArrowType(
+            Qt.ArrowType.DownArrow if shown else Qt.ArrowType.RightArrow
+        )
+    )
+    return button
+
+
+def _folded(*widgets: QWidget) -> QWidget:
+    """The part under an expander, set in a little."""
+    box = QWidget()
+    layout = QVBoxLayout(box)
+    layout.setContentsMargins(12, 0, 0, 0)
+    layout.setSpacing(4)
+    for widget in widgets:
+        layout.addWidget(widget)
+    return box
+
+
 class _Line(QWidget):
     """A quiet line between two parts of the panel."""
 
@@ -273,6 +300,7 @@ class Inspector(QScrollArea):
         self._session: MapEditSession | None = None
         self._loading = False
         self._text_group = ""
+        self._fold_lines = False
         self.setWidgetResizable(True)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.pages = QStackedWidget()
@@ -445,15 +473,18 @@ class Inspector(QScrollArea):
             lambda _index: self._style(_tr("Line"), dash=self.dash_combo.currentData())
         )
         self.line_row = _Row(_tr("Outline"), self.line_button, self.width_spin)
-        layout.addWidget(self.line_row)
         self.dash_row = _Row("", self.dash_combo)
-        layout.addWidget(self.dash_row)
         self.leader_button = ColorButton(self.recent, _tr("Automatic"))
         self.leader_button.picked.connect(
             lambda name: self._style(_tr("Leader color"), leader=name or None)
         )
         self.leader_row = _Row(_tr("Line to label"), self.leader_button)
-        layout.addWidget(self.leader_row)
+        # Outline and leader of a feature are seldom changed; of a line they are the thing.
+        self.lines_button = _expander(_tr("Lines"))
+        self.lines_button.toggled.connect(lambda _shown: self._place_lines())
+        self.lines_box = _folded(self.line_row, self.dash_row, self.leader_row)
+        layout.addWidget(self.lines_button)
+        layout.addWidget(self.lines_box)
 
         self.head_box = self._note_box(_tr("Arrow head"), "head")
         self.ellipse_box = self._note_box(_tr("Round"), "ellipse")
@@ -461,25 +492,21 @@ class Inspector(QScrollArea):
         for box in (self.head_box, self.ellipse_box, self.behind_box):
             layout.addWidget(box)
 
-        self.align_row = QWidget()
-        align = QGridLayout(self.align_row)
-        align.setContentsMargins(0, 0, 0, 0)
-        align.setSpacing(4)
-        for position, (text, how) in enumerate(
-            (
-                (_tr("Align Left"), Align.LEFT),
-                (_tr("Align Center"), Align.CENTER),
-                (_tr("Align Right"), Align.RIGHT),
-                (_tr("Same Height"), Align.MIDDLE),
-            )
+        self.align_button = QPushButton(_tr("Align"))
+        align = QMenu(self.align_button)
+        for text, how in (
+            (_tr("Align Left"), Align.LEFT),
+            (_tr("Align Center"), Align.CENTER),
+            (_tr("Align Right"), Align.RIGHT),
+            (_tr("Same Height"), Align.MIDDLE),
         ):
-            button = QPushButton(text)
-            button.clicked.connect(lambda _checked, how=how: self._session.align(how))
-            align.addWidget(button, position // 2, position % 2)
-        self.distribute_button = QPushButton(_tr("Distribute"))
-        self.distribute_button.clicked.connect(lambda: self._session.distribute())
-        align.addWidget(self.distribute_button, 2, 0)
-        layout.addWidget(self.align_row)
+            align.addAction(text, lambda how=how: self._session.align(how))
+        align.addSeparator()
+        self.distribute_action = align.addAction(
+            _tr("Distribute"), lambda: self._session.distribute()
+        )
+        self.align_button.setMenu(align)
+        layout.addWidget(self.align_button, alignment=Qt.AlignmentFlag.AlignLeft)
         layout.addWidget(_Line())
 
         buttons = QHBoxLayout()
@@ -546,66 +573,14 @@ class Inspector(QScrollArea):
         layout.setContentsMargins(14, 10, 14, 10)
         layout.setSpacing(6)
 
-        layout.addWidget(_heading(_tr("Made for")))
-        self._purpose_buttons: dict[Purpose, QRadioButton] = {}
-        self.purpose_group = QButtonGroup(page)
+        self.purpose_combo = QComboBox()
         for purpose in Purpose:
-            button = QRadioButton(purpose_label(purpose))
-            button.clicked.connect(
-                lambda _checked, purpose=purpose: self._session.set_purpose(purpose)
-            )
-            self.purpose_group.addButton(button)
-            self._purpose_buttons[purpose] = button
-            layout.addWidget(button)
-
-        self.details_button = QToolButton()
-        self.details_button.setText(_tr("Size, font and resolution"))
-        self.details_button.setAutoRaise(True)
-        self.details_button.setCheckable(True)
-        self.details_button.setArrowType(Qt.ArrowType.RightArrow)
-        self.details_button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
-        layout.addWidget(self.details_button)
-        self.details = QWidget()
-        details = QVBoxLayout(self.details)
-        details.setContentsMargins(12, 0, 0, 0)
-        details.setSpacing(4)
-        self.paper_width_spin = self._length_spin("width")
-        self.paper_height_spin = self._length_spin("height")
-        details.addWidget(_Row(_tr("Width"), self.paper_width_spin))
-        details.addWidget(_Row(_tr("Height"), self.paper_height_spin))
-        self.font_combo = QFontComboBox()
-        self.font_combo.setMinimumContentsLength(10)
-        self.font_combo.setSizeAdjustPolicy(
-            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
-        )
-        self.font_combo.activated.connect(
-            lambda _index: self._canvas(font_family=self.font_combo.currentFont().family())
-        )
-        details.addWidget(_Row(_tr("Font"), self.font_combo))
-        self.font_size_spin = QDoubleSpinBox()
-        self.font_size_spin.setRange(MIN_POINTS, MAX_POINTS)
-        self.font_size_spin.setDecimals(1)
-        self.font_size_spin.setSingleStep(0.5)
-        self.font_size_spin.setSuffix(_tr(" pt"))
-        self.font_size_spin.setKeyboardTracking(False)
-        self.font_size_spin.valueChanged.connect(
-            lambda value: self._canvas(merge="font", font_size=value)
-        )
-        details.addWidget(_Row(_tr("Text size"), self.font_size_spin))
-        self.resolution_combo = QComboBox()
-        for dpi in _RESOLUTIONS:
-            self.resolution_combo.addItem(_tr("{0} dpi").format(dpi), dpi)
-        self.resolution_combo.activated.connect(
-            lambda _index: self._canvas(dpi=self.resolution_combo.currentData())
-        )
-        details.addWidget(_Row(_tr("PNG"), self.resolution_combo))
-        self.pixels_label = secondary(QLabel())
-        self.pixels_label.setWordWrap(True)
-        details.addWidget(self.pixels_label)
-        self.details.hide()
-        self.details_button.toggled.connect(self._show_details)
-        layout.addWidget(self.details)
-
+            self.purpose_combo.addItem(purpose_label(purpose), purpose)
+        # Named, never chosen: a size of one's own comes from the fields further down.
+        self.purpose_combo.addItem(_tr("Custom size"), None)
+        self.purpose_combo.model().item(len(Purpose)).setEnabled(False)
+        self.purpose_combo.activated.connect(self._on_purpose)
+        layout.addWidget(_Row(_tr("Made for"), self.purpose_combo))
         self.background_combo = QComboBox()
         self.background_combo.addItem(_tr("White"), WHITE)
         self.background_combo.addItem(_tr("Transparent"), TRANSPARENT)
@@ -632,12 +607,6 @@ class Inspector(QScrollArea):
         )
         self.cuts_row = _Row(_tr("Enzymes"), self.cuts_combo)
         layout.addWidget(self.cuts_row)
-        self.tidy_box = QCheckBox(_tr("Rearrange when something is hidden"))
-        self.tidy_box.setToolTip(
-            _tr("What is shown takes the room of what is hidden. Labels you moved stay put.")
-        )
-        self.tidy_box.clicked.connect(lambda checked: self._session.set_tidy(checked))
-        layout.addWidget(self.tidy_box)
         self.hidden_button = QToolButton()
         self.hidden_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         self.hidden_menu = QMenu(self.hidden_button)
@@ -650,8 +619,62 @@ class Inspector(QScrollArea):
         self.missing_label = secondary(QLabel())
         self.missing_label.setWordWrap(True)
         layout.addWidget(self.missing_label)
+        layout.addWidget(_Line())
+
+        # What is seldom changed comes last, folded away.
+        self.details_button = _expander(_tr("Size, font and layout"))
+        self.paper_width_spin = self._length_spin("width")
+        self.paper_height_spin = self._length_spin("height")
+        self.font_combo = QFontComboBox()
+        self.font_combo.setMinimumContentsLength(10)
+        self.font_combo.setSizeAdjustPolicy(
+            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
+        )
+        self.font_combo.activated.connect(
+            lambda _index: self._canvas(font_family=self.font_combo.currentFont().family())
+        )
+        self.font_size_spin = QDoubleSpinBox()
+        self.font_size_spin.setRange(MIN_POINTS, MAX_POINTS)
+        self.font_size_spin.setDecimals(1)
+        self.font_size_spin.setSingleStep(0.5)
+        self.font_size_spin.setSuffix(_tr(" pt"))
+        self.font_size_spin.setKeyboardTracking(False)
+        self.font_size_spin.valueChanged.connect(
+            lambda value: self._canvas(merge="font", font_size=value)
+        )
+        self.resolution_combo = QComboBox()
+        for dpi in _RESOLUTIONS:
+            self.resolution_combo.addItem(_tr("{0} dpi").format(dpi), dpi)
+        self.resolution_combo.activated.connect(
+            lambda _index: self._canvas(dpi=self.resolution_combo.currentData())
+        )
+        self.pixels_label = secondary(QLabel())
+        self.pixels_label.setWordWrap(True)
+        self.tidy_box = QCheckBox(_tr("Rearrange when something is hidden"))
+        self.tidy_box.setToolTip(
+            _tr("What is shown takes the room of what is hidden. Labels you moved stay put.")
+        )
+        self.tidy_box.clicked.connect(lambda checked: self._session.set_tidy(checked))
+        self.details = _folded(
+            _Row(_tr("Width"), self.paper_width_spin),
+            _Row(_tr("Height"), self.paper_height_spin),
+            _Row(_tr("Font"), self.font_combo),
+            _Row(_tr("Text size"), self.font_size_spin),
+            _Row(_tr("PNG"), self.resolution_combo),
+            self.pixels_label,
+            self.tidy_box,
+        )
+        self.details.hide()
+        self.details_button.toggled.connect(self.details.setVisible)
+        layout.addWidget(self.details_button)
+        layout.addWidget(self.details)
         layout.addStretch(1)
         return page
+
+    def _on_purpose(self, _index: int) -> None:
+        purpose = self.purpose_combo.currentData()
+        if purpose is not None and self._session is not None:
+            self._session.set_purpose(purpose)
 
     def _length_spin(self, name: str) -> QDoubleSpinBox:
         spin = QDoubleSpinBox()
@@ -670,12 +693,6 @@ class Inspector(QScrollArea):
         lengths = {"width": canvas.width, "height": canvas.height}
         lengths[name] = value * POINTS_PER_MM
         self._session.set_canvas(merge=name, **lengths)
-
-    def _show_details(self, shown: bool) -> None:
-        self.details.setVisible(shown)
-        self.details_button.setArrowType(
-            Qt.ArrowType.DownArrow if shown else Qt.ArrowType.RightArrow
-        )
 
     # ------------------------------------------------------------------ showing
 
@@ -770,6 +787,8 @@ class Inspector(QScrollArea):
         self.dash_combo.setCurrentIndex(index)
         self.leader_row.setVisible("leader" in look.has)
         self.leader_button.set_color(look.leader, mixed="leader" in look.mixed)
+        self._fold_lines = main == "fill" and not notes
+        self._place_lines()
 
         for box, name in (
             (self.head_box, "head"),
@@ -779,8 +798,8 @@ class Inspector(QScrollArea):
             box.setVisible(name in look.has and len(notes) == len(session.selection))
             box.setChecked(bool(look.values.get(name)))
         texts = len(session.selection) if "text" in look.has else 0
-        self.align_row.setVisible(texts > 1 and session.scope is Scope.ONE)
-        self.distribute_button.setVisible(texts > 2)
+        self.align_button.setVisible(texts > 1 and session.scope is Scope.ONE)
+        self.distribute_action.setEnabled(texts > 2)
         only_notes = len(notes) == len(session.selection)
         self.hide_button.setText(_tr("Delete") if only_notes else _tr("Hide"))
         label_hidden = session.labels_hidden()
@@ -796,6 +815,16 @@ class Inspector(QScrollArea):
         self.hide_label_button.setText(
             _tr("Hide Label") if "text" in look.has else _tr("Show Label")
         )
+
+    def _place_lines(self) -> None:
+        """Lines of a feature fold away behind their switch; those of anything else
+        show as they are."""
+        rows = (self.line_row, self.dash_row, self.leader_row)
+        some = any(not row.isHidden() for row in rows)
+        fold = self._fold_lines
+        self.lines_button.setVisible(fold and some)
+        self.lines_box.setVisible(some and (self.lines_button.isChecked() or not fold))
+        self.lines_box.layout().setContentsMargins(12 if fold else 0, 0, 0, 0)
 
     def _main_color(self) -> str | None:
         """Which property the big palette is for: the fill, else the line, else the text."""
@@ -820,10 +849,9 @@ class Inspector(QScrollArea):
 
     def _show_picture(self, session: MapEditSession) -> None:
         purpose = session.purpose()
-        self.purpose_group.setExclusive(False)
-        for other, button in self._purpose_buttons.items():
-            button.setChecked(other is purpose)
-        self.purpose_group.setExclusive(True)
+        self.purpose_combo.setCurrentIndex(
+            len(Purpose) if purpose is None else self.purpose_combo.findData(purpose)
+        )
         canvas = session.canvas()
         self.paper_width_spin.setValue(canvas.width / POINTS_PER_MM)
         self.paper_height_spin.setValue(canvas.height / POINTS_PER_MM)
@@ -881,9 +909,6 @@ class Inspector(QScrollArea):
 
     def scope_button(self, scope: Scope) -> QRadioButton:
         return self._scope_buttons[scope]
-
-    def purpose_button(self, purpose: Purpose) -> QRadioButton:
-        return self._purpose_buttons[purpose]
 
     # ----------------------------------------------------------------- changing
 

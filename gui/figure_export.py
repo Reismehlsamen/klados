@@ -18,7 +18,6 @@ from PySide6.QtCore import QLineF, QLocale, QModelIndex, QRectF, QSize, QSizeF, 
 from PySide6.QtGui import QColor, QFont, QFontInfo, QFontMetricsF, QPainter
 from PySide6.QtWidgets import QTableView
 
-from core.analysis import translate_frame
 from gui.export import export_drawing
 from gui.feature_style import Theme
 from gui.figure_layout import (
@@ -85,13 +84,13 @@ def sequence_part(view: SequenceView, x: float, legend: str, *, single_strand: b
     record = view.record
     area = view.viewport().size()
     fonts = SequenceFonts.for_print(view.font(), QFontInfo(sequence_font()).pixelSize())
-    frames = view.translation_frames
+    translations = view.translations
     layout = lay_out(
         record,
         fonts,
         area.width(),
         strands=1 if single_strand else 2,
-        frames=frames,
+        translation_lines=len(translations),
         cuts=view.cut_sites,
         orfs=view.orfs,
         primer_sites=view.primer_sites,
@@ -101,13 +100,11 @@ def sequence_part(view: SequenceView, x: float, legend: str, *, single_strand: b
     end = first + whole_rows(heights, area.height())
     top = layout.row_top(first)
     height = layout.row_top(end - 1) + layout.row_height(end - 1) - top
-    translations = {frame: translate_frame(record.sequence, frame) for frame in frames}
     content = SequenceContent(
         record,
         layout,
         fonts,
-        translations.__getitem__,
-        frames,
+        translations,
         view.cut_sites,
         view.orfs,
         view.primer_sites,

@@ -23,7 +23,7 @@ from core.io.formats import (
 )
 from core.io.history_comment import history_lines
 from core.messages import Message
-from core.model import OPERATION_IMPORT, SequenceRecord
+from core.model import IMPORT_OPERATIONS, SequenceRecord
 
 _FASTA_LINE_WIDTH = 70
 
@@ -113,7 +113,7 @@ def _fasta_text(records: tuple[SequenceRecord, ...], messages: list[str]) -> str
         )
         if record.features or record.is_circular:
             messages.append(Message("io.fasta_sequence_only", record=record.name))
-        steps = [entry for entry in record.history if entry.operation != OPERATION_IMPORT]
+        steps = [entry for entry in record.history if entry.operation not in IMPORT_OPERATIONS]
         if steps:
             # Where a file was read from is no loss: the file says so itself. Any other
             # step is.
@@ -148,15 +148,22 @@ def _identifier(record: SequenceRecord, format_label: str, messages: list[str]) 
 
 
 def write_text_atomically(path: Path, text: str) -> None:
+    """Write text as UTF-8, as ``write_bytes_atomically`` does.
+
+    Line endings are ``\\n`` on every platform, so files do not differ between machines.
+    """
+    write_bytes_atomically(path, text.encode("utf-8"))
+
+
+def write_bytes_atomically(path: Path, data: bytes) -> None:
     """Write to a temporary file next to the target, then move it into place.
 
     A crash or a full disk therefore never leaves a half-written sequence file behind.
-    Line endings are ``\\n`` on every platform, so files do not differ between machines.
     """
     temporary = path.with_name(f"{path.name}.{uuid.uuid4().hex[:8]}.tmp")
     try:
-        with temporary.open("x", encoding="utf-8", newline="\n") as handle:
-            handle.write(text)
+        with temporary.open("xb") as handle:
+            handle.write(data)
             handle.flush()
             os.fsync(handle.fileno())
         temporary.replace(path)

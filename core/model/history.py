@@ -38,10 +38,19 @@ from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 
 OPERATION_IMPORT = "import"
+# The import of a sequence another program changed after Klados wrote its history
+# (core.io.reader): an operation of its own, so that the view finds the step without
+# reading its summary, which is free to be worded or translated differently.
+OPERATION_IMPORT_CHANGED = "import-changed"
+IMPORT_OPERATIONS = frozenset({OPERATION_IMPORT, OPERATION_IMPORT_CHANGED})
 # Features added from feature libraries (core.annotation).
 OPERATION_ANNOTATE = "annotate"
 # Joining parts into a construct (core.cloning.construct).
 OPERATION_ASSEMBLE = "assemble"
+# A product of a PCR (core.cloning.pcr).
+OPERATION_PCR = "pcr"
+# A product of a recombination, Gateway BP or LR (core.cloning.gateway).
+OPERATION_RECOMBINE = "recombine"
 # Edits of bases (core.model.edit).
 OPERATION_INSERT = "insert"
 OPERATION_DELETE = "delete"
@@ -54,6 +63,11 @@ OPERATION_REMOVE_FEATURE = "remove-feature"
 
 # How long after the last step an edit at the same place still joins it.
 MERGE_WINDOW = timedelta(minutes=5)
+
+# Ends the summary of an import whose stored history no longer fits the sequence
+# (core.io.reader): the steps before it describe an earlier sequence. Only the wording;
+# the step is recognised by OPERATION_IMPORT_CHANGED.
+CHANGED_OUTSIDE = "; the sequence had been changed outside Klados"
 
 
 @dataclass(frozen=True, slots=True)
@@ -152,6 +166,12 @@ class HistoryEntry:
             object.__setattr__(self, "timestamp", datetime.now(UTC))
         elif self.timestamp.tzinfo is None:
             raise ValueError("history timestamps must be timezone-aware")
+
+
+def changed_outside(entry: HistoryEntry) -> bool:
+    """Whether ``entry`` is the import of a sequence that another program changed after
+    Klados wrote its history."""
+    return entry.operation == OPERATION_IMPORT_CHANGED
 
 
 def base_edit_entry(

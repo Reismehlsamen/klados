@@ -14,9 +14,10 @@ module only decides which part lists to hand to it and says what each product is
   linear molecule that does: it cannot be propagated, but it shows which end is missing.
 
 Nothing is picked: every product that can form is returned, with its ends and nicks (see
-``Product.warnings``). Blunt ends and TA cloning need no extra code: an end is blunt, or it
-is a one-base 3' overhang (an A-tailed insert has ``End(THREE_PRIME, 1)`` at both ends, a
-T-vector the complementary ends). A single-base overhang ligates poorly, which the plan says.
+``Product.warnings``). Blunt ends and TA cloning (TOPO as well) need no extra code: an end is
+blunt, or it is a one-base 3' overhang, which ``Part.tailed`` puts on a blunt part (an A-tailed
+insert has ``End(THREE_PRIME, 1)`` at both ends, a T-vector the complementary ends). A
+single-base overhang ligates poorly, which the plan says.
 
 Dephosphorylation is judged by what it would do: it stops the vector from closing, but then
 only the insert can bring the 5' phosphate, so a PCR product without one gives no product.
@@ -30,6 +31,7 @@ from dataclasses import dataclass, replace
 
 from core.analysis.restriction import EndKind
 from core.cloning.construct import AssemblyError, Part, Product, assemble, joins
+from core.messages import Message
 
 # Mean mass of a base pair of double-stranded DNA in g/mol (NEB: pmol = ng * 1000 / (bp * 650)).
 BP_MASS = 650.0
@@ -106,7 +108,7 @@ def plan_ligation(
     inserts = tuple(inserts)
     names = [vector.name, *(insert.name for insert in inserts)]
     if not inserts or len(set(names)) != len(names):
-        raise ValueError("a ligation needs a vector and inserts, every part with its own name")
+        raise ValueError(Message("ligation.needs_parts"))
 
     notes: list[str] = []
     found: list[LigationProduct] = []
@@ -124,11 +126,9 @@ def plan_ligation(
                 for product in assemble(wanted, circular=False, name=name)
             ]
         except AssemblyError as error:
-            notes.append(f"no molecule forms: {error}")
+            notes.append(Message("ligation.no_molecule", reason=error.args[0]))
         else:
-            notes.append(
-                "no ring forms, only a linear molecule: one end of the vector fits nothing"
-            )
+            notes.append(Message("ligation.linear_only"))
 
     closed = _rings([vector], name)
     found += [LigationProduct(ProductKind.EMPTY_VECTOR, ring) for ring in closed]
@@ -147,10 +147,7 @@ def plan_ligation(
         for item in found
         for junction in item.product.junctions
     ):
-        notes.append(
-            "a one-base overhang (TA cloning) ligates poorly with T4 DNA ligase; "
-            "a Blunt/TA ligase mix is the usual remedy"
-        )
+        notes.append(Message("ligation.one_base_overhang"))
 
     could_close = joins(vector, vector)
     has_phosphate = vector.left.phosphate or vector.right.phosphate
@@ -161,10 +158,7 @@ def plan_ligation(
         advice = Dephosphorylation.NOT_NEEDED
     elif ends_fit and not ring_without:
         advice = Dephosphorylation.PREVENTS_PRODUCT
-        notes.append(
-            "without a 5' phosphate on the vector the insert must bring one "
-            "(phosphorylate the insert, e.g. a PCR product, before ligation)"
-        )
+        notes.append(Message("ligation.insert_must_bring_phosphate"))
     else:
         advice = Dephosphorylation.RECOMMENDED if has_phosphate else Dephosphorylation.DONE
     return LigationPlan(tuple(found), advice, tuple(notes))

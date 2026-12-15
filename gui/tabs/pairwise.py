@@ -768,8 +768,8 @@ class PairwiseTab(RecordTab):
         ]
 
     def export_to(self, path: Path) -> list[str]:
-        """Write the alignment to a file, by its suffix: FASTA, Clustal, or what is in view
-        as PNG, SVG or PDF. Returns the warnings.
+        """Write the alignment to a file, by its suffix: FASTA, Clustal, Clone Manager, or what
+        is in view as PNG, SVG or PDF. Returns the warnings.
 
         Raises:
             ValueError: for an unknown suffix or without an alignment.
@@ -794,11 +794,12 @@ class PairwiseTab(RecordTab):
         filters = [
             self.tr("Aligned FASTA (*.fasta *.fa *.fas)"),
             self.tr("Clustal (*.aln *.clustal)"),
+            self.tr("Clone Manager alignment (*.am4)"),
             self.tr("PNG image of the view (*.png)"),
             self.tr("SVG drawing of the view (*.svg)"),
             self.tr("PDF document of the view (*.pdf)"),
         ]
-        suffixes = (".fasta", ".aln", ".png", ".svg", ".pdf")
+        suffixes = (".fasta", ".aln", ".am4", ".png", ".svg", ".pdf")
         name, chosen = QFileDialog.getSaveFileName(
             self,
             self.tr("Export alignment"),

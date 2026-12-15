@@ -15,6 +15,7 @@ from PySide6.QtCore import QMimeData, QPointF, Qt, QUrl
 from PySide6.QtGui import QDropEvent
 
 from core.align import AlignMode, ColumnKind, PairwiseSettings, SequenceKind, align_pair
+from core.io import read_alignment
 from core.model import Location, reverse_complement
 from gui.main_window import MainWindow
 from gui.pairwise import RECORD, SELECTION, PairwiseSession
@@ -220,7 +221,7 @@ def test_nothing_chosen_explains_itself(window: MainWindow) -> None:
     assert not pairwise.export_action.isEnabled()
 
 
-@pytest.mark.parametrize("suffix", [".fasta", ".aln", ".png", ".svg", ".pdf"])
+@pytest.mark.parametrize("suffix", [".fasta", ".aln", ".am4", ".png", ".svg", ".pdf"])
 def test_the_alignment_exports(puc19c: MainWindow, qapp, tmp_path: Path, suffix: str) -> None:
     pairwise = puc19c.show_pairwise_alignment()
     pairwise.add_files([REFERENCE_DIR / "pUC19_M77789.2.gb"])
@@ -232,6 +233,9 @@ def test_the_alignment_exports(puc19c: MainWindow, qapp, tmp_path: Path, suffix:
     if suffix in (".fasta", ".aln"):
         read = AlignIO.read(target, "fasta" if suffix == ".fasta" else "clustal")
         assert [str(r.seq) for r in read] == [letters for _, letters in pairwise.export_rows()]
+    if suffix == ".am4":
+        rows = read_alignment(target).rows
+        assert [letters for _, letters in rows] == [x for _, x in pairwise.export_rows()]
     with pytest.raises(ValueError):
         pairwise.export_to(tmp_path / "pair.bmp")
 

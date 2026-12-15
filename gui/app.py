@@ -28,7 +28,6 @@ from core.align import (
 )
 from core.analysis import rebase_enzymes, standard_ladders, standard_lanes
 from core.analysis.primer import hairpin, melting_temperature
-from core.analysis.structure import is_available as structure_is_available
 from core.annotation import standard_library
 from core.io import FileFormat, read_file, write_file
 from core.model import (
@@ -50,6 +49,7 @@ from gui.migration import failure_text, take_over_old_data
 from gui.multiple import bundled_folders
 from gui.settings import language
 from gui.structure_run import FoldRun
+from gui.structure_run import is_available as structure_is_available
 from gui.theme import apply_theme
 
 
@@ -211,10 +211,12 @@ def _run_smoke_test(window: MainWindow) -> int:
         # primer3 needs its parameter files: without them structures come out empty.
         if not hairpin("GCCGGCATCACCGGCGCC").found or melting_temperature("ACGTACGTACGT") <= 0:
             raise RuntimeError("primer3 does not work")
-        # Secondary structures are folded by the program itself in a second process
-        # (--fold-worker in the packaged build); only where ViennaRNA is there.
+        # Secondary structures are folded in a second process, which the packaged program
+        # brings as a program of its own.
         if structure_is_available():
             _check_structure_fold()
+        elif getattr(sys, "frozen", False):
+            raise RuntimeError("the fold program is missing")
     except Exception:
         traceback.print_exc()
         print("smoke test FAILED", file=sys.stderr)

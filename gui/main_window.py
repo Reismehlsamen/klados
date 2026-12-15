@@ -62,11 +62,11 @@ from core.analysis import (
     find_matches,
     rebase_enzymes,
 )
+from core.analysis.gene_lines import GeneLine, gene_lines
 from core.analysis.orf import Orf
 from core.analysis.record_analysis import RecordAnalysis
 from core.analysis.search import find_features
 from core.analysis.structure import CREDIT as STRUCTURE_CREDIT
-from core.analysis.structure import is_available as structure_is_available
 from core.analysis.translation import FeatureTranslation, translate_feature
 from core.annotation import (
     DEFAULT_MIN_COVERAGE,
@@ -139,15 +139,19 @@ from gui.figure_panel import FigurePanel
 from gui.file_tabs import TabRow
 from gui.file_tree import FileTree
 from gui.find_bar import FEATURE_MODE, FindBar
+from gui.gateway_commands import GatewayCommands
+from gui.history_table import HistoryPanel
 from gui.i18n import message_text
 from gui.icons import icon
 from gui.insert_field import InsertField
 from gui.ladders import Ladders, default_ladder_path
-from gui.legends import enzyme_legend, map_legend, orf_legend, primer_legend, sequence_legend
+from gui.legends import map_legend, methylation_legend, primer_legend, sequence_legend
 from gui.libraries import LibraryManager, default_library_directory
 from gui.library_commands import LibraryCommands
 from gui.library_dialogs import AddToLibraryDialog, AnnotateDialog
+from gui.ligation_commands import LigationCommands
 from gui.map_editor_commands import MapEditorCommands
+from gui.map_editor_files import MapStyles, default_styles_path
 from gui.map_view import MapMode, MapScrollArea, MapWidget
 from gui.multiple_commands import MultipleCommands
 from gui.open_files import OpenFile, OpenFiles
@@ -155,6 +159,7 @@ from gui.orf_style import orf_label
 from gui.orf_table import OrfTableModel
 from gui.pairwise_commands import PairwiseCommands
 from gui.panel import ChipLabel, EmptyHint, Panel, StatusFields, tool_button
+from gui.pcr_commands import PcrCommands
 from gui.primer_commands import PrimerCommands
 from gui.printing import ask_printer
 from gui.properties_dialog import Ask, ask_in_dialog, settle_properties
@@ -178,6 +183,7 @@ from gui.settings import (
 from gui.shell_layout import MAXIMIZE_FROM
 from gui.spacing import SPACE_S, SPACE_XS
 from gui.structure_commands import StructureCommands
+from gui.structure_run import is_available as structure_is_available
 from gui.table_style import MAX_CHARACTERS_WIDE, style_table
 from gui.tabs.base import TaskTab
 from gui.tool_panel import ToolPanel
@@ -185,9 +191,15 @@ from gui.translation_dialog import TranslationDialog
 from gui.welcome import WelcomePage
 from gui.work_area import WorkArea
 
+# The choice of translation that gives every gene its own reading frame.
+OWN_FRAMES = -1
+
 
 class MainWindow(
     PrimerCommands,
+    LigationCommands,
+    GatewayCommands,
+    PcrCommands,
     DigestCommands,
     SequencingCommands,
     PairwiseCommands,
@@ -208,6 +220,8 @@ class MainWindow(
         self.enzyme_sets = EnzymeSets(default_enzyme_set_path(), self)
         self.enzyme_sets.set_name_supplier(name_supplier())
         self.ladders = Ladders(default_ladder_path(), self)
+        # The styles of the map editor, one list for every editor tab and the Manage tab.
+        self.map_styles = MapStyles(default_styles_path(), self)
         # Enzymes, cut filter, methylation, ORF settings.
         self.analysis = Analysis(self.enzyme_sets, self)
         # Every Sanger read of this session; each sequencing tab has its own.
@@ -223,6 +237,9 @@ class MainWindow(
         self.setAcceptDrops(True)
         self._build_actions()
         self._build_primer_actions()
+        self._build_ligation_actions()
+        self._build_gateway_actions()
+        self._build_pcr_actions()
         self._build_digest_actions()
         self._build_sequencing_actions()
         self._build_pairwise_actions()
@@ -576,9 +593,9 @@ class MainWindow(
             return
         edited = replace_bases(record, start, end, bases)
         if end > start:
-            description = self.tr("Replace {0}").format(self._length_text(end - start))
+            description = self.tr("Replace {0}").format(self.length_text(end - start))
         else:
-            description = self.tr("Insert {0}").format(self._length_text(len(bases)))
+            description = self.tr("Insert {0}").format(self.length_text(len(bases)))
         self.document.change(self.current_index, edited, description)
         self.selection.select_range(start, start + len(bases))
 
@@ -593,7 +610,7 @@ class MainWindow(
         self.document.change(
             self.current_index,
             edited,
-            self.tr("Delete {0}").format(self._length_text(len(record) - len(edited))),
+            self.tr("Delete {0}").format(self.length_text(len(record) - len(edited))),
         )
         self.selection.select_range(start, start)
 
@@ -856,10 +873,12 @@ class MainWindow(
         self.map_scroll.set_zoom(self.map_scroll.zoom * factor)
 
     def set_translation(self, frame_count: int) -> None:
-        """Show no translation (0), the three forward frames (3) or all six (6)."""
-        frames = {0: (), 3: FRAMES[:3], 6: FRAMES}[frame_count]
-        self.sequence_view.set_translation_frames(frames)
+        """Show no translation (0), the three forward frames (3), all six (6) or every gene
+        in its own frame (``OWN_FRAMES``)."""
+        frames = {0: (), OWN_FRAMES: (), 3: FRAMES[:3], 6: FRAMES}[frame_count]
         self.translation_actions[frame_count].setChecked(True)
+        self.sequence_view.set_translation_frames(frames)
+        self.sequence_view.set_annotations(*self._shown_analysis(), self._gene_lines())
         self.translation_combo.setCurrentIndex(self.translation_combo.findData(frame_count))
         self._update_legends()
 
@@ -1025,6 +1044,13 @@ class MainWindow(
         orfs = self.analysis.orfs if self.show_orfs_action.isChecked() else ()
         return cuts, orfs
 
+    def _gene_lines(self) -> tuple[GeneLine, ...]:
+        """The genes the sequence translates in their own frame, if that is chosen."""
+        record = self.analysis.record
+        if record is None or not self.translation_actions[OWN_FRAMES].isChecked():
+            return ()
+        return gene_lines(record, self.analysis.orfs)
+
     def _on_analysis_changed(self) -> None:
         """Cut sites or ORFs changed: the enzyme table and the views."""
         record = self.analysis.record
@@ -1037,6 +1063,7 @@ class MainWindow(
         self.enzymes_panel.set_info(QLocale().toString(len(listed)))
         self.orf_model.set_orfs(self.analysis.orfs)
         self.orfs_panel.set_info(QLocale().toString(len(self.analysis.orfs)))
+        self.history_panel.show_history(record.history if record else ())
         self._filter_enzyme_table()
         self._show_analysis_in_views()
 
@@ -1052,8 +1079,6 @@ class MainWindow(
                 record.name,
                 len(record),
                 record.topology,
-                self.enzyme_set_combo.currentText(),
-                self.cut_filter,
                 self.methylation,
                 cuts_shown=self.show_cuts_action.isChecked() and self.analysis.cuts_apply,
                 single_strand=self._shows_single_strand(),
@@ -1062,16 +1087,14 @@ class MainWindow(
         )
         self.sequence_panel.set_legend(
             sequence_legend(
-                len(self.sequence_view.translation_frames),
-                self.show_orfs_action.isChecked(),
-                single_strand=self._shows_single_strand(),
+                bool(self.sequence_view.gene_lines)
+                if self.translation_actions[OWN_FRAMES].isChecked()
+                else None
             )
         )
         tab = self.tool_panel.current_key()
         if tab == "enzymes":
-            legend = enzyme_legend(
-                self.enzyme_set_combo.currentText(), self.cut_filter, self.methylation
-            )
+            legend = methylation_legend(self.methylation)
             self.tool_panel.set_legend(legend, self.conditions_action)
         elif tab == "primers":
             legend = primer_legend(
@@ -1080,8 +1103,6 @@ class MainWindow(
                 len(self.primer_library.primers()),
             )
             self.tool_panel.set_legend(legend, self.polymerase_profiles_action)
-        elif tab == "orfs":
-            self.tool_panel.set_legend(orf_legend(self.orf_settings), self.settings_action)
         else:
             self.tool_panel.set_legend("")
 
@@ -1101,7 +1122,7 @@ class MainWindow(
         cuts, orfs = self._shown_analysis()
         self.map_view.set_cut_sites(cuts)
         self.map_view.set_orfs(orfs)
-        self.sequence_view.set_annotations(cuts, orfs)
+        self.sequence_view.set_annotations(cuts, orfs, self._gene_lines())
         self._show_orf_notice()
         self._update_legends()
         self.add_orf_action.setEnabled(self.selected_orf() is not None)
@@ -1112,7 +1133,12 @@ class MainWindow(
         sites = self._shown_primer_sites()
         self.map_view.set_record(record, cuts=cuts, orfs=orfs, primer_sites=sites)
         self.sequence_view.set_record(
-            record, keep_position=keep_position, cuts=cuts, orfs=orfs, primer_sites=sites
+            record,
+            keep_position=keep_position,
+            cuts=cuts,
+            orfs=orfs,
+            primer_sites=sites,
+            gene_lines=self._gene_lines(),
         )
         self._show_orf_notice()
         self._update_legends()
@@ -1156,7 +1182,7 @@ class MainWindow(
             self._kind_labels(),
             self.design_primers_action,
             self.digest_action,
-            self._cloning_actions,
+            [*self._cloning_actions, self.ligation_action, self.gateway_action, self.pcr_action],
             self.sequencing_action,
             self.export_figure_action,
             self.undo_action,
@@ -1298,6 +1324,8 @@ class MainWindow(
         self.tool_panel.add_panel("orfs", self.orfs_panel)
         self._build_alignments_panel()
         self.tool_panel.add_panel("alignments", self.alignments_panel)
+        self.history_panel = HistoryPanel()
+        self.tool_panel.add_panel("history", self.history_panel)
         self.tool_panel.current_changed.connect(self._on_tool_tab_changed)
         self.work_area = WorkArea(self.map_panel, self.sequence_panel, self.tool_panel)
         self.tools_action.setChecked(not self.tool_panel.isHidden())
@@ -1627,9 +1655,15 @@ class MainWindow(
 
         self.translation_actions = {
             0: self._action(self.tr("&No Translation"), lambda: self.set_translation(0)),
+            OWN_FRAMES: self._action(
+                self.tr("&Automatic Reading Frame"), lambda: self.set_translation(OWN_FRAMES)
+            ),
             3: self._action(self.tr("&3 Reading Frames"), lambda: self.set_translation(3)),
             6: self._action(self.tr("&6 Reading Frames"), lambda: self.set_translation(6)),
         }
+        self.translation_actions[OWN_FRAMES].setToolTip(
+            self.tr("Translate each CDS, and each ORF where none is annotated, in its own frame")
+        )
         translations = QActionGroup(self)
         for action in self.translation_actions.values():
             action.setCheckable(True)
@@ -1760,6 +1794,9 @@ class MainWindow(
             *self._digest_menu_items(),
             *self._structure_menu_items(),
             *self._primer_menu_items(),
+            *self._ligation_menu_items(),
+            *self._gateway_menu_items(),
+            *self._pcr_menu_items(),
             *self._sequencing_menu_items(),
             *self._pairwise_menu_items(),
             *self._multiple_menu_items(),
@@ -1807,6 +1844,9 @@ class MainWindow(
             self.annotate_action,
             self.add_to_library_action,
             self.digest_action,
+            self.ligation_action,
+            self.gateway_action,
+            self.pcr_action,
             self.sequencing_action,
             self.tools_action,
         )
@@ -2000,7 +2040,7 @@ class MainWindow(
         self.header.details_label.setText(
             ChipLabel.CHIP_SEPARATOR.join(
                 (
-                    self._length_text(len(record)),
+                    self.length_text(len(record)),
                     topology,
                     record.molecule_type,
                     gc_text(gc),
@@ -2049,7 +2089,8 @@ class MainWindow(
         self.undo_action.setText(self.tr("&Undo {0}").format(undo).rstrip(": "))
         self.redo_action.setText(self.tr("&Redo {0}").format(redo).rstrip(": "))
 
-    def _length_text(self, length: int) -> str:
+    def length_text(self, length: int) -> str:
+        """``length`` with the unit the shown record counts in, for dialogs and tabs."""
         unit = self.tr("nt") if self._shows_single_strand() else self.tr("bp")
         return f"{QLocale().toString(length)} {unit}"
 
@@ -2140,7 +2181,7 @@ class MainWindow(
             self.selection_fields.set_fields([])
             self.selection_fields.setToolTip("")
             return
-        fields = [location.to_insdc(), self._length_text(location.length)]
+        fields = [location.to_insdc(), self.length_text(location.length)]
         if location.length >= 3:
             fields.append(self.tr("{0} aa").format(QLocale().toString(location.length // 3)))
         if index is not None:
@@ -2187,7 +2228,7 @@ class MainWindow(
         if sequence:
             QApplication.clipboard().setText(sequence)
             self.statusBar().showMessage(
-                self.tr("Copied {0}").format(self._length_text(len(sequence))), 5_000
+                self.tr("Copied {0}").format(self.length_text(len(sequence))), 5_000
             )
 
     def _cut(self) -> None:
@@ -2536,6 +2577,36 @@ class MainWindow(
             return False
         return True
 
+    def open_new_file(self, record: SequenceRecord, parent: QWidget | None = None) -> bool:
+        """Ask where to keep a record that no file holds yet, write it as GenBank and show
+        it in a tab of its own. ``False`` if the question was cancelled or it failed."""
+        name = "_".join(record.name.split()) or "construct"
+        suggestion = self._last_directory / f"{name}{FileFormat.GENBANK.extensions[0]}"
+        chosen, _ = QFileDialog.getSaveFileName(
+            parent or self, self.tr("Save as"), str(suggestion), _filter(FileFormat.GENBANK)
+        )
+        if not chosen:
+            return False
+        path = Path(chosen)
+        if not path.suffix:
+            path = path.with_suffix(FileFormat.GENBANK.extensions[0])
+        try:
+            # Reading it back shows the file that is on disk; a file already open would
+            # keep its tab and its unsaved changes under a file that was just replaced.
+            if self.open_files.find(path) is not None:
+                raise SequenceFileError(
+                    self.tr(
+                        "{0} is open in another tab. Close it there first, then save again."
+                    ).format(path.name)
+                )
+            result = write_file([record], path, FileFormat.GENBANK)
+            self.load_file(path)
+        except SequenceFileError as exc:
+            QMessageBox.critical(parent or self, self.tr("Cannot save file"), message_text(exc))
+            return False
+        self._show_messages(result.warnings)
+        return True
+
     def _choose_and_export_map(self) -> None:
         record = self.current_record
         if record is None:
@@ -2611,6 +2682,8 @@ class MainWindow(
                 "Restriction enzymes from REBASE ({2}):\n{3}\n\n"
                 "Digest markers computed from NCBI GenBank records; bands of the DNA "
                 "ladders of New England Biolabs from www.neb.com.\n\n"
+                "The licence of {0} (GPL) does not cover the data of REBASE, New England "
+                "Biolabs and Promega. Ask them before you use these data commercially.\n\n"
                 "Protein sequences from UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0)."
             ).format(
                 APP_NAME,
@@ -2618,7 +2691,12 @@ class MainWindow(
                 rebase_enzymes().source,
                 rebase_enzymes().citation,
             )
-            + (f"\n\n{STRUCTURE_CREDIT}." if structure_is_available() else ""),
+            + (
+                f"\n\n{STRUCTURE_CREDIT}. "
+                + self.tr("A program of its own, which may be passed on only free of charge.")
+                if structure_is_available()
+                else ""
+            ),
         )
 
 

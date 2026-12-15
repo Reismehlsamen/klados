@@ -35,7 +35,7 @@ from core.analysis import Digest, Ladder
 from gui.export import EXPORT_SUFFIXES, export_drawing, print_drawing
 from gui.feature_style import Theme
 from gui.fonts import keep_system_font
-from gui.gel_layout import BandSpec, GelLayout, LaneSpec, Metrics
+from gui.gel_layout import BandSpec, GelLayout, GelRun, LaneSpec, Metrics
 from gui.panel import mix
 
 _EXPORT_FONT_PIXELS = 13
@@ -69,14 +69,18 @@ class GelLane:
         return cls(ladder.name, ladder.sizes, ladder.amounts(), is_ladder=True)
 
     @classmethod
-    def for_digest(cls, title: str, digest: Digest) -> GelLane:
-        sizes = tuple(fragment.length for fragment in digest.fragments)
+    def for_sizes(cls, title: str, sizes: Sequence[int], circular: bool = False) -> GelLane:
+        """A lane of fragments of equal amounts, as many molecules of each, so that the
+        longer ones hold more DNA and show stronger."""
         longest = max(sizes, default=1)
-        return cls(
+        return cls(title, tuple(sizes), tuple(size / longest for size in sizes), circular=circular)
+
+    @classmethod
+    def for_digest(cls, title: str, digest: Digest) -> GelLane:
+        return cls.for_sizes(
             title,
-            sizes,
-            tuple(size / longest for size in sizes),
-            circular=any(fragment.is_circular for fragment in digest.fragments),
+            [fragment.length for fragment in digest.fragments],
+            any(fragment.is_circular for fragment in digest.fragments),
         )
 
     def summary(self, limit: float = 0.0) -> str:
@@ -85,6 +89,8 @@ class GelLane:
         Fragments shorter than ``limit`` cannot be seen on the gel and are only counted:
         ``3,985 + 376 bp; 4 under 100 bp``.
         """
+        if not self.sizes:
+            return _tr("no bands")
         if self.circular:
             return _tr("{0}, circular").format(size_text(self.sizes[0]))
         shown = sorted((size for size in self.sizes if size >= limit), reverse=True)
@@ -118,6 +124,7 @@ class _Scene:
         font: QFont,
         *,
         legend: bool,
+        run: GelRun | None = None,
     ) -> None:
         self.lanes = tuple(lanes)
         self.font = QFont(font)
@@ -209,6 +216,7 @@ class _Scene:
                 label_height=small_metrics.height(),
                 header_height=metrics.height() + 4,
             ),
+            run,
         )
         layout = self.layout
         self.offset = QPointF(left, top)
@@ -398,7 +406,12 @@ def export_size(lanes: Sequence[GelLane]) -> QSizeF:
 
 
 def export_gel(
-    title: str, subtitle: str, lanes: Sequence[GelLane], path: Path, font: QFont
+    title: str,
+    subtitle: str,
+    lanes: Sequence[GelLane],
+    path: Path,
+    font: QFont,
+    run: GelRun | None = None,
 ) -> None:
     """Write the gel as PNG, SVG or PDF, chosen by the file suffix.
 
@@ -410,7 +423,7 @@ def export_gel(
     """
     if path.suffix.lower() not in EXPORT_SUFFIXES:
         raise ValueError(f"cannot export a gel as {path.suffix.lower() or '(no suffix)'}")
-    size, scene = _export_scene(title, subtitle, lanes, font)
+    size, scene = _export_scene(title, subtitle, lanes, font, run)
     theme = Theme.for_export()
     export_drawing(
         path,
@@ -423,14 +436,19 @@ def export_gel(
 
 
 def print_gel(
-    title: str, subtitle: str, lanes: Sequence[GelLane], printer: QPrinter, font: QFont
+    title: str,
+    subtitle: str,
+    lanes: Sequence[GelLane],
+    printer: QPrinter,
+    font: QFont,
+    run: GelRun | None = None,
 ) -> None:
     """Print the gel with its legend on one page, as large as fits, in the light theme.
 
     Raises:
         OSError: if printing cannot be started.
     """
-    size, scene = _export_scene(title, subtitle, lanes, font)
+    size, scene = _export_scene(title, subtitle, lanes, font, run)
     theme = Theme.for_export()
     if not printer.docName():
         printer.setDocName(title)
@@ -438,14 +456,14 @@ def print_gel(
 
 
 def _export_scene(
-    title: str, subtitle: str, lanes: Sequence[GelLane], font: QFont
+    title: str, subtitle: str, lanes: Sequence[GelLane], font: QFont, run: GelRun | None
 ) -> tuple[QSizeF, _Scene]:
     """The gel at the size of an export, with a font sized in pixels and the legend."""
     size = export_size(lanes)
     export_font = QFont(font)
     export_font.setPixelSize(_EXPORT_FONT_PIXELS)
     area = QRectF(QPointF(0, 0), size).adjusted(16, 14, -16, -10)
-    return size, _Scene(title, subtitle, lanes, area, export_font, legend=True)
+    return size, _Scene(title, subtitle, lanes, area, export_font, legend=True, run=run)
 
 
 class GelWidget(QWidget):
@@ -460,6 +478,7 @@ class GelWidget(QWidget):
         self._title = ""
         self._subtitle = ""
         self._lanes: tuple[GelLane, ...] = ()
+        self._run: GelRun | None = None
         self._message = ""
         self._selected: tuple[int, int] | None = None
         self._scene: _Scene | None = None
@@ -480,9 +499,13 @@ class GelWidget(QWidget):
     def selected(self) -> tuple[int, int] | None:
         return self._selected
 
-    def set_gel(self, title: str, subtitle: str, lanes: Sequence[GelLane]) -> None:
-        """Show these lanes; the selection belongs to the old ones and is dropped."""
+    def set_gel(
+        self, title: str, subtitle: str, lanes: Sequence[GelLane], run: GelRun | None = None
+    ) -> None:
+        """Show these lanes, on a gel as ``run`` says or with the scale fitted to them; the
+        selection belongs to the old ones and is dropped."""
         self._title, self._subtitle, self._lanes = title, subtitle, tuple(lanes)
+        self._run = run
         self._message = ""
         self._selected = None
         self._invalidate()
@@ -525,13 +548,13 @@ class GelWidget(QWidget):
         """Write the gel to a file; see :func:`export_gel`."""
         if not self._lanes:
             raise ValueError("there is no gel to export")
-        export_gel(self._title, self._subtitle, self._lanes, path, self.font())
+        export_gel(self._title, self._subtitle, self._lanes, path, self.font(), self._run)
 
     def print_to(self, printer: QPrinter) -> None:
         """Print the gel; see :func:`print_gel`."""
         if not self._lanes:
             raise ValueError("there is no gel to print")
-        print_gel(self._title, self._subtitle, self._lanes, printer, self.font())
+        print_gel(self._title, self._subtitle, self._lanes, printer, self.font(), self._run)
 
     # ------------------------------------------------------------------ internals
 
@@ -545,7 +568,13 @@ class GelWidget(QWidget):
         if self._scene is None:
             area = QRectF(self.rect()).adjusted(12, 10, -12, -8)
             self._scene = _Scene(
-                self._title, self._subtitle, self._lanes, area, self.font(), legend=False
+                self._title,
+                self._subtitle,
+                self._lanes,
+                area,
+                self.font(),
+                legend=False,
+                run=self._run,
             )
         return self._scene
 

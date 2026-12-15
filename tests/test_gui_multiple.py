@@ -16,7 +16,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QMessageBox
 
 from core.align import AlignSource, MafftMethod, SequenceKind
-from core.io import AlignmentFormat, SequenceFileError, write_alignment
+from core.io import AlignmentFormat, SequenceFileError, read_alignment, write_alignment
 from core.model import Location, reverse_complement
 from gui.commands import SEPARATOR
 from gui.main_window import MainWindow
@@ -145,7 +145,7 @@ def test_a_click_selects_the_base_in_the_record(aligned) -> None:
 
 
 @needs_mafft
-@pytest.mark.parametrize("suffix", [".fasta", ".aln", ".png", ".svg", ".pdf"])
+@pytest.mark.parametrize("suffix", [".fasta", ".aln", ".am4", ".png", ".svg", ".pdf"])
 def test_the_alignment_exports(aligned, tmp_path: Path, suffix: str) -> None:
     _, multiple = aligned
     target = tmp_path / f"msa{suffix}"
@@ -154,6 +154,8 @@ def test_the_alignment_exports(aligned, tmp_path: Path, suffix: str) -> None:
     if suffix in (".fasta", ".aln"):
         read = AlignIO.read(target, "fasta" if suffix == ".fasta" else "clustal")
         assert [str(r.seq) for r in read] == list(multiple.result.rows)
+    if suffix == ".am4":
+        assert [letters for _, letters in read_alignment(target).rows] == list(multiple.result.rows)
     with pytest.raises(ValueError):
         multiple.export_to(tmp_path / "msa.bmp")
 
