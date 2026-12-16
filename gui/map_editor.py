@@ -129,6 +129,9 @@ class MapEditSession(QObject):
         self._selection: tuple[str, ...] = ()
         self._scope = Scope.ONE
         self.undo_stack = QUndoStack(self)
+        # Each style applied, as what it was laid over and what it made; ``edits`` to
+        # start with are a style laid over none (the one for new maps).
+        self._style_bases: list[tuple[MapEdits, MapEdits]] = [(NO_EDITS, edits)]
 
     # ------------------------------------------------------------------- state
 
@@ -770,14 +773,16 @@ class MapEditSession(QObject):
 
     def apply_style(self, style: MapStyle) -> None:
         """Lay a style over the edits. What it sets reaches single things too; everything
-        else that was changed stays."""
-        edits = self._edits
+        else that was changed stays. Edits as a style left them, also after Undo, get the
+        new style over what that one was laid over, so nothing of it stays."""
+        bases = reversed(self._style_bases)
+        base = next((b for b, after in bases if after == self._edits), self._edits)
+        edits = base
         for target, own in style.edits.general().styles.items():
             edits = edits.without_properties(self._below(edits, target), set(own.set_properties()))
-        self.change(
-            style.applied_to(edits, circular=self.source.is_circular),
-            _tr("Apply style {0}").format(style.name),
-        )
+        edits = style.applied_to(edits, circular=self.source.is_circular)
+        self._style_bases.append((base, edits))
+        self.change(edits, _tr("Apply style {0}").format(style.name))
 
     # ------------------------------------------------------------ taking back
 

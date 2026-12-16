@@ -1,7 +1,8 @@
 """The request to AlphaFold DB, without holding up the window.
 
 It is made only when the user asks for it, and sends only the checksum of a protein
-(``core/io/alphafold_db.py``). This is the one place where Klados uses the network.
+(``core/io/alphafold_db.py``). Besides the update check (``gui/updates.py``), the one place
+where Klados uses the network.
 """
 
 from __future__ import annotations

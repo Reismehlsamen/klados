@@ -20,6 +20,7 @@ from core.analysis import RecordKind
 from core.analysis.polymerase import (
     ProfileError,
     built_in_profiles,
+    copy_profile,
     read_profiles,
 )
 from core.analysis.primer import BindingRules, DesignSettings, melting_temperature
@@ -28,7 +29,7 @@ from core.io.primers import read_primer_list
 from core.model import Location, Primer, Strand, reverse_complement
 from gui.main_window import MainWindow
 from gui.map_view import MapMode
-from gui.polymerase_dialogs import ProfilesDialog
+from gui.polymerase_dialogs import ProfileEditor, ProfilesDialog
 from gui.primer_dialogs import (
     DesignDialog,
     PrimerDialog,
@@ -375,3 +376,17 @@ def test_export_and_print_include_the_sites(pbr: MainWindow, tmp_path: Path) -> 
     printer.setOutputFormat(QPrinter.OutputFormat.PdfFormat)
     printer.setOutputFileName(str(tmp_path / "sequence.pdf"))
     assert pbr.print_sequence(printer) >= 1
+
+
+def test_editing_an_own_profile_keeps_its_pcr_program(pbr: MainWindow, tmp_path: Path) -> None:
+    """The editor shows no cycling steps, so it has to carry them over untouched."""
+    pbr.polymerases.set_path(tmp_path / "Polymerase Profiles.json")
+    own = copy_profile(pbr.polymerases.get("Q5 High-Fidelity"), "Q5 in our cycler")
+    editor = ProfileEditor(own)
+    editor.correction_box.setValue(-1.0)
+    edited = editor.profile()
+    editor.deleteLater()
+    assert edited.cycling == own.cycling
+    assert edited.correction == pytest.approx(-1.0)
+    pbr.polymerases.save_profile(edited)
+    assert read_profiles(tmp_path / "Polymerase Profiles.json")[0].cycling == own.cycling

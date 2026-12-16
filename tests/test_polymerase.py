@@ -17,6 +17,7 @@ Expected values, read 2026-11-18 (see tests/reference/README.md):
 from __future__ import annotations
 
 import random
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -26,8 +27,11 @@ from core.analysis.polymerase import (
     STANDARD_PROFILE,
     Additive,
     AnnealingRule,
+    Cycling,
     PolymeraseProfile,
     ProfileError,
+    ProgramStep,
+    StepKind,
     built_in_profiles,
     read_profiles,
     write_profiles,
@@ -183,3 +187,107 @@ def test_profile_files_refuse_nonsense(tmp_path: Path) -> None:
         PolymeraseProfile(" ", Conditions())
     with pytest.raises(ProfileError):
         AnnealingRule(minimum=70, maximum=60)
+
+
+# --- PCR programs ---------------------------------------------------------------------
+#
+# Expected values, read 2026-12-16, from the same sheets as above:
+#
+# - Q5 (E0555, 5.0_7/25), routine PCR: 98 °C 30 s; 25-35 cycles of 98 °C 5-10 s,
+#   50-72 °C 10-30 s, 72 °C 20-30 s/kb; final 72 °C 2 min; hold 4-10 °C.
+# - GoTaq (9PIM712): 95 °C 2 min; 25-30 cycles, denaturation and annealing 30 s to 1 min,
+#   extension 72-74 °C about 1 min/kb; final 5 min at 72-74 °C; hold 4 °C.
+# - GoTaq G2 Hot Start (9PIM742): as above, but 94-95 °C 2 min to activate the enzyme and
+#   steps from 15 s.
+# - Pfu (9PIM774), Table 1: 95 °C 1-2 min; 25-35 cycles of 95 °C 0.5-1 min, 42-65 °C 30 s,
+#   72-74 °C 2-4 min (footnote: about 2 min per kb); final 72-74 °C 5 min; soak 4 °C.
+
+
+def _steps(profile, tm_pair=(62.0, 64.0), product_bp=1500):
+    suggestion = profile.suggest_annealing(*tm_pair)
+    return {step.kind: step for step in profile.pcr_program(suggestion, product_bp)}
+
+
+def test_q5_program_follows_the_manual() -> None:
+    steps = _steps(Q5)
+    assert steps[StepKind.INITIAL_DENATURATION].celsius == (98.0, 98.0)
+    assert steps[StepKind.INITIAL_DENATURATION].seconds == (30.0, 30.0)
+    assert steps[StepKind.DENATURATION].seconds == (5.0, 10.0)
+    assert steps[StepKind.DENATURATION].cycles == (25, 35)
+    # 3 °C above the lower Tm of 62 °C, and 20-30 s/kb for 1.5 kb.
+    assert steps[StepKind.ANNEALING].celsius == (65.0, 65.0)
+    assert steps[StepKind.ANNEALING].seconds == (10.0, 30.0)
+    assert steps[StepKind.EXTENSION].celsius == (72.0, 72.0)
+    assert steps[StepKind.EXTENSION].seconds == (30.0, 45.0)
+    assert steps[StepKind.FINAL_EXTENSION].seconds == (120.0, 120.0)
+    assert steps[StepKind.HOLD].celsius == (4.0, 10.0)
+    assert steps[StepKind.HOLD].seconds is None
+
+
+@pytest.mark.parametrize("profile", [GOTAQ, GOTAQ_HOT_START])
+def test_gotaq_programs_extend_a_minute_per_kb(profile: PolymeraseProfile) -> None:
+    steps = _steps(profile, product_bp=2500)
+    assert steps[StepKind.INITIAL_DENATURATION].seconds == (120.0, 120.0)
+    assert steps[StepKind.EXTENSION].celsius == (72.0, 74.0)
+    assert steps[StepKind.EXTENSION].seconds == (150.0, 150.0)
+    assert steps[StepKind.EXTENSION].cycles == (25, 30)
+    assert steps[StepKind.FINAL_EXTENSION].seconds == (300.0, 300.0)
+    assert steps[StepKind.HOLD].celsius == (4.0, 4.0)
+    # 5 °C below the lower Tm, and the hot start mix needs 94-95 °C to be activated.
+    assert steps[StepKind.ANNEALING].celsius == (57.0, 57.0)
+    shortest = 15.0 if profile is GOTAQ_HOT_START else 30.0
+    assert steps[StepKind.DENATURATION].seconds == (shortest, 60.0)
+    assert steps[StepKind.ANNEALING].seconds == (shortest, 60.0)
+
+
+def test_pfu_program_keeps_the_shortest_extension_of_its_table() -> None:
+    # 2 min/kb, but never under the 2 minutes the table gives for 200-2000 bp.
+    assert _steps(PFU, product_bp=3000)[StepKind.EXTENSION].seconds == (360.0, 360.0)
+    assert _steps(PFU, product_bp=400)[StepKind.EXTENSION].seconds == (120.0, 120.0)
+    # No annealing rule: the step keeps the range of the cycling table.
+    assert _steps(PFU)[StepKind.ANNEALING].celsius == (42.0, 65.0)
+    assert _steps(PFU)[StepKind.DENATURATION].cycles == (25, 35)
+
+
+def test_a_program_without_a_product_or_a_protocol() -> None:
+    assert PROFILES[STANDARD_PROFILE].pcr_program() == ()
+    without_length = {step.kind: step for step in Q5.pcr_program()}
+    extension = without_length[StepKind.EXTENSION]
+    assert extension.seconds is None
+    assert extension.per_kb == (20.0, 30.0)
+    # Without a Ta the annealing step keeps the range of the protocol.
+    assert without_length[StepKind.ANNEALING].celsius == (50.0, 72.0)
+
+
+def test_programs_round_trip_and_refuse_nonsense(tmp_path: Path) -> None:
+    path = tmp_path / "Polymerase Profiles.json"
+    write_profiles([Q5, PFU], path)
+    assert [p.cycling for p in read_profiles(path)] == [Q5.cycling, PFU.cycling]
+    with pytest.raises(ProfileError):
+        ProgramStep(StepKind.HOLD, celsius=(10.0, 4.0))
+    with pytest.raises(ProfileError):
+        ProgramStep(StepKind.EXTENSION, per_kb=(float("nan"), 30.0))
+    bad = tmp_path / "bad.json"
+    bad.write_text(
+        '{"profiles": [{"name": "x", "conditions": {"oligo_nm": 50, "monovalent_mm": 50,'
+        ' "divalent_mm": 1.5, "dntp_mm": 0.6}, "cycling": {"steps": [{"kind": "soak"}]}}]}',
+        encoding="utf-8",
+    )
+    with pytest.raises(ProfileError):
+        read_profiles(bad)
+
+
+def test_a_step_that_anneals_and_extends_at_once_gets_both() -> None:
+    """A two-step protocol combines the steps; such a step needs Ta and time (Q5, note 10)."""
+    two_step = replace(
+        Q5,
+        cycling=Cycling(
+            (
+                ProgramStep(StepKind.DENATURATION, (98.0, 98.0), (5.0, 10.0), cycles=(25, 35)),
+                ProgramStep(StepKind.ANNEALING, per_kb=(15.0, 30.0), cycles=(25, 35)),
+            )
+        ),
+    )
+    combined = two_step.pcr_program(two_step.suggest_annealing(70.0, 71.0), 2000)
+    assert combined[1].celsius == (72.0, 72.0)  # 3 °C above 70 °C, at the limit of 72 °C
+    assert combined[1].seconds == (30.0, 60.0)

@@ -19,7 +19,7 @@ from PySide6.QtWidgets import QCheckBox, QComboBox, QMessageBox, QSpinBox
 from gui.appinfo import APP_NAME
 from gui.manage_frame import embed
 from gui.primer_dialogs import PrimerSettingsPage
-from gui.settings import language, set_language
+from gui.settings import language, save_update_settings, set_language, update_settings
 from gui.settings_dialog import SettingsDialog
 from gui.tabs.base import TaskTab
 
@@ -51,6 +51,7 @@ class SettingsTab(TaskTab):
             orf_settings=w.orf_settings,
             methylation=w.methylation,
             language=language(),
+            updates=update_settings(),
         )
         self.primer_page = PrimerSettingsPage(
             w.polymerases.all(), w.polymerase_profile.name, w.binding_rules
@@ -95,13 +96,14 @@ class SettingsTab(TaskTab):
             dialog.methylation(),
             dialog.orf_settings(),
             dialog.language(),
+            dialog.updates(),
         )
 
     def _apply(self) -> None:
         """Set what was changed in the tab; the dialog has checked the pages."""
         w = self.main_window
         values = self._values()
-        profile, rules, ladders, methylation, orfs, chosen_language = values
+        profile, rules, ladders, methylation, orfs, chosen_language, updates = values
         old = self._loaded
         self._loaded = values
         if profile != old[0]:
@@ -116,6 +118,8 @@ class SettingsTab(TaskTab):
             w.set_orf_settings(orfs)
         if chosen_language != old[5]:
             set_language(chosen_language)
+        if updates != old[6]:
+            save_update_settings(*updates)
         self.dialog.set_message(self.tr("Saved."))
         self.title_changed.emit()
 
@@ -160,4 +164,5 @@ class SettingsTab(TaskTab):
             w.methylation,
             w.orf_settings,
             language(),
+            update_settings(),
         )

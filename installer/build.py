@@ -19,6 +19,8 @@ import os
 import shutil
 import subprocess
 import sys
+import sysconfig
+import tomllib
 from importlib import metadata
 from pathlib import Path
 
@@ -41,6 +43,14 @@ MAFFT_SHA256 = "7c3a508c8512af04007d68019c6fbd4ff00d891244b58f87ec9aa0e53fbae8a7
 MAFFT_FOLDER = "mafft-win"
 QM_FILE = PROJECT_ROOT / "gui" / "translations" / "klados_de.qm"
 
+# Licence texts of the bundled packages go to licences/<package>/. PySide6 and shiboken6 ship
+# none; they are used under the LGPL-3.0, whose unchanged text lies here (the GPL-3.0 it builds
+# on is LICENSE).
+LICENCE_FOLDER = "licences"
+LICENCE_NAMES = ("LICENSE", "LICENCE", "COPYING", "NOTICE")
+QT_LICENCE = INSTALLER_DIR / "LGPL-3.0.txt"
+QT_DISTRIBUTIONS = {"pyside6-essentials", "shiboken6"}
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -54,6 +64,7 @@ def main() -> int:
     build_fold_program()
     for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
         shutil.copy(PROJECT_ROOT / name, APP_DIR)
+    bundle_licences()
     if sys.platform == "win32":
         bundle_mafft()
     check_application()
@@ -156,6 +167,67 @@ def build_fold_program() -> None:
     )
     licence = next(file for file in metadata.files("ViennaRNA") if file.name == "COPYING")
     shutil.copyfile(licence.locate(), APP_DIR / FOLD_PROGRAM / "LICENSE-ViennaRNA.txt")
+
+
+def bundle_licences() -> None:
+    """Put the licence texts of the bundled packages and of Python into licences/.
+
+    BSD, MIT and the LGPL allow passing a package on as a program only together with its
+    licence text; THIRD_PARTY_NOTICES.md only names them.
+    """
+    target = APP_DIR / LICENCE_FOLDER
+    shutil.rmtree(target, ignore_errors=True)
+    for name, files in licence_files().items():
+        for source, relative in files:
+            path = target / name / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, path)
+
+
+def licence_files() -> dict[str, list[tuple[Path, Path]]]:
+    """Per bundled package: each licence file, and where it goes below the package's folder."""
+    found: dict[str, list[tuple[Path, Path]]] = {}
+    for dist in bundled_distributions():
+        name = dist.metadata["Name"]
+        if name.lower().replace("_", "-") in QT_DISTRIBUTIONS:
+            found[name] = [(QT_LICENCE, Path(QT_LICENCE.name))]
+            continue
+        files = []
+        for file in dist.files or []:
+            parts = file.parts
+            folder = next((i for i, part in enumerate(parts) if part.endswith(".dist-info")), None)
+            if folder is not None and file.name.upper().startswith(LICENCE_NAMES):
+                files.append((Path(file.locate()), Path(*parts[folder + 1 :])))
+        if not files:
+            raise SystemExit(f"{name} ships no licence file: put its text in installer/ by hand")
+        found[name] = files
+    for folder in (Path(sys.base_prefix), Path(sysconfig.get_path("stdlib"))):
+        if (folder / "LICENSE.txt").is_file():
+            found["Python"] = [(folder / "LICENSE.txt", Path("LICENSE.txt"))]
+            return found
+    raise SystemExit("Python's LICENSE.txt was not found next to the interpreter")
+
+
+def bundled_distributions() -> list[metadata.Distribution]:
+    """Klados's dependencies with theirs, and PyInstaller for its bootloader (its own
+    dependencies only run the build and stay behind)."""
+    from packaging.requirements import Requirement  # comes with PyInstaller
+
+    project = tomllib.loads((PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    wanted = [Requirement(text) for text in project["project"]["dependencies"]]
+    found = {"pyinstaller": metadata.distribution("pyinstaller")}
+    while wanted:
+        requirement = wanted.pop()
+        if requirement.marker and not requirement.marker.evaluate({"extra": ""}):
+            continue
+        try:
+            dist = metadata.distribution(requirement.name)
+        except metadata.PackageNotFoundError:
+            raise SystemExit(f"{requirement.name} is not installed") from None
+        if dist.metadata["Name"].lower() not in found:
+            found[dist.metadata["Name"].lower()] = dist
+            wanted += [Requirement(text) for text in dist.requires or []]
+    return list(found.values())
 
 
 def bundle_mafft() -> None:

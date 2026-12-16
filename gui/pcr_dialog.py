@@ -12,11 +12,14 @@ from typing import TYPE_CHECKING
 from PySide6.QtCore import QLocale, QTimer
 from PySide6.QtWidgets import QComboBox, QPushButton, QTableWidgetItem, QWidget
 
-from core.cloning.pcr import MAX_PRODUCT_SIZE, PcrResult, simulate_pcr
+from core.analysis.polymerase import AnnealingSuggestion
+from core.analysis.primer import melting_temperature
+from core.cloning.pcr import MAX_PRODUCT_SIZE, PcrProduct, PcrResult, simulate_pcr
 from core.model import Primer
 from gui.dialog_frame import StepDialog, form_layout, hint, page, section
 from gui.i18n import message_text
-from gui.primer_dialogs import result_table
+from gui.polymerase_dialogs import program_lines
+from gui.primer_dialogs import details_pane, result_table
 from gui.settings import remember_size
 
 if TYPE_CHECKING:
@@ -62,10 +65,15 @@ class PcrDialog(StepDialog):
                 self.tr("Template"),
             ]
         )
+        self.products_table.itemSelectionChanged.connect(self._show_program)
+        self.program_pane = details_pane()
+        self.program_note = hint()
         body, layout = page(form_widget)
         layout.addWidget(self.advice_label)
         layout.addWidget(section(self.tr("Products")))
         layout.addWidget(self.products_table, stretch=1)
+        layout.addWidget(self.program_pane)
+        layout.addWidget(self.program_note)
         self.add_step(
             self.tr("PCR"),
             body,
@@ -77,7 +85,10 @@ class PcrDialog(StepDialog):
                 "not bind (a restriction site, an overlap, a tag) is in the product and makes "
                 "it longer than the stretch it amplifies; a base where a primer does not pair "
                 "with the template is the primer's, not the template's. The features of the "
-                "template come along. The simulation knows no temperature, cycles or yield. "
+                "template come along. The program below is the one the polymerase profile's "
+                "supplier prints, with the annealing temperature of the two primers and the "
+                "extension time of the product filled in; the simulation itself knows no "
+                "temperature, cycles or yield. "
                 "Add to Gel runs the products next to the digests; Create Record saves the "
                 "chosen product as a file of its own."
             ).format(_count(MAX_PRODUCT_SIZE)),
@@ -132,6 +143,7 @@ class PcrDialog(StepDialog):
         self._timer.stop()
         self._result = self._pair = None
         self.products_table.setRowCount(0)
+        self._show_program()
         self.advice_label.setText("")
         self.set_message("")
         try:
@@ -160,6 +172,32 @@ class PcrDialog(StepDialog):
                 self.products_table.setItem(row, column, QTableWidgetItem(text))
         if result.products:
             self.products_table.selectRow(0)
+
+    def _show_program(self) -> None:
+        """The supplier's PCR program for the product chosen in the table."""
+        self.program_pane.clear()
+        self.program_note.clear()
+        product = self.chosen()
+        profile = self._window.polymerase_profile
+        lines = (
+            program_lines(profile, self._annealing(product), product.size)
+            if product is not None
+            else []
+        )
+        self.program_pane.setPlainText("\n".join(lines))
+        self.program_pane.setVisible(bool(lines))
+        self.program_note.setText(profile.cycling.note if lines else "")
+
+    def _annealing(self, product: PcrProduct) -> AnnealingSuggestion | None:
+        """The Ta for a product, from the Tm of the parts of its primers that anneal."""
+        try:
+            tms = [
+                melting_temperature(site.annealed, self._window.primer_conditions)
+                for site in (product.forward_site, product.reverse_site)
+            ]
+        except ValueError:  # a degenerate primer has no Tm
+            return None
+        return self._window.polymerase_profile.suggest_annealing(*tms)
 
     def chosen(self):
         """The product chosen in the table, or ``None``."""

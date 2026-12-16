@@ -636,18 +636,63 @@ def test_a_style_reaches_what_was_edited_and_keeps_the_rest(session):
     session.set_max_cuts(2)
     styles = {style.name: style for style in built_in_styles()}
     session.apply_style(styles["Grayscale"])
-    # A style only for the looks leaves the enzymes shown alone.
-    assert session.edits.max_cuts == 2
-    session.apply_style(styles["Poster"])
-    assert session.purpose() is Purpose.POSTER and session.edits.max_cuts == 1
     edits = session.edits
+    # A style only for the looks leaves the enzymes shown alone.
+    assert edits.max_cuts == 2
     # The style's fill wins over the single feature's; nothing else of it is lost.
     assert edits.style(f"group:{group}") == Style(italic=True)
     assert edits.texts[group] == plain_runs("AmpR")
-    assert edits.style("role:feature") == Style(
-        text_size=20, bold=True, leader="#0b0b0b", line="#333333", line_width=1.0
-    )
+    assert edits.style("role:feature") == Style(text_size=20, line="#333333", line_width=1.0)
     assert edits.style("class:coding").fill == "#4d4d4d"
+
+
+def test_another_style_takes_the_place_of_the_one_before(session):
+    group = coding(session)[0]
+    session.select([group])
+    session.set_style("Fill", fill="#123456")
+    styles = {style.name: style for style in built_in_styles()}
+    session.apply_style(styles["Grayscale"])
+    session.apply_style(styles["Overview"])
+    session.apply_style(styles["Poster"])
+    edits = session.edits
+    assert session.purpose() is Purpose.POSTER and edits.max_cuts == 1
+    # Nothing of Grayscale or Overview stays; the fill Grayscale took is back.
+    assert edits.style("class:coding").fill is None
+    assert edits.style("role:feature") == Style(bold=True, leader="#0b0b0b")
+    assert not edits.style("role:enzyme").hidden
+    assert edits.style(f"group:{group}").fill == "#123456"
+    # Also after going back a step.
+    session.undo()
+    session.apply_style(styles["Grayscale"])
+    assert not session.edits.style("role:enzyme").hidden
+    # After a change of one's own, a style is laid over what is there.
+    session.set_text(group, plain_runs("AmpR"))
+    session.apply_style(styles["Overview"])
+    assert session.edits.style("class:coding").fill == "#4d4d4d"
+
+
+def test_the_style_a_map_starts_with_gives_way_to_another(source):
+    styles = {style.name: style for style in built_in_styles()}
+    session = MapEditSession(source, styles["Overview"].applied_to(NO_EDITS, circular=True))
+    session.apply_style(styles["Grayscale"])
+    assert not session.edits.style("role:enzyme").hidden
+
+
+def test_the_side_panel_is_not_cut_off_by_its_scroll_bar(session, qapp):
+    from gui.map_editor_inspector import Inspector
+
+    inspector = Inspector()
+    inspector.set_session(session)
+    inspector.show()
+    # Opened after the panel took its width, and wider than the page was.
+    inspector.details_button.setChecked(True)
+    for groups in ([], [coding(session)[0]]):
+        session.select(groups)
+        inspector.resize(inspector.minimumWidth(), 200)
+        qapp.processEvents()
+        assert inspector.verticalScrollBar().isVisible()
+        assert inspector.widget().width() <= inspector.viewport().width()
+    inspector.close()
 
 
 def test_every_change_can_be_undone_and_redone(session):

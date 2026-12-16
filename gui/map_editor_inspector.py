@@ -482,6 +482,7 @@ class Inspector(QScrollArea):
         # Outline and leader of a feature are seldom changed; of a line they are the thing.
         self.lines_button = _expander(_tr("Lines"))
         self.lines_button.toggled.connect(lambda _shown: self._place_lines())
+        self.lines_button.toggled.connect(lambda _shown: self._fit_width())
         self.lines_box = _folded(self.line_row, self.dash_row, self.leader_row)
         layout.addWidget(self.lines_button)
         layout.addWidget(self.lines_box)
@@ -666,6 +667,7 @@ class Inspector(QScrollArea):
         )
         self.details.hide()
         self.details_button.toggled.connect(self.details.setVisible)
+        self.details_button.toggled.connect(lambda _shown: self._fit_width())
         layout.addWidget(self.details_button)
         layout.addWidget(self.details)
         layout.addStretch(1)
@@ -717,10 +719,14 @@ class Inspector(QScrollArea):
             current = page is self.pages.currentWidget()
             policy = QSizePolicy.Policy.Preferred if current else QSizePolicy.Policy.Ignored
             page.setSizePolicy(QSizePolicy.Policy.Preferred, policy)
-        # As wide as the controls need in the font and style at hand, never narrower again.
+        self._fit_width()
+
+    def _fit_width(self) -> None:
+        """As wide as the controls need in the font and style at hand, with room for the
+        scroll bar, never narrower again. The pages are as wide as the widest of them."""
         room = self.verticalScrollBar().sizeHint().width() + 2 * self.frameWidth() + 2
         self.pages.currentWidget().layout().activate()
-        needed = self.pages.currentWidget().minimumSizeHint().width() + room
+        needed = self.pages.minimumSizeHint().width() + room
         self.setMinimumWidth(max(self.minimumWidth(), needed))
         self.pages.adjustSize()
 

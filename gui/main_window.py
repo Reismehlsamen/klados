@@ -188,6 +188,7 @@ from gui.table_style import MAX_CHARACTERS_WIDE, style_table
 from gui.tabs.base import TaskTab
 from gui.tool_panel import ToolPanel
 from gui.translation_dialog import TranslationDialog
+from gui.update_commands import UpdateCommands
 from gui.welcome import WelcomePage
 from gui.work_area import WorkArea
 
@@ -208,6 +209,7 @@ class MainWindow(
     MapEditorCommands,
     FigureCommands,
     LibraryCommands,
+    UpdateCommands,
     QMainWindow,
 ):
     def __init__(self, parent: QWidget | None = None) -> None:
@@ -248,6 +250,7 @@ class MainWindow(
         self._build_map_editor_actions()
         self._build_figure_actions()
         self._build_library_actions()
+        self._build_update_actions()
         self._build_central_widget()
         for update in (
             self.update_digest_actions,
@@ -1801,6 +1804,7 @@ class MainWindow(
             *self._pairwise_menu_items(),
             *self._multiple_menu_items(),
             *self._library_menu_items(),
+            *self._update_menu_items(),
             *own_tail,
         ]
 
@@ -2532,6 +2536,7 @@ class MainWindow(
                 tab.close()  # stops what still runs in it, such as MAFFT or a fold
             save_window_geometry(self.saveGeometry())
             event.accept()
+            self._run_pending_setup()
         else:
             event.ignore()
 

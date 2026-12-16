@@ -14,6 +14,8 @@ from pathlib import Path
 import pytest
 from PySide6.QtCore import QLocale
 
+from core.analysis.polymerase import STANDARD_PROFILE
+from core.analysis.primer import melting_temperature
 from core.io import FileFormat, write_file
 from core.model import Primer, SequenceRecord
 from core.model.alphabet import reverse_complement
@@ -194,3 +196,53 @@ def test_a_lane_without_a_shown_file_says_so(window: MainWindow) -> None:
     window.add_pcr_lane(Primer("F", FORWARD), Primer("R", REVERSE))
     assert window.statusBar().currentMessage()
     assert not window.task_tabs
+
+
+def test_the_dialog_shows_the_program_of_the_profile_for_the_chosen_product(
+    templated: MainWindow,
+) -> None:
+    templated.set_polymerase_profile("Q5 High-Fidelity")
+    profile = templated.polymerase_profile
+    dialog = _dialog(templated, FORWARD, REVERSE)
+    lines = dialog.program_pane.toPlainText().splitlines()
+    assert profile.name in lines[0]
+    assert QLocale().toString(PRODUCT) in lines[0]
+    # The Ta is the one of the annealed parts, not of the primers with their tails.
+    annealed = [FORWARD[len(FORWARD_TAIL) :], REVERSE[len(REVERSE_TAIL) :]]
+    tms = [melting_temperature(part, templated.primer_conditions) for part in annealed]
+    expected = profile.suggest_annealing(*tms).temperature
+    assert expected is not None
+    annealing = next(line for line in lines if "°C" in line and line.strip().startswith("Anneal"))
+    assert QLocale().toString(expected, "f", 0) in annealing
+    # 20-30 s/kb of 227 bp, each rounded up to the second, and the note of the protocol.
+    extension = next(line for line in lines if line.strip().startswith("Extension"))
+    assert extension.endswith("5\u20137 s")
+    assert "10 s/kb" in dialog.program_note.text()
+
+
+def test_without_a_product_there_is_no_program(templated: MainWindow) -> None:
+    dialog = _dialog(templated, FORWARD, FORWARD)
+    assert dialog.products_table.rowCount() == 0
+    assert dialog.program_pane.toPlainText() == ""
+    assert dialog.program_note.text() == ""
+
+
+def test_a_profile_without_a_protocol_shows_no_program(templated: MainWindow) -> None:
+    templated.set_polymerase_profile(STANDARD_PROFILE)
+    dialog = _dialog(templated, FORWARD, REVERSE)
+    assert dialog.products_table.rowCount() == 1
+    assert dialog.program_pane.toPlainText() == ""
+    assert not dialog.program_pane.isVisible()
+
+
+def test_a_degenerate_primer_leaves_the_range_of_the_protocol(templated: MainWindow) -> None:
+    """A degenerate primer has no Tm, so the annealing step keeps the protocol's range."""
+    templated.set_polymerase_profile("Q5 High-Fidelity")
+    annealed = FORWARD[len(FORWARD_TAIL) :]
+    degenerate = FORWARD_TAIL + annealed[:10] + ("R" if annealed[10] in "AG" else "Y")
+    degenerate += annealed[11:]
+    dialog = _dialog(templated, degenerate, REVERSE)
+    assert dialog.products_table.rowCount() == 1
+    lines = dialog.program_pane.toPlainText().splitlines()
+    annealing = next(line for line in lines if line.strip().startswith("Anneal"))
+    assert "50\u201372 °C" in annealing

@@ -430,3 +430,33 @@ def map_lines_shown() -> bool:
 
 def save_map_lines_shown(shown: bool) -> None:
     settings().setValue(_MAP_LINES_KEY, bool(shown))
+
+
+_UPDATE_CHECK_KEY = "updates/check_at_start"
+_UPDATE_INSTALL_KEY = "updates/install"
+_UPDATE_LAST_CHECK_KEY = "updates/last_check"
+# Ask before installing an update, or install it when Klados closes.
+UPDATE_INSTALL_MODES = ("ask", "on_exit")
+
+
+def update_settings() -> tuple[bool, str]:
+    """Whether Klados checks for updates at start, and the install mode."""
+    store = settings()
+    mode = str(store.value(_UPDATE_INSTALL_KEY, "ask"))
+    check = _flag(store.value(_UPDATE_CHECK_KEY, True))
+    return check, mode if mode in UPDATE_INSTALL_MODES else "ask"
+
+
+def save_update_settings(check_at_start: bool, mode: str) -> None:
+    store = settings()
+    store.setValue(_UPDATE_CHECK_KEY, bool(check_at_start))
+    store.setValue(_UPDATE_INSTALL_KEY, mode)
+
+
+def last_update_check() -> str:
+    """The day of the last check at start, ISO, or ``""``."""
+    return str(settings().value(_UPDATE_LAST_CHECK_KEY, ""))
+
+
+def save_last_update_check(day: str) -> None:
+    settings().setValue(_UPDATE_LAST_CHECK_KEY, day)

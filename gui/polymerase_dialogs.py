@@ -26,6 +26,8 @@ from core.analysis.polymerase import (
     AnnealingSuggestion,
     PolymeraseProfile,
     ProfileError,
+    ProgramStep,
+    StepKind,
     copy_profile,
 )
 from core.analysis.primer import Conditions
@@ -104,6 +106,95 @@ def suggestion_text(suggestion: AnnealingSuggestion) -> str:
     if suggestion.starting_point:
         text += " " + _tr("\u2013 start of a gradient")
     return text
+
+
+def _range_text(low: float, high: float, decimals: int = 0) -> str:
+    """``30`` where both are the same, else ``25\u201335``."""
+    if low == high:
+        return _number(low, decimals)
+    return f"{_number(low, decimals)}\u2013{_number(high, decimals)}"
+
+
+def _step_name(kind: StepKind) -> str:
+    return {
+        StepKind.INITIAL_DENATURATION: _tr("Initial denaturation"),
+        StepKind.DENATURATION: _tr("Denaturation"),
+        StepKind.ANNEALING: _tr("Annealing"),
+        StepKind.EXTENSION: _tr("Extension"),
+        StepKind.FINAL_EXTENSION: _tr("Final extension"),
+        StepKind.HOLD: _tr("Hold"),
+    }[kind]
+
+
+def _time_text(step: ProgramStep) -> str:
+    """``30 s``, ``5\u201310 s``, ``2 min``, ``20\u201330 s/kb``; ``\u221e`` for a hold."""
+    if step.seconds is None:
+        if step.per_kb is None:
+            return "∞"
+        low, high = step.per_kb
+        return _tr("{0} s/kb").format(_range_text(low, high))
+    low, high = step.seconds
+    if low == high:
+        return _one_time(low)
+    if high < 60:
+        return _tr("{0} s").format(_range_text(low, high))
+    if low % 60 == 0 and high % 60 == 0:
+        return _tr("{0} min").format(_range_text(low / 60, high / 60))
+    return f"{_one_time(low)}\u2013{_one_time(high)}"
+
+
+def _one_time(seconds: float) -> str:
+    if seconds < 60:
+        return _tr("{0} s").format(_number(seconds, 0))
+    minutes, rest = (float(part) for part in divmod(int(seconds), 60))
+    if rest == 0:
+        return _tr("{0} min").format(_number(minutes, 0))
+    return _tr("{0} min {1} s").format(_number(minutes, 0), _number(rest, 0))
+
+
+def _celsius_text(celsius: tuple[float, float] | None) -> str:
+    if celsius is None:
+        return "\u2013"
+    low, high = celsius
+    if low == high:
+        return _tr("{0} °C").format(_number(low, 0))
+    return _tr("{0}\u2013{1} °C").format(_number(low, 0), _number(high, 0))
+
+
+def program_lines(
+    profile: PolymeraseProfile,
+    annealing: AnnealingSuggestion | None = None,
+    product_bp: int | None = None,
+) -> list[str]:
+    """The supplier's PCR program for a product, as lines for a details pane.
+
+    Empty for a profile without a published protocol. Steps that run more than once are
+    grouped under the number of cycles.
+    """
+    steps = profile.pcr_program(annealing, product_bp)
+    if not steps:
+        return []
+    header = (
+        _tr("PCR program ({0}, product {1} bp)").format(
+            profile.name, QLocale().toString(product_bp)
+        )
+        if product_bp is not None
+        else _tr("PCR program ({0})").format(profile.name)
+    )
+    width = max(len(_step_name(step.kind)) for step in steps) + 2
+    lines = [header]
+    cycles: tuple[int, int] = (1, 1)
+    for step in steps:
+        if step.cycles != cycles:
+            cycles = step.cycles
+            if cycles != (1, 1):
+                low, high = (float(part) for part in cycles)
+                count = _range_text(low, high)
+                lines.append("  " + _tr("{0} cycles").format(count))
+        indent = "    " if step.cycles != (1, 1) else "  "
+        name = _step_name(step.kind).ljust(width + len("  ") - len(indent))
+        lines.append(f"{indent}{name} {_celsius_text(step.celsius):>9}  {_time_text(step)}")
+    return lines
 
 
 def profile_html(profile: PolymeraseProfile, quiet: str) -> str:
@@ -292,6 +383,7 @@ class ProfileEditor(StepDialog):
             description=self.description_edit.text().strip(),
             magnesium_salt=self.salt_combo.currentText().strip() or "MgCl2",
             additives=self._profile.additives,
+            cycling=self._profile.cycling,
             assumed=assumed,
             source=self.source_edit.toPlainText().strip(),
             correction=self.correction_box.value(),

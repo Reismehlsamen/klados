@@ -45,6 +45,21 @@ A profile can carry a ``correction`` in °C from the lab's own gradient PCRs, wi
 of where it comes from; it is added to the suggested Ta. Own lab results are an
 admissible source.
 
+Cycling program
+===============
+
+A profile can also hold the supplier's routine PCR protocol as a list of steps
+(``Cycling``), each with its temperature, its time and how often it runs, all as the
+printed low-high range. Two values are not in the protocol but in the reaction:
+
+- the annealing temperature, which comes from the rule above (without a Ta the step keeps
+  the range of the protocol's cycling table);
+- the extension time, which the protocol gives per kb; ``pcr_program`` works it out for
+  the product and keeps the protocol's shortest time where it names one.
+
+Nothing is derived beyond that: there is no number here that a protocol does not print,
+and a profile without a published protocol has no program. Times are in seconds.
+
 Profiles that come with the program
 ===================================
 
@@ -68,7 +83,7 @@ A few common polymerases, from the suppliers' public protocols (read 2026-11-18)
   E0555, version 5.0_7/25, which covers the Q5 High-Fidelity 2X Master Mix: 2 mM Mg2+ at
   1X, 200 uM of each dNTP, primers 0.5 uM. "Typically, use a 10-30 second annealing step at
   3 °C above the Tm of the lower Tm primer"; the cycling table gives 50-72 °C, and for
-  high-Tm primers a two-step protocol is possible. The 1X reaction with the 5X Q5 Reaction
+  high-Tm primer pairs a two-step protocol is possible. The 1X reaction with the 5X Q5 Reaction
   Buffer (M0491) has the same Mg2+, dNTPs and primers; its protocol page could not be read
   automatically. The buffer's salt is proprietary.
 
@@ -81,6 +96,7 @@ import json
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
+from enum import Enum
 from pathlib import Path
 
 from core.analysis.primer import Conditions
@@ -141,6 +157,68 @@ class AnnealingSuggestion:
     corrected_by: float = 0.0
 
 
+class StepKind(Enum):
+    """The steps of a PCR program, in the order they run."""
+
+    INITIAL_DENATURATION = "initial_denaturation"
+    DENATURATION = "denaturation"
+    ANNEALING = "annealing"
+    EXTENSION = "extension"
+    FINAL_EXTENSION = "final_extension"
+    HOLD = "hold"
+
+
+@dataclass(frozen=True, slots=True)
+class ProgramStep:
+    """One step of a PCR program; temperatures and times are low-high as printed.
+
+    ``celsius`` is None for an annealing step, whose temperature comes from the annealing
+    rule. ``seconds`` is None for a hold and for an extension step, which carries
+    ``per_kb`` instead and never runs shorter than ``minimum_seconds``.
+    """
+
+    kind: StepKind
+    celsius: tuple[float, float] | None = None
+    seconds: tuple[float, float] | None = None
+    per_kb: tuple[float, float] | None = None
+    minimum_seconds: float = 0.0
+    cycles: tuple[int, int] = (1, 1)
+
+    def __post_init__(self) -> None:
+        for name in ("celsius", "seconds", "per_kb", "cycles"):
+            value = getattr(self, name)
+            if value is None:
+                continue
+            low, high = value
+            if not (math.isfinite(low) and math.isfinite(high)):
+                raise ProfileError(f"the {name} of a {self.kind.value} step must be numbers")
+            if low > high:
+                raise ProfileError(f"the {name} of a {self.kind.value} step runs high to low")
+        if not math.isfinite(self.minimum_seconds):
+            raise ProfileError("the shortest time of a step must be a number")
+
+    def timed(self, product_bp: int | None) -> ProgramStep:
+        """This step with the time for a product of ``product_bp`` worked out."""
+        if self.per_kb is None or product_bp is None:
+            return self
+        seconds = tuple(
+            float(max(self.minimum_seconds, math.ceil(rate * product_bp / 1000)))
+            for rate in self.per_kb
+        )
+        return replace(self, seconds=(seconds[0], seconds[1]))
+
+
+@dataclass(frozen=True, slots=True)
+class Cycling:
+    """The supplier's routine PCR protocol, with what its table does not say in words."""
+
+    steps: tuple[ProgramStep, ...] = ()
+    note: str = ""
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "steps", tuple(self.steps))
+
+
 @dataclass(frozen=True, slots=True)
 class PolymeraseProfile:
     """Buffer conditions and annealing rule of a polymerase, with their source.
@@ -153,6 +231,7 @@ class PolymeraseProfile:
     name: str
     conditions: Conditions
     annealing: AnnealingRule = field(default_factory=AnnealingRule)
+    cycling: Cycling = field(default_factory=Cycling)
     supplier: str = ""
     description: str = ""
     magnesium_salt: str = "MgCl2"
@@ -190,6 +269,36 @@ class PolymeraseProfile:
             value, lower, self.name, clamped, rule.starting_point, self.correction
         )
 
+    def pcr_program(
+        self,
+        annealing: AnnealingSuggestion | None = None,
+        product_bp: int | None = None,
+    ) -> tuple[ProgramStep, ...]:
+        """The supplier's program for a product of ``product_bp``, with the Ta filled in.
+
+        Empty for a profile without a published protocol. Without a Ta the annealing step
+        keeps the range of the protocol, without a length the extension step its per kb.
+        """
+        steps = []
+        for printed in self.cycling.steps:
+            # A two-step protocol anneals and extends in one step: it needs both.
+            step = printed.timed(product_bp)
+            if step.kind is StepKind.ANNEALING and step.celsius is None:
+                step = replace(step, celsius=self._annealing_celsius(annealing))
+            steps.append(step)
+        return tuple(steps)
+
+    def _annealing_celsius(
+        self, annealing: AnnealingSuggestion | None
+    ) -> tuple[float, float] | None:
+        """The Ta as a range: the suggestion, else the range the protocol's table gives."""
+        if annealing is not None and annealing.temperature is not None:
+            return (annealing.temperature, annealing.temperature)
+        rule = self.annealing
+        if rule.minimum is None or rule.maximum is None:
+            return None
+        return (rule.minimum, rule.maximum)
+
 
 def _standard() -> PolymeraseProfile:
     return PolymeraseProfile(
@@ -209,6 +318,72 @@ _GOTAQ_RULE = AnnealingRule(
 )
 
 
+def _gotaq_cycling(initial: ProgramStep, shortest: float, extra: str = "") -> Cycling:
+    """A GoTaq program; the mixes differ in their initial step and shortest times."""
+    return Cycling(
+        (
+            initial,
+            ProgramStep(StepKind.DENATURATION, initial.celsius, (shortest, 60.0), cycles=(25, 30)),
+            ProgramStep(StepKind.ANNEALING, None, (shortest, 60.0), cycles=(25, 30)),
+            ProgramStep(StepKind.EXTENSION, (72.0, 74.0), per_kb=(60.0, 60.0), cycles=(25, 30)),
+            ProgramStep(StepKind.FINAL_EXTENSION, (72.0, 74.0), (300.0, 300.0)),
+            ProgramStep(StepKind.HOLD, (4.0, 4.0)),
+        ),
+        note="Occasionally up to 40 cycles, especially to detect low-copy targets. The "
+        "annealing temperature is where to start: go up in steps of 1 °C." + extra,
+    )
+
+
+_GOTAQ_CYCLING = _gotaq_cycling(
+    ProgramStep(StepKind.INITIAL_DENATURATION, (95.0, 95.0), (120.0, 120.0)), 30.0
+)
+_GOTAQ_HOT_START_CYCLING = _gotaq_cycling(
+    ProgramStep(StepKind.INITIAL_DENATURATION, (94.0, 95.0), (120.0, 120.0)),
+    15.0,
+    " The initial 2 minutes are needed to activate the enzyme; the reaction is set up at "
+    "room temperature.",
+)
+
+
+_PFU_CYCLING = Cycling(
+    (
+        ProgramStep(StepKind.INITIAL_DENATURATION, (95.0, 95.0), (60.0, 120.0)),
+        ProgramStep(StepKind.DENATURATION, (95.0, 95.0), (30.0, 60.0), cycles=(25, 35)),
+        ProgramStep(StepKind.ANNEALING, None, (30.0, 30.0), cycles=(25, 35)),
+        ProgramStep(
+            StepKind.EXTENSION,
+            (72.0, 74.0),
+            per_kb=(120.0, 120.0),
+            minimum_seconds=120.0,
+            cycles=(25, 35),
+        ),
+        ProgramStep(StepKind.FINAL_EXTENSION, (72.0, 74.0), (300.0, 300.0)),
+        ProgramStep(StepKind.HOLD, (4.0, 4.0)),
+    ),
+    note="The table is for products of 200-2000 bp, where it gives 2-4 minutes for the "
+    "extension; about 2 minutes per kb is its footnote. More than 2 minutes of initial "
+    "denaturation can lower the yield. The table was optimised for a Perkin-Elmer "
+    "Model 480 or a comparable cycler.",
+)
+
+
+_Q5_CYCLING = Cycling(
+    (
+        ProgramStep(StepKind.INITIAL_DENATURATION, (98.0, 98.0), (30.0, 30.0)),
+        ProgramStep(StepKind.DENATURATION, (98.0, 98.0), (5.0, 10.0), cycles=(25, 35)),
+        ProgramStep(StepKind.ANNEALING, None, (10.0, 30.0), cycles=(25, 35)),
+        ProgramStep(StepKind.EXTENSION, (72.0, 72.0), per_kb=(20.0, 30.0), cycles=(25, 35)),
+        ProgramStep(StepKind.FINAL_EXTENSION, (72.0, 72.0), (120.0, 120.0)),
+        ProgramStep(StepKind.HOLD, (4.0, 10.0)),
+    ),
+    note="The 20-30 s/kb are for complex, genomic templates: 10 s/kb is enough for a "
+    "simple template (plasmid, E. coli) or a product under 1 kb, cDNA may need 40 s/kb, "
+    "and products over 6 kb 40-50 s/kb. Genomic templates want 30-35 cycles. For a pair "
+    "of high-Tm primers, two-step cycling without a separate annealing step can be used "
+    "(15-30 s/kb at 72 °C). An initial denaturation of up to 3 minutes is possible.",
+)
+
+
 def built_in_profiles() -> tuple[PolymeraseProfile, ...]:
     """The profiles that come with the program, standard first (see the module header)."""
     return (
@@ -217,6 +392,7 @@ def built_in_profiles() -> tuple[PolymeraseProfile, ...]:
             "GoTaq Master Mix",
             Conditions(oligo_nm=550, monovalent_mm=50, divalent_mm=1.5, dntp_mm=0.8),
             _GOTAQ_RULE,
+            _GOTAQ_CYCLING,
             supplier="Promega",
             description="GoTaq Green and Colorless Master Mix, also G2; not the G2 Hot "
             "Start mixes, which have more Mg2+.",
@@ -229,6 +405,7 @@ def built_in_profiles() -> tuple[PolymeraseProfile, ...]:
             "GoTaq G2 Hot Start Master Mix",
             Conditions(oligo_nm=550, monovalent_mm=50, divalent_mm=2.0, dntp_mm=0.8),
             _GOTAQ_RULE,
+            _GOTAQ_HOT_START_CYCLING,
             supplier="Promega",
             description="GoTaq G2 Hot Start Green and Colorless Master Mix.",
             assumed=frozenset({"monovalent_mm", "oligo_nm"}),
@@ -245,6 +422,7 @@ def built_in_profiles() -> tuple[PolymeraseProfile, ...]:
                 note="The protocol gives no rule; the annealing temperature depends on "
                 "the primers. Its cycling table gives 42-65 °C.",
             ),
+            _PFU_CYCLING,
             supplier="Promega",
             description="Pfu DNA Polymerase with its 10X Reaction Buffer with MgSO4.",
             magnesium_salt="MgSO4",
@@ -259,9 +437,11 @@ def built_in_profiles() -> tuple[PolymeraseProfile, ...]:
                 offset=3.0,
                 minimum=50.0,
                 maximum=72.0,
-                note="3 °C above the Tm of the primer with the lower Tm; at 72 °C and "
-                "above, a two-step protocol without annealing step is possible.",
+                note="3 °C above the Tm of the primer with the lower Tm; for a pair of "
+                "high-Tm primers, two-step cycling without a separate annealing step is "
+                "possible.",
             ),
+            _Q5_CYCLING,
             supplier="New England Biolabs",
             description="Q5 High-Fidelity DNA Polymerase with Q5 Reaction Buffer, and "
             "the Q5 High-Fidelity 2X Master Mix; without the GC Enhancer.",
@@ -294,6 +474,20 @@ def profile_to_dict(profile: PolymeraseProfile) -> dict:
             "starting_point": rule.starting_point,
             "note": rule.note,
         },
+        "cycling": {
+            "steps": [
+                {
+                    "kind": step.kind.value,
+                    "celsius": list(step.celsius) if step.celsius else None,
+                    "seconds": list(step.seconds) if step.seconds else None,
+                    "per_kb": list(step.per_kb) if step.per_kb else None,
+                    "minimum_seconds": step.minimum_seconds,
+                    "cycles": list(step.cycles),
+                }
+                for step in profile.cycling.steps
+            ],
+            "note": profile.cycling.note,
+        },
         "correction": profile.correction,
         "correction_note": profile.correction_note,
         "source": profile.source,
@@ -312,6 +506,11 @@ def profile_from_dict(data: dict) -> PolymeraseProfile:
             starting_point=bool(rule_data.get("starting_point", False)),
             note=str(rule_data.get("note", "")),
         )
+        cycling_data = data.get("cycling", {})
+        cycling = Cycling(
+            steps=tuple(_step_from_dict(item) for item in cycling_data.get("steps", [])),
+            note=str(cycling_data.get("note", "")),
+        )
         additives = tuple(
             Additive(str(a["name"]), float(a["amount"]), str(a["unit"]))
             for a in data.get("additives", [])
@@ -320,6 +519,7 @@ def profile_from_dict(data: dict) -> PolymeraseProfile:
             name=str(data["name"]),
             conditions=conditions,
             annealing=rule,
+            cycling=cycling,
             supplier=str(data.get("supplier", "")),
             description=str(data.get("description", "")),
             magnesium_salt=str(data.get("magnesium_salt", "MgCl2")),
@@ -331,6 +531,34 @@ def profile_from_dict(data: dict) -> PolymeraseProfile:
         )
     except (KeyError, TypeError, ValueError, AttributeError) as exc:
         raise ProfileError(f"not a valid polymerase profile: {exc}") from exc
+
+
+def _step_from_dict(data: dict) -> ProgramStep:
+    """Raises ``ProfileError`` for anything that is not a step of a program."""
+    try:
+        kind = StepKind(data["kind"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ProfileError(f"not a step of a PCR program: {exc}") from exc
+    cycles = _pair(data.get("cycles")) or (1.0, 1.0)
+    return ProgramStep(
+        kind=kind,
+        celsius=_pair(data.get("celsius")),
+        seconds=_pair(data.get("seconds")),
+        per_kb=_pair(data.get("per_kb")),
+        minimum_seconds=float(data.get("minimum_seconds", 0.0) or 0.0),
+        cycles=(int(cycles[0]), int(cycles[1])),
+    )
+
+
+def _pair(value: object) -> tuple[float, float] | None:
+    """A low-high pair as JSON holds it; raises ``ProfileError`` for anything else."""
+    if value is None:
+        return None
+    try:
+        low, high = value  # type: ignore[misc]
+        return (float(low), float(high))
+    except (TypeError, ValueError) as exc:
+        raise ProfileError(f"not a pair of numbers: {value!r}") from exc
 
 
 def _number_or_none(value: object) -> float | None:

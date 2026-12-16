@@ -226,7 +226,7 @@
 <context>
     <name>AlphaFoldLookup</name>
     <message>
-        <location filename="../alphafold_lookup.py" line="+65"/>
+        <location filename="../alphafold_lookup.py" line="+66"/>
         <source>no answer in time</source>
         <translation>keine Antwort in angemessener Zeit</translation>
     </message>
@@ -840,7 +840,7 @@
 <context>
     <name>DesignDialog</name>
     <message>
-        <location filename="../primer_dialogs.py" line="+470"/>
+        <location filename="../primer_dialogs.py" line="+472"/>
         <source>e.g. tetA</source>
         <translation>z. B. tetA</translation>
     </message>
@@ -850,13 +850,13 @@
         <translation>Entwerfen</translation>
     </message>
     <message>
-        <location line="-19"/>
+        <location line="-20"/>
         <source>PCR Primers</source>
         <extracomment>The details pane grows with its text up to this many lines, then scrolls.</extracomment>
         <translation>PCR-Primer</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>Primers</source>
         <translation>Primer</translation>
     </message>
@@ -937,7 +937,7 @@
         <translation>primer3 hat kein Paar gefunden.</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+54"/>
         <source>Give the pair a name.</source>
         <translation>Dem Paar einen Namen geben.</translation>
     </message>
@@ -950,7 +950,7 @@
 <context>
     <name>DesignSettingsBox</name>
     <message>
-        <location line="-296"/>
+        <location line="-306"/>
         <source>Primers start exactly at the ends of the region</source>
         <translation>Primer beginnen genau an den Enden des Bereichs</translation>
     </message>
@@ -1913,7 +1913,7 @@ Doppelklick auf einen Qualifier, um ihn zu ändern.</translation>
 <context>
     <name>GatewayCommands</name>
     <message>
-        <location filename="../gateway_commands.py" line="+19"/>
+        <location filename="../gateway_commands.py" line="+22"/>
         <source>Gate&amp;way BP/LR...</source>
         <translation>Gate&amp;way BP/LR...</translation>
     </message>
@@ -3363,7 +3363,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../main_window.py" line="+468"/>
+        <location filename="../main_window.py" line="+471"/>
         <location line="+6"/>
         <source>Cannot open file</source>
         <translation>Datei kann nicht geöffnet werden</translation>
@@ -3541,7 +3541,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>Das Protein des gewählten Features oder der gewählten Basen zeigen</translation>
     </message>
     <message>
-        <location line="+338"/>
+        <location line="+339"/>
         <source>Feature</source>
         <translation>Feature</translation>
     </message>
@@ -3593,7 +3593,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>linear</translation>
     </message>
     <message>
-        <location line="-832"/>
+        <location line="-833"/>
         <source>Map</source>
         <translation>Karte</translation>
     </message>
@@ -3604,12 +3604,12 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
     </message>
     <message>
         <location line="+6"/>
-        <location line="+743"/>
+        <location line="+744"/>
         <source>Sequence</source>
         <translation>Sequenz</translation>
     </message>
     <message>
-        <location line="-723"/>
+        <location line="-724"/>
         <source>Features</source>
         <translation>Features</translation>
     </message>
@@ -3965,7 +3965,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>Über &amp;Qt</translation>
     </message>
     <message>
-        <location line="+108"/>
+        <location line="+109"/>
         <source>&amp;File</source>
         <translation>&amp;Datei</translation>
     </message>
@@ -3985,7 +3985,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>FASTA (*.fasta *.faa *.fa)</translation>
     </message>
     <message>
-        <location line="+161"/>
+        <location line="+162"/>
         <source>{0} is open in another tab. Close it there first, then save again.</source>
         <translation>{0} ist in einem anderen Reiter offen. Zuerst dort schließen, dann erneut speichern.</translation>
     </message>
@@ -4022,7 +4022,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Ein eigenes Programm; es darf nur kostenlos weitergegeben werden.</translation>
     </message>
     <message>
-        <location line="-1247"/>
+        <location line="-1249"/>
         <source>Open &amp;Recent</source>
         <translation>&amp;Zuletzt geöffnet</translation>
     </message>
@@ -4057,7 +4057,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Ändern</translation>
     </message>
     <message>
-        <location line="+189"/>
+        <location line="+190"/>
         <source>&amp;Edit</source>
         <translation>&amp;Bearbeiten</translation>
     </message>
@@ -4070,12 +4070,12 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation type="vanished">En&amp;zyme</translation>
     </message>
     <message>
-        <location line="-187"/>
+        <location line="-188"/>
         <source>&amp;Names of Isoschizomers</source>
         <translation>Namen &amp;der Isoschizomere</translation>
     </message>
     <message>
-        <location line="+188"/>
+        <location line="+189"/>
         <source>&amp;View</source>
         <translation>&amp;Ansicht</translation>
     </message>
@@ -4191,7 +4191,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>({0} waren schon dort)</translation>
     </message>
     <message>
-        <location line="+215"/>
+        <location line="+216"/>
         <source>PNG image (*.png)</source>
         <translation>PNG-Bild (*.png)</translation>
     </message>
@@ -4211,7 +4211,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>{0} exportiert</translation>
     </message>
     <message>
-        <location line="-163"/>
+        <location line="-164"/>
         <source>Not a sequence. Search feature names instead?</source>
         <translation>Keine Sequenz. Stattdessen Feature-Namen suchen?</translation>
     </message>
@@ -4221,13 +4221,13 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>{0} hat ungespeicherte Änderungen. Speichern?</translation>
     </message>
     <message>
-        <location line="+55"/>
+        <location line="+56"/>
         <source>Open sequence files</source>
         <translation>Sequenzdateien öffnen</translation>
     </message>
     <message>
-        <location line="-92"/>
-        <location line="+106"/>
+        <location line="-93"/>
+        <location line="+107"/>
         <location line="+22"/>
         <location line="+29"/>
         <source>Cannot save file</source>
@@ -4314,7 +4314,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
 <context>
     <name>MapEditor</name>
     <message>
-        <location filename="../map_editor.py" line="+272"/>
+        <location filename="../map_editor.py" line="+275"/>
         <source>This one</source>
         <translation>Nur dieses</translation>
     </message>
@@ -4355,7 +4355,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     </message>
     <message>
         <location line="+28"/>
-        <location filename="../map_editor_inspector.py" line="+495"/>
+        <location filename="../map_editor_inspector.py" line="+496"/>
         <source>Align</source>
         <translation>Ausrichten</translation>
     </message>
@@ -4369,7 +4369,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <location line="+17"/>
         <location line="+9"/>
         <location filename="../map_editor_inspector.py" line="+7"/>
-        <location line="+291"/>
+        <location line="+296"/>
         <source>Hide</source>
         <translation>Ausblenden</translation>
     </message>
@@ -4392,7 +4392,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     <message>
         <location line="+12"/>
         <location line="+4"/>
-        <location filename="../map_editor_inspector.py" line="-212"/>
+        <location filename="../map_editor_inspector.py" line="-217"/>
         <location line="+24"/>
         <source>Show</source>
         <translation>Zeigen</translation>
@@ -4455,12 +4455,12 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Bild ändern</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+26"/>
         <source>Apply style {0}</source>
         <translation>Stil {0} anwenden</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+23"/>
         <location filename="../map_editor_inspector.py" line="-99"/>
         <source>Reset</source>
         <translation>Zurücksetzen</translation>
@@ -4556,7 +4556,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     </message>
     <message>
         <location line="-16"/>
-        <location filename="../map_editor_inspector.py" line="-531"/>
+        <location filename="../map_editor_inspector.py" line="-532"/>
         <source>Poster</source>
         <translation>Poster</translation>
     </message>
@@ -4659,31 +4659,31 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <location line="+19"/>
         <location line="+209"/>
         <location line="+6"/>
-        <location line="+339"/>
+        <location line="+345"/>
         <location line="+155"/>
         <location line="+10"/>
         <source>Color</source>
         <translation>Farbe</translation>
     </message>
     <message>
-        <location line="-584"/>
+        <location line="-590"/>
         <source>Label</source>
         <translation>Beschriftung</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+592"/>
+        <location line="+598"/>
         <source>Bold</source>
         <translation>Fett</translation>
     </message>
     <message>
-        <location line="-591"/>
-        <location line="+598"/>
+        <location line="-597"/>
+        <location line="+604"/>
         <source>Italic</source>
         <translation>Kursiv</translation>
     </message>
     <message>
-        <location line="-595"/>
+        <location line="-601"/>
         <source>Raise the marked letters</source>
         <translation>Markierte Buchstaben hochstellen</translation>
     </message>
@@ -4701,18 +4701,18 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     <message>
         <location line="+8"/>
         <location line="+72"/>
-        <location line="+183"/>
+        <location line="+184"/>
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location line="-251"/>
-        <location line="+273"/>
+        <location line="-252"/>
+        <location line="+274"/>
         <source>Text size</source>
         <translation>Textgröße</translation>
     </message>
     <message>
-        <location line="-250"/>
+        <location line="-251"/>
         <location line="+37"/>
         <location line="+28"/>
         <source>Automatic</source>
@@ -4721,12 +4721,12 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     <message>
         <location line="-63"/>
         <location line="+2"/>
-        <location line="+528"/>
+        <location line="+534"/>
         <source>Text color</source>
         <translation>Textfarbe</translation>
     </message>
     <message>
-        <location line="-510"/>
+        <location line="-516"/>
         <source>No Fill</source>
         <translation>Keine Füllung</translation>
     </message>
@@ -4762,19 +4762,19 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     </message>
     <message>
         <location line="+2"/>
-        <location line="+303"/>
+        <location line="+309"/>
         <location line="+5"/>
         <source>Line</source>
         <translation>Linie</translation>
     </message>
     <message>
-        <location line="-306"/>
-        <location line="+301"/>
+        <location line="-312"/>
+        <location line="+307"/>
         <source>Outline</source>
         <translation>Umriss</translation>
     </message>
     <message>
-        <location line="-297"/>
+        <location line="-303"/>
         <source>Leader color</source>
         <translation>Farbe der Hinweislinie</translation>
     </message>
@@ -4789,7 +4789,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Linien</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Arrow head</source>
         <translation>Pfeilspitze</translation>
     </message>
@@ -4825,12 +4825,12 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
     </message>
     <message>
         <location line="+14"/>
-        <location line="+301"/>
+        <location line="+306"/>
         <source>Hide Label</source>
         <translation>Beschriftung ausblenden</translation>
     </message>
     <message>
-        <location line="-298"/>
+        <location line="-303"/>
         <source>Take back every change to what is selected</source>
         <translation>Alle Änderungen am Gewählten zurücknehmen</translation>
     </message>
@@ -4929,12 +4929,12 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Was gezeigt wird, nimmt den Platz des Ausgeblendeten ein. Verschobene Beschriftungen bleiben, wo sie sind.</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+29"/>
         <source> mm</source>
         <translation> mm</translation>
     </message>
     <message>
-        <location line="+79"/>
+        <location line="+83"/>
         <source>Hard to read: the contrast is {0}:1, 4.5:1 is the least.</source>
         <translation>Schwer lesbar: Der Kontrast ist {0}:1, nötig sind mindestens 4,5:1.</translation>
     </message>
@@ -7761,7 +7761,7 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
 <context>
     <name>PcrDialog</name>
     <message>
-        <location filename="../pcr_dialog.py" line="+37"/>
+        <location filename="../pcr_dialog.py" line="+40"/>
         <source>Simulate PCR</source>
         <translation>PCR simulieren</translation>
     </message>
@@ -7802,22 +7802,26 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
         <translation>Template</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+8"/>
         <source>Products</source>
         <translation>Produkte</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>PCR</source>
         <translation>PCR</translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>Pick a primer of your list or type its sequence, 5&apos; to 3&apos;. Every product the two primers can make is listed, shortest first, up to {0} bp: a primer binds where its 3&apos; end pairs with the template, on either strand, and two sites make a product when they face each other. The 5&apos; part of a primer that does not bind (a restriction site, an overlap, a tag) is in the product and makes it longer than the stretch it amplifies; a base where a primer does not pair with the template is the primer&apos;s, not the template&apos;s. The features of the template come along. The simulation knows no temperature, cycles or yield. Add to Gel runs the products next to the digests; Create Record saves the chosen product as a file of its own.</source>
-        <translation>Wähle einen Primer aus deiner Liste oder tippe seine Sequenz, 5&apos; nach 3&apos;. Jedes Produkt, das die beiden Primer machen können, steht in der Liste, das kürzeste zuerst, bis {0} bp: Ein Primer bindet dort, wo sein 3&apos;-Ende mit dem Template paart, auf jedem Strang, und zwei Stellen ergeben ein Produkt, wenn sie einander zugewandt sind. Der 5&apos;-Teil eines Primers, der nicht bindet (eine Restriktionsschnittstelle, eine Überlappung, ein Tag), gehört zum Produkt und macht es länger als das amplifizierte Stück; eine Base, an der ein Primer nicht mit dem Template paart, ist die des Primers, nicht die des Templates. Die Features des Templates kommen mit. Die Simulation kennt weder Temperatur noch Zyklen noch Ausbeute. „Zum Gel hinzufügen“ lässt die Produkte neben den Verdaus laufen; „Datensatz erstellen“ speichert das gewählte Produkt als eigene Datei.</translation>
+        <source>Pick a primer of your list or type its sequence, 5&apos; to 3&apos;. Every product the two primers can make is listed, shortest first, up to {0} bp: a primer binds where its 3&apos; end pairs with the template, on either strand, and two sites make a product when they face each other. The 5&apos; part of a primer that does not bind (a restriction site, an overlap, a tag) is in the product and makes it longer than the stretch it amplifies; a base where a primer does not pair with the template is the primer&apos;s, not the template&apos;s. The features of the template come along. The program below is the one the polymerase profile&apos;s supplier prints, with the annealing temperature of the two primers and the extension time of the product filled in; the simulation itself knows no temperature, cycles or yield. Add to Gel runs the products next to the digests; Create Record saves the chosen product as a file of its own.</source>
+        <translation>Wähle einen Primer aus deiner Liste oder tippe seine Sequenz, 5&apos; nach 3&apos;. Jedes Produkt, das die beiden Primer machen können, steht in der Liste, das kürzeste zuerst, bis {0} bp: Ein Primer bindet dort, wo sein 3&apos;-Ende mit dem Template paart, auf jedem Strang, und zwei Stellen ergeben ein Produkt, wenn sie einander zugewandt sind. Der 5&apos;-Teil eines Primers, der nicht bindet (eine Restriktionsschnittstelle, eine Überlappung, ein Tag), gehört zum Produkt und macht es länger als das amplifizierte Stück; eine Base, an der ein Primer nicht mit dem Template paart, ist die des Primers, nicht die des Templates. Die Features des Templates kommen mit. Das Programm darunter ist das, was der Hersteller des Polymerase-Profils abdruckt, mit der Annealing-Temperatur der beiden Primer und der Elongationszeit des Produkts; die Simulation selbst kennt weder Temperatur noch Zyklen noch Ausbeute. „Zum Gel hinzufügen“ lässt die Produkte neben den Verdaus laufen; „Datensatz erstellen“ speichert das gewählte Produkt als eigene Datei.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <source>Pick a primer of your list or type its sequence, 5&apos; to 3&apos;. Every product the two primers can make is listed, shortest first, up to {0} bp: a primer binds where its 3&apos; end pairs with the template, on either strand, and two sites make a product when they face each other. The 5&apos; part of a primer that does not bind (a restriction site, an overlap, a tag) is in the product and makes it longer than the stretch it amplifies; a base where a primer does not pair with the template is the primer&apos;s, not the template&apos;s. The features of the template come along. The simulation knows no temperature, cycles or yield. Add to Gel runs the products next to the digests; Create Record saves the chosen product as a file of its own.</source>
+        <translation type="vanished">Wähle einen Primer aus deiner Liste oder tippe seine Sequenz, 5&apos; nach 3&apos;. Jedes Produkt, das die beiden Primer machen können, steht in der Liste, das kürzeste zuerst, bis {0} bp: Ein Primer bindet dort, wo sein 3&apos;-Ende mit dem Template paart, auf jedem Strang, und zwei Stellen ergeben ein Produkt, wenn sie einander zugewandt sind. Der 5&apos;-Teil eines Primers, der nicht bindet (eine Restriktionsschnittstelle, eine Überlappung, ein Tag), gehört zum Produkt und macht es länger als das amplifizierte Stück; eine Base, an der ein Primer nicht mit dem Template paart, ist die des Primers, nicht die des Templates. Die Features des Templates kommen mit. Die Simulation kennt weder Temperatur noch Zyklen noch Ausbeute. „Zum Gel hinzufügen“ lässt die Produkte neben den Verdaus laufen; „Datensatz erstellen“ speichert das gewählte Produkt als eigene Datei.</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>Create Record</source>
         <translation>Datensatz erstellen</translation>
     </message>
@@ -7837,7 +7841,7 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
         <translation>Primer{0}</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Choose two primers.</source>
         <translation>Zwei Primer wählen.</translation>
     </message>
@@ -7848,7 +7852,7 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
         <translation>keine</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+44"/>
         <source>Choose two primers first.</source>
         <translation>Zuerst zwei Primer wählen.</translation>
     </message>
@@ -7861,13 +7865,13 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
 <context>
     <name>PolymeraseDialogs</name>
     <message>
-        <location filename="../polymerase_dialogs.py" line="+52"/>
-        <location line="+72"/>
+        <location filename="../polymerase_dialogs.py" line="+54"/>
+        <location line="+161"/>
         <source>(assumed)</source>
         <translation>(angenommen)</translation>
     </message>
     <message>
-        <location line="-70"/>
+        <location line="-159"/>
         <source>primer</source>
         <translation>Primer</translation>
     </message>
@@ -7927,7 +7931,79 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
         <translation>– Start eines Gradienten</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+13"/>
+        <source>Initial denaturation</source>
+        <translation>Initiale Denaturierung</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Denaturation</source>
+        <translation>Denaturierung</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Extension</source>
+        <translation>Elongation</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Final extension</source>
+        <translation>Finale Elongation</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hold</source>
+        <translation>Halten</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>{0} s/kb</source>
+        <translation>{0} s/kb</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <location line="+8"/>
+        <source>{0} s</source>
+        <translation>{0} s</translation>
+    </message>
+    <message>
+        <location line="-6"/>
+        <location line="+9"/>
+        <source>{0} min</source>
+        <translation>{0} min</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>{0} min {1} s</source>
+        <translation>{0} min {1} s</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>{0} °C</source>
+        <translation>{0} °C</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>{0}–{1} °C</source>
+        <translation>{0}–{1} °C</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>PCR program ({0}, product {1} bp)</source>
+        <translation>PCR-Programm ({0}, Produkt {1} bp)</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>PCR program ({0})</source>
+        <translation>PCR-Programm ({0})</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>{0} cycles</source>
+        <translation>{0} Zyklen</translation>
+    </message>
+    <message>
+        <location line="+26"/>
         <source>Primer</source>
         <translation>Primer</translation>
     </message>
@@ -7947,7 +8023,8 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
         <translation>Puffer</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-112"/>
+        <location line="+112"/>
         <source>Annealing</source>
         <translation>Annealing</translation>
     </message>
@@ -8445,7 +8522,7 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
 <context>
     <name>PrimerPlanner</name>
     <message>
-        <location filename="../primer_planning.py" line="+118"/>
+        <location filename="../primer_planning.py" line="+122"/>
         <source>Open a sequence first.</source>
         <translation>Zuerst eine Sequenz öffnen.</translation>
     </message>
@@ -8515,7 +8592,7 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
         <translation>Primer, deren Tails die attB-Stellen sind, die eine BP-Reaktion rekombiniert</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>For &amp;Mutagenesis...</source>
         <translation>Für &amp;Mutagenese...</translation>
     </message>
@@ -8592,7 +8669,7 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
 <context>
     <name>PrimerSettingsPage</name>
     <message>
-        <location line="+400"/>
+        <location line="+410"/>
         <source>The profile gives the buffer for Tm, hairpins and dimers and the supplier&apos;s rule for the annealing temperature. Own profiles are made under Primers → Polymerase Profiles.</source>
         <translation>Das Profil gibt den Puffer für Tm, Haarnadeln und Dimere und die Regel des Anbieters für die Annealing-Temperatur. Eigene Profile entstehen unter Primer → Polymerase-Profile.</translation>
     </message>
@@ -8893,7 +8970,7 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
 <context>
     <name>ProfilesDialog</name>
     <message>
-        <location line="+54"/>
+        <location line="+55"/>
         <source>Polymerase Profiles</source>
         <translation>Polymerase-Profile</translation>
     </message>
@@ -9803,7 +9880,7 @@ Die empfohlenen Werte übernehmen und neu entwerfen?
 <context>
     <name>SettingsDialog</name>
     <message>
-        <location filename="../settings_dialog.py" line="+49"/>
+        <location filename="../settings_dialog.py" line="+51"/>
         <location line="+12"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
@@ -9814,7 +9891,7 @@ Die empfohlenen Werte übernehmen und neu entwerfen?
         <translation>Speichern</translation>
     </message>
     <message>
-        <location line="+91"/>
+        <location line="+99"/>
         <source>bp</source>
         <translation>bp</translation>
     </message>
@@ -9824,12 +9901,17 @@ Die empfohlenen Werte übernehmen und neu entwerfen?
         <translation>Das Gel lädt diese Marker, solange kein anderer gewählt ist. Hat ein Verdau Fragmente beider Arten, werden beide Marker geladen: der für lange Fragmente links, der für kurze rechts.</translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-12"/>
         <source>General</source>
         <translation>Allgemein</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
+        <source>With updates checked at start, {0} asks GitHub once a day whether there is a newer version; it sends nothing else. The setup is checked against its checksum before it runs. Help › Check for Updates asks at any time.</source>
+        <translation>Mit „Beim Start nach Updates suchen“ fragt {0} einmal am Tag bei GitHub, ob es eine neuere Version gibt; mehr sendet es nicht. Das Setup wird vor dem Ausführen gegen seine Prüfsumme geprüft. Hilfe › Nach Updates suchen fragt jederzeit.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>Gel</source>
         <translation>Gel</translation>
     </message>
@@ -9864,7 +9946,27 @@ Die empfohlenen Werte übernehmen und neu entwerfen?
         <translation>Gilt nach einem Neustart.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+4"/>
+        <source>Check for updates at start</source>
+        <translation>Beim Start nach Updates suchen</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Ask before installing</source>
+        <translation>Vor dem Installieren fragen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Install when {0} closes</source>
+        <translation>Beim Beenden von {0} installieren</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Updates</source>
+        <translation>Updates</translation>
+    </message>
+    <message>
+        <location line="+24"/>
         <source>Methylation of the DNA</source>
         <translation>Methylierung der DNA</translation>
     </message>
@@ -9914,12 +10016,12 @@ Die empfohlenen Werte übernehmen und neu entwerfen?
         <translation>Keine</translation>
     </message>
     <message>
-        <location line="-125"/>
+        <location line="-141"/>
         <source>Plasmids from the usual E. coli strains (DH5α, TOP10, XL1-Blue ...) are Dam and Dcm methylated; PCR products and DNA from dam- dcm- strains are not. Sites that methylation blocks according to REBASE stay marked in the map and the sequence but are not cut in the virtual digest.</source>
         <translation>Plasmide aus den üblichen E.-coli-Stämmen (DH5α, TOP10, XL1-Blue ...) sind Dam- und Dcm-methyliert, PCR-Produkte und DNA aus Stämmen ohne Dam und Dcm nicht. Schnittstellen, die laut REBASE durch Methylierung blockiert sind, bleiben in Karte und Sequenz markiert, werden im virtuellen Verdau aber nicht geschnitten.</translation>
     </message>
     <message>
-        <location line="+147"/>
+        <location line="+163"/>
         <source>codons</source>
         <translation>Codons</translation>
     </message>
@@ -9959,12 +10061,12 @@ Die empfohlenen Werte übernehmen und neu entwerfen?
         <translation>Auch ORFs, die über das Ende einer linearen Sequenz hinauslaufen</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-174"/>
         <source>An ORF runs from the first start codon after a stop to the next stop in the same frame. ORFs are candidates for coding regions, not genes.</source>
         <translation>Ein ORF reicht vom ersten Startcodon nach einem Stopp bis zum nächsten Stopp im selben Leseraster. ORFs sind Kandidaten für kodierende Bereiche, keine Gene.</translation>
     </message>
     <message>
-        <location line="+170"/>
+        <location line="+186"/>
         <source>(no ladder)</source>
         <translation>(kein Marker)</translation>
     </message>
@@ -9982,12 +10084,12 @@ Die empfohlenen Werte übernehmen und neu entwerfen?
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+27"/>
         <source>Primers</source>
         <translation>Primer</translation>
     </message>
     <message>
-        <location line="+61"/>
+        <location line="+64"/>
         <source>Saved.</source>
         <translation>Gespeichert.</translation>
     </message>
@@ -10452,6 +10554,94 @@ Das dauert {4}. Die Faltung läuft im Hintergrund und lässt sich abbrechen.</tr
     </message>
 </context>
 <context>
+    <name>UpdateCommands</name>
+    <message>
+        <location filename="../update_commands.py" line="+38"/>
+        <source>Check for &amp;Updates...</source>
+        <translation>Nach &amp;Updates suchen...</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Checking for updates...</source>
+        <translation>Suche nach Updates...</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>{0} {1} is the latest version.</source>
+        <translation>{0} {1} ist die neueste Version.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Could not check for updates: {0}</source>
+        <translation>Die Suche nach Updates ist fehlgeschlagen: {0}</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Downloading {0} {1}...</source>
+        <translation>Lade {0} {1} herunter...</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>{0} {1} is available. Open its page?</source>
+        <translation>{0} {1} ist verfügbar. Seite öffnen?</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>{0} {1} will be installed when you close {0}.</source>
+        <translation>{0} {1} wird beim Beenden von {0} installiert.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>{0} {1} is ready to install.</source>
+        <translation>{0} {1} ist bereit zur Installation.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Install Now closes {0} and starts it again afterwards.</source>
+        <translation>„Jetzt installieren“ beendet {0} und startet es danach wieder.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Install Now</source>
+        <translation>Jetzt installieren</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>When {0} Closes</source>
+        <translation>Beim Beenden von {0}</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Later</source>
+        <translation>Später</translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>The setup could not be started. You can run it yourself:
+{0}</source>
+        <translation>Das Setup ließ sich nicht starten. Sie können es selbst ausführen:
+{0}</translation>
+    </message>
+</context>
+<context>
+    <name>Updater</name>
+    <message>
+        <location filename="../updates.py" line="+135"/>
+        <source>no answer in time</source>
+        <translation>keine Antwort in angemessener Zeit</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>unexpected answer from GitHub</source>
+        <translation>unerwartete Antwort von GitHub</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>the download does not match its checksum</source>
+        <translation>der Download passt nicht zu seiner Prüfsumme</translation>
+    </message>
+</context>
+<context>
     <name>WelcomePage</name>
     <message>
         <location filename="../welcome.py" line="-164"/>
@@ -10715,7 +10905,7 @@ Das dauert {4}. Die Faltung läuft im Hintergrund und lässt sich abbrechen.</tr
 {0}</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+35"/>
         <source>An unexpected error occurred. The program keeps running, but please save your work under a new name and report the details below.</source>
         <translation>Ein unerwarteter Fehler ist aufgetreten. Das Programm läuft weiter; bitte die Arbeit unter neuem Namen speichern und die Einzelheiten unten melden.</translation>
     </message>

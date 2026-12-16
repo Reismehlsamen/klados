@@ -44,6 +44,9 @@ source code of Klados does not contain ViennaRNA and does not install it (only t
 
 PyInstaller (GPL-2.0-or-later with the bootloader exception) builds the Windows application folder, which
 then contains its bootloader and the Python runtime (PSF License). Inno Setup builds the setup program.
+The application folder holds the licence texts of these packages, of PyInstaller and of Python in
+`licences/`; Qt for Python ships none, so the folder has the LGPL-3.0 text for it
+(`installer/LGPL-3.0.txt`).
 
 ## Data shipped with Klados
 

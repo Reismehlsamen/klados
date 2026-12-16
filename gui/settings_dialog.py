@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 
 from core.analysis import Ladder, LadderDefaults
 from core.analysis.orf import MIN_CODONS_FLOOR
+from gui.appinfo import APP_NAME
 from gui.dialog_frame import StepDialog, form_layout, hint, page
 from gui.settings import DEFAULT_METHYLATION, OrfSettings
 from gui.spacing import SPACE_S, SPACE_XL
@@ -45,6 +46,7 @@ class SettingsDialog(StepDialog):
         orf_settings: OrfSettings | None = None,
         methylation: frozenset[str] = DEFAULT_METHYLATION,
         language: str = "system",
+        updates: tuple[bool, str] = (True, "ask"),
     ) -> None:
         super().__init__(self.tr("Settings"), parent)
         self._page_helps: list[str] = []
@@ -60,7 +62,15 @@ class SettingsDialog(StepDialog):
         row.addWidget(self.category_pages, stretch=1)
         self.add_step(self.tr("Settings"), body, next_text=self.tr("Save"))
 
-        self.add_page(self.tr("General"), self._general_page(language))
+        self.add_page(
+            self.tr("General"),
+            self._general_page(language, updates),
+            help=self.tr(
+                "With updates checked at start, {0} asks GitHub once a day whether there "
+                "is a newer version; it sends nothing else. The setup is checked against its "
+                "checksum before it runs. Help \u203a Check for Updates asks at any time."
+            ).format(APP_NAME),
+        )
         self.add_page(
             self.tr("Gel"),
             self._gel_page(ladder_defaults, ladders),
@@ -173,7 +183,7 @@ class SettingsDialog(StepDialog):
     def language(self) -> str:
         return self.language_combo.currentData()
 
-    def _general_page(self, language: str) -> QWidget:
+    def _general_page(self, language: str, updates: tuple[bool, str]) -> QWidget:
         self.language_combo = QComboBox()
         # The languages are named in themselves, so that each finds its own.
         for text, value in (
@@ -188,7 +198,23 @@ class SettingsDialog(StepDialog):
         restart = hint(self.tr("Takes effect after restart."))
         restart.setWordWrap(False)  # the field column is only as wide as the combo
         form.addRow("", restart)
+        check, mode = updates
+        self.update_check_box = QCheckBox(self.tr("Check for updates at start"))
+        self.update_check_box.setChecked(check)
+        self.update_mode_combo = QComboBox()
+        for text, value in (
+            (self.tr("Ask before installing"), "ask"),
+            (self.tr("Install when {0} closes").format(APP_NAME), "on_exit"),
+        ):
+            self.update_mode_combo.addItem(text, value)
+        self.update_mode_combo.setCurrentIndex(max(self.update_mode_combo.findData(mode), 0))
+        form.addRow(self.tr("Updates"), self.update_check_box)
+        form.addRow("", self.update_mode_combo)
         return _form_page(form)
+
+    def updates(self) -> tuple[bool, str]:
+        """Whether to check for updates at start, and how to install them."""
+        return self.update_check_box.isChecked(), self.update_mode_combo.currentData()
 
     def methylation(self) -> frozenset[str]:
         return frozenset(filter(None, self.methylation_combo.currentData().split(",")))

@@ -11,7 +11,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QLocale, Qt
 from PySide6.QtWidgets import QApplication, QDialog
 
 from core.analysis.primer_check import PairCheck, SiteCheck
@@ -383,4 +383,30 @@ def test_the_list_can_be_switched_off(pbr: MainWindow) -> None:
     dialog.run()
     assert dialog._plans[0][1].from_list == ()
     assert pbr.primer_planner.walk_uses_primer_list is False
+    dialog.deleteLater()
+
+
+def test_a_designed_pair_comes_with_the_pcr_program(pbr: MainWindow) -> None:
+    pbr.set_polymerase_profile("Q5 High-Fidelity")
+    pbr.selection.select_range(1000, 1500)
+    dialog = DesignDialog(
+        "1001..1500",
+        pbr.design_primers,
+        pbr.add_designed_pair,
+        pbr,
+        annealing=pbr.pair_annealing,
+        conditions=pbr.primer_conditions,
+        profile=pbr.polymerase_profile,
+    )
+    dialog.run()
+    pair = dialog.selected_pair()
+    assert pair is not None
+    details = dialog.details.toPlainText()
+    # The check of the pair stays, the program of the profile comes after it.
+    assert "only the intended one" in details
+    assert "PCR program (Q5 High-Fidelity" in details
+    suggested = pbr.pair_annealing(pair).temperature
+    assert suggested is not None
+    assert QLocale().toString(suggested, "f", 0) in details
+    assert "98 °C" in details and "25\u201335 cycles" in details
     dialog.deleteLater()

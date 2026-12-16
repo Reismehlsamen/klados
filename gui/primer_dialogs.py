@@ -43,7 +43,7 @@ from core.analysis.primer_plan import CheckedDesign
 from core.model import Primer, parse_bases
 from gui.dialog_frame import StepDialog, form_layout, hint, page, range_row, section
 from gui.i18n import message_text
-from gui.polymerase_dialogs import rule_text, suggestion_text, tm_model_text
+from gui.polymerase_dialogs import program_lines, rule_text, suggestion_text, tm_model_text
 from gui.primer_check_text import check_note, pair_lines, pair_summary, site_lines
 from gui.primer_style import tm_text
 from gui.sequence_view import sequence_font
@@ -429,12 +429,14 @@ class DesignDialog(StepDialog):
         settings: DesignSettings | None = None,
         annealing: Callable[[PrimerPair], AnnealingSuggestion] | None = None,
         conditions: Conditions | None = None,
+        profile: PolymeraseProfile | None = None,
     ) -> None:
         super().__init__(self.tr("PCR Primers"), parent, facts=region_text)
         self._design = design
         self._add_pair = add_pair
         self._annealing = annealing
         self._conditions = conditions
+        self._profile = profile
         self._result: CheckedDesign | DesignResult | None = None
 
         self.settings_box = DesignSettingsBox(settings)
@@ -565,10 +567,18 @@ class DesignDialog(StepDialog):
         pair = self.selected_pair()
         self.add_button.setEnabled(pair is not None or self.current_step() != self.PAIRS)
         check = self.selected_check()
-        self.details.setPlainText(
-            "\n".join(pair_lines(check, self._conditions)) if check is not None else ""
-        )
-        self.details.setVisible(check is not None)
+        lines = pair_lines(check, self._conditions) if check is not None else []
+        program = self._program_lines(pair)
+        if lines and program:
+            lines.append("")
+        self.details.setPlainText("\n".join(lines + program))
+        self.details.setVisible(bool(lines or program))
+
+    def _program_lines(self, pair: PrimerPair | None) -> list[str]:
+        """The PCR program of the profile for a pair, empty without one of the two."""
+        if pair is None or self._profile is None or self._annealing is None:
+            return []
+        return program_lines(self._profile, self._annealing(pair), pair.product_size)
 
     def _ta_text(self, pair: PrimerPair) -> str:
         if self._annealing is None:

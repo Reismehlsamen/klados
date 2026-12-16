@@ -587,6 +587,7 @@ class PrimerCommands:
             self,
             annealing=self.pair_annealing,
             conditions=self.primer_conditions,
+            profile=self.polymerase_profile,
         )
         dialog.run()
         dialog.exec()
