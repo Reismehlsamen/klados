@@ -209,7 +209,18 @@ def test_a_configured_program_comes_first(tmp_path: Path) -> None:
 
 def test_without_mafft_there_is_none(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setenv("PATH", str(tmp_path))
+    monkeypatch.setattr("core.align.multiple.HOMEBREW_PATH", str(tmp_path))
     assert find_mafft(tmp_path / "missing", [tmp_path]) is None
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Homebrew's folders are looked at on macOS")
+def test_mafft_of_homebrew_is_found_without_the_search_path(tmp_path: Path, monkeypatch) -> None:
+    homebrew = tmp_path / "homebrew"
+    homebrew.mkdir()
+    (homebrew / "mafft").touch(mode=0o755)
+    monkeypatch.setenv("PATH", str(tmp_path))
+    monkeypatch.setattr("core.align.multiple.HOMEBREW_PATH", str(homebrew))
+    assert find_mafft() == MafftProgram(homebrew / "mafft")
 
 
 def test_a_failing_program_is_reported(tmp_path: Path) -> None:

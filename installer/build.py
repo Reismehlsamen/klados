@@ -1,12 +1,14 @@
 """Build the distributable application.
 
     python installer/build.py                build dist/<name>/ and check that it starts
-    python installer/build.py --installer    additionally build the Windows setup program
+    python installer/build.py --installer    additionally build what users install
 
-The application folder is built with PyInstaller. In it lie two more programs, which Klados
-starts as separate processes: MAFFT (Windows only) and the fold program with ViennaRNA. The
-setup program is built from ``setup.iss`` with Inno Setup and therefore only on Windows; it
-installs per user, without administrator rights.
+The application is built with PyInstaller: a folder on Windows, ``Klados.app`` on macOS. In
+it lie two more programs, which Klados starts as separate processes: MAFFT (Windows only)
+and the fold program with ViennaRNA. What users install is made on the system it is for: on
+Windows a setup program from ``setup.iss`` with Inno Setup, per user and without
+administrator rights; on macOS a disk image, from which Klados is dragged to the programs.
+It runs on the processor architecture of the Mac that built it.
 
 Name and version are taken from ``gui/appinfo.py`` and ``core/__init__.py``, so they are
 defined in one place only.
@@ -15,11 +17,15 @@ defined in one place only.
 from __future__ import annotations
 
 import argparse
+import json
 import os
+import platform
+import plistlib
 import shutil
 import subprocess
 import sys
 import sysconfig
+import tempfile
 import tomllib
 from importlib import metadata
 from pathlib import Path
@@ -33,7 +39,14 @@ from gui.appinfo import APP_NAME, EXECUTABLE_NAME, FOLD_PROGRAM  # noqa: E402
 INSTALLER_DIR = PROJECT_ROOT / "installer"
 DIST_DIR = PROJECT_ROOT / "dist"
 BUILD_DIR = PROJECT_ROOT / "build"
-APP_DIR = DIST_DIR / EXECUTABLE_NAME
+MAC_APP = DIST_DIR / f"{EXECUTABLE_NAME}.app"
+# Where what comes with the program goes. Next to a Mac's executable only programs may lie:
+# anything else there makes the signature invalid.
+if sys.platform == "darwin":
+    APP_DIR = MAC_APP / "Contents" / "Resources"
+else:
+    APP_DIR = DIST_DIR / EXECUTABLE_NAME
+OUTPUT_DIR = INSTALLER_DIR / "Output"
 DEFAULT_ISCC = Path(r"C:\Program Files (x86)\Inno Setup 6\ISCC.exe")
 
 # MAFFT for the multiple alignment: the official Windows package, pinned by its hash. It
@@ -49,13 +62,16 @@ QM_FILE = PROJECT_ROOT / "gui" / "translations" / "klados_de.qm"
 LICENCE_FOLDER = "licences"
 LICENCE_NAMES = ("LICENSE", "LICENCE", "COPYING", "NOTICE")
 QT_LICENCE = INSTALLER_DIR / "LGPL-3.0.txt"
+# The licences of the code compiled into Qt and ViennaRNA (tools/build_licence_texts.py).
+QT_PARTS = INSTALLER_DIR / "QT-THIRD-PARTY.txt"
+VIENNARNA_PARTS = INSTALLER_DIR / "VIENNARNA-THIRD-PARTY.txt"
 QT_DISTRIBUTIONS = {"pyside6-essentials", "shiboken6"}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "--installer", action="store_true", help="also build the Windows setup program"
+        "--installer", action="store_true", help="also build the setup program or disk image"
     )
     arguments = parser.parse_args()
 
@@ -67,9 +83,14 @@ def main() -> int:
     bundle_licences()
     if sys.platform == "win32":
         bundle_mafft()
+    if sys.platform == "darwin":
+        finish_mac_app()
     check_application()
     if arguments.installer:
-        build_installer()
+        if sys.platform == "darwin":
+            build_disk_image()
+        else:
+            build_installer()
     return 0
 
 
@@ -96,9 +117,11 @@ def build_application() -> None:
             # suspicious of it than of an executable that unpacks itself on every start.
             "--onedir",
             "--windowed",
-            # The program file shows the Klados mark in Explorer and the taskbar.
+            # The program file shows the Klados mark in Explorer and the taskbar, or the Dock.
             "--icon",
-            str(PROJECT_ROOT / "installer" / "klados.ico"),
+            str(INSTALLER_DIR / ("klados.icns" if sys.platform == "darwin" else "klados.ico")),
+            "--osx-bundle-identifier",
+            "eu.klados.klados",
             "--noconfirm",
             "--clean",
             "--paths",
@@ -127,6 +150,13 @@ def build_application() -> None:
             # ViennaRNA's licence does not fit the GPL: see build_fold_program().
             "--exclude-module",
             "RNA",
+            # For consoles only; on a Mac they would bring GNU Readline and ncurses along.
+            "--exclude-module",
+            "readline",
+            "--exclude-module",
+            "curses",
+            "--exclude-module",
+            "_curses",
             "--distpath",
             str(DIST_DIR),
             "--workpath",
@@ -167,6 +197,7 @@ def build_fold_program() -> None:
     )
     licence = next(file for file in metadata.files("ViennaRNA") if file.name == "COPYING")
     shutil.copyfile(licence.locate(), APP_DIR / FOLD_PROGRAM / "LICENSE-ViennaRNA.txt")
+    shutil.copy(VIENNARNA_PARTS, APP_DIR / FOLD_PROGRAM)
 
 
 def bundle_licences() -> None:
@@ -177,7 +208,10 @@ def bundle_licences() -> None:
     """
     target = APP_DIR / LICENCE_FOLDER
     shutil.rmtree(target, ignore_errors=True)
-    for name, files in licence_files().items():
+    packages = licence_files()
+    if sys.platform == "darwin":
+        packages |= mac_library_licences()
+    for name, files in packages.items():
         for source, relative in files:
             path = target / name / relative
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -190,7 +224,7 @@ def licence_files() -> dict[str, list[tuple[Path, Path]]]:
     for dist in bundled_distributions():
         name = dist.metadata["Name"]
         if name.lower().replace("_", "-") in QT_DISTRIBUTIONS:
-            found[name] = [(QT_LICENCE, Path(QT_LICENCE.name))]
+            found[name] = [(file, Path(file.name)) for file in (QT_LICENCE, QT_PARTS)]
             continue
         files = []
         for file in dist.files or []:
@@ -206,6 +240,32 @@ def licence_files() -> dict[str, list[tuple[Path, Path]]]:
             found["Python"] = [(folder / "LICENSE.txt", Path("LICENSE.txt"))]
             return found
     raise SystemExit("Python's LICENSE.txt was not found next to the interpreter")
+
+
+def mac_library_licences() -> dict[str, list[tuple[Path, Path]]]:
+    """The same for the C libraries that Python on a Mac brings into the app (OpenSSL, SQLite,
+    ...); on Windows they are named in Python's own LICENSE.txt.
+
+    shortcut: only for a Python from conda, which says which package a library is from; for
+    another one the build stops here until its libraries are looked up, too.
+    """
+    folders = (MAC_APP / "Contents" / "Frameworks", APP_DIR / FOLD_PROGRAM / "_internal")
+    libraries = {file.name for folder in folders for file in folder.glob("lib*.dylib")}
+    records = [
+        json.loads(file.read_text(encoding="utf-8"))
+        for file in Path(sys.base_prefix, "conda-meta").glob("*.json")
+    ]
+    found = {}
+    for library in sorted(libraries):
+        if library.startswith(("libpython", "libpyside6", "libshiboken6")):
+            continue  # licence_files() has them
+        owner = next((r for r in records if f"lib/{library}" in r["files"]), None)
+        folder = Path(owner["extracted_package_dir"], "info", "licenses") if owner else None
+        files = [f for f in folder.rglob("*") if f.is_file()] if folder else []
+        if not files:
+            raise SystemExit(f"No licence text found for {library}")
+        found[owner["name"]] = [(file, file.relative_to(folder)) for file in files]
+    return found
 
 
 def bundled_distributions() -> list[metadata.Distribution]:
@@ -263,10 +323,27 @@ def bundle_mafft() -> None:
     print(f"MAFFT bundled: {target}")
 
 
+def finish_mac_app() -> None:
+    """Write the version into the app, then sign it again: both this and the files added
+    since PyInstaller signed it would otherwise make its signature invalid."""
+    info = MAC_APP / "Contents" / "Info.plist"
+    content = plistlib.loads(info.read_bytes())
+    content |= {"CFBundleShortVersionString": __version__, "CFBundleVersion": __version__}
+    content["LSMinimumSystemVersion"] = "14.4"  # what Qt 6.12 is built for
+    info.write_bytes(plistlib.dumps(content))
+    # shortcut: "-" signs without an identity, so Gatekeeper warns on other Macs; put a
+    # Developer ID here and have the disk image notarised once Klados is handed out widely.
+    subprocess.run(["codesign", "--force", "--sign", "-", str(MAC_APP)], check=True)
+    subprocess.run(["codesign", "--verify", "--deep", "--strict", str(MAC_APP)], check=True)
+
+
 def check_application() -> None:
     """Start the packaged program once; catches modules missing from the bundle."""
-    suffix = ".exe" if sys.platform == "win32" else ""
-    executable = APP_DIR / f"{EXECUTABLE_NAME}{suffix}"
+    if sys.platform == "darwin":
+        executable = MAC_APP / "Contents" / "MacOS" / EXECUTABLE_NAME
+    else:
+        suffix = ".exe" if sys.platform == "win32" else ""
+        executable = APP_DIR / f"{EXECUTABLE_NAME}{suffix}"
     # Use the platform plugin users get, not the one the test suite selects.
     environment = {k: v for k, v in os.environ.items() if k != "QT_QPA_PLATFORM"}
     completed = subprocess.run(
@@ -275,6 +352,24 @@ def check_application() -> None:
     if completed.returncode != 0:
         raise SystemExit(f"{executable} failed its smoke test (exit {completed.returncode}).")
     print(f"Packaged application works: {executable}")
+
+
+def build_disk_image() -> None:
+    """The app next to a link to the programs folder, in a compressed disk image."""
+    OUTPUT_DIR.mkdir(exist_ok=True)
+    image = OUTPUT_DIR / f"{EXECUTABLE_NAME}-{__version__}-macos-{platform.machine()}.dmg"
+    with tempfile.TemporaryDirectory() as directory:
+        # symlinks: the copy keeps the links inside the app, on which its signature rests.
+        shutil.copytree(MAC_APP, Path(directory) / MAC_APP.name, symlinks=True)
+        (Path(directory) / "Applications").symlink_to("/Applications")
+        subprocess.run(
+            [
+                *("hdiutil", "create", "-volname", APP_NAME, "-srcfolder", directory),
+                *("-format", "UDZO", "-ov", str(image)),
+            ],
+            check=True,
+        )
+    print(f"Disk image: {image}")
 
 
 def build_installer() -> None:

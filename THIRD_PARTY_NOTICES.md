@@ -22,16 +22,20 @@ Nothing here is legal advice.
 | Program | Licence | Use |
 | --- | --- | --- |
 | MAFFT 7.526 | Core: BSD. The Windows package also contains parts of MSYS (GPL). | Multiple alignment. Not linked. The Windows installer bundles the official package unchanged; see [installer/MAFFT-LICENSE.txt](installer/MAFFT-LICENSE.txt) for the licence text, the checksum and the places to get the sources (MAFFT and MSYS2). Katoh & Standley (2013) Mol Biol Evol 30:772-780. |
-| `klados-fold` with [ViennaRNA](https://www.tbi.univie.ac.at/RNA/) | ViennaRNA's own licence, in the setup as `klados-fold/LICENSE-ViennaRNA.txt` | Secondary structures. Lorenz et al. (2011) Algorithms Mol Biol 6:26; Institute for Theoretical Chemistry, University of Vienna. |
+| `klados-fold` with [ViennaRNA](https://www.tbi.univie.ac.at/RNA/) | ViennaRNA's own licence, in the setup and the Mac app as `klados-fold/LICENSE-ViennaRNA.txt` | Secondary structures. Lorenz et al. (2011) Algorithms Mol Biol 6:26; Institute for Theoretical Chemistry, University of Vienna. |
 
 **ViennaRNA may not be sold.** Its licence permits any use, commercial use included, but redistribution
 only without a fee (other than media costs) and with credit to its authors. This also holds for a setup
-program that contains `klados-fold`; without that folder Klados is under the GPL alone and works, except
+program or a disk image that contains `klados-fold`; without that folder Klados is under the GPL alone and works, except
 for secondary structures. Who wants to put ViennaRNA into a commercial product has to ask its authors.
 
 `klados-fold` consists of `core/analysis/structure.py`, ViennaRNA and the Python runtime, without the rest
 of Klados or Primer3. That file carries an additional permission under section 7 of the GPL for it. The
 source code of Klados does not contain ViennaRNA and does not install it (only the extra `build` does).
+
+ViennaRNA itself contains NAVIEW (copied by permission of Robert E. Bruccoleri, not for commercial purposes),
+parts of the Cephes Math Library, C Thread Pool, a JSON library, a Python file wrapper, LIBSVM and dlib; their notices are in
+`klados-fold/VIENNARNA-THIRD-PARTY.txt`.
 
 ## Fonts (bundled in `gui/fonts/`)
 
@@ -42,11 +46,16 @@ source code of Klados does not contain ViennaRNA and does not install it (only t
 
 ## Build tools
 
-PyInstaller (GPL-2.0-or-later with the bootloader exception) builds the Windows application folder, which
-then contains its bootloader and the Python runtime (PSF License). Inno Setup builds the setup program.
+PyInstaller (GPL-2.0-or-later with the bootloader exception) builds the application folder for Windows and
+the app for macOS, which then contain its bootloader and the Python runtime (PSF License). Inno Setup builds
+the setup program.
 The application folder holds the licence texts of these packages, of PyInstaller and of Python in
 `licences/`; Qt for Python ships none, so the folder has the LGPL-3.0 text for it
-(`installer/LGPL-3.0.txt`).
+(`installer/LGPL-3.0.txt`), and for the code of others compiled into Qt (FreeType, HarfBuzz, PCRE2, libpng,
+libjpeg-turbo, libtiff, libwebp and more) `installer/QT-THIRD-PARTY.txt`; this software is based in part on the
+work of the Independent JPEG Group and of the FreeType Team. On macOS both lie in `Klados.app/Contents/Resources`, with the licence texts of
+the C libraries that Python brings there: bzip2, Expat, libffi, libmpdec, OpenSSL, SQLite, XZ Utils (liblzma)
+and zlib.
 
 ## Data shipped with Klados
 

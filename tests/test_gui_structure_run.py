@@ -85,15 +85,16 @@ def test_worker_command_runs_the_module_during_development(tmp_path: Path) -> No
 
 def test_the_packaged_klados_runs_the_fold_program_next_to_it(monkeypatch, tmp_path: Path) -> None:
     suffix = ".exe" if sys.platform == "win32" else ""
-    beside = tmp_path.resolve() / "klados-fold" / f"klados-fold{suffix}"
+    folder = tmp_path.resolve() / ("Resources" if sys.platform == "darwin" else "MacOS")
+    beside = folder / "klados-fold" / f"klados-fold{suffix}"
     monkeypatch.setattr(sys, "frozen", True, raising=False)
-    monkeypatch.setattr(sys, "executable", str(tmp_path / "Klados"))
+    monkeypatch.setattr(sys, "executable", str(tmp_path / "MacOS" / "Klados"))
     program, arguments, folder = worker_command(tmp_path / "in.json", tmp_path / "out.json")
     assert program == str(beside)
     assert arguments == [str(tmp_path / "in.json"), str(tmp_path / "out.json")]
     assert folder is None
     assert not structure_run.is_available()
-    beside.parent.mkdir()
+    beside.parent.mkdir(parents=True)
     beside.touch()
     assert structure_run.is_available()
 

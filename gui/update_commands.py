@@ -17,7 +17,7 @@ from PySide6.QtWidgets import QMessageBox
 from core import __version__
 from gui.appinfo import APP_NAME
 from gui.settings import last_update_check, save_last_update_check, update_settings
-from gui.updates import Update, Updater, can_install, run_setup
+from gui.updates import Update, Updater, is_packaged, run_setup
 
 
 class UpdateCommands:
@@ -42,9 +42,9 @@ class UpdateCommands:
         return [("help", self.check_updates_action), ("help", None)]
 
     def check_for_updates_at_start(self) -> None:
-        """At most once a day, if the settings allow it and this Klados can install."""
+        """At most once a day, if the settings allow it; not when run from source."""
         today = date.today().isoformat()
-        if can_install() and update_settings()[0] and last_update_check() != today:
+        if is_packaged() and update_settings()[0] and last_update_check() != today:
             save_last_update_check(today)
             self.updater.check()
 
@@ -80,7 +80,7 @@ class UpdateCommands:
             )
 
     def _update_available(self, update: Update) -> None:
-        """Run from source: only say where the new version is."""
+        """On a Mac or run from source: only say where the new version is."""
         self._answer_asked()
         buttons = QMessageBox.StandardButton
         answer = QMessageBox.question(

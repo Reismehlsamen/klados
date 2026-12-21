@@ -78,7 +78,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     locale.setlocale(locale.LC_NUMERIC, "C")
     app.setApplicationName(APP_NAME)
     app.setApplicationVersion(__version__)
-    app.setWindowIcon(app_icon())
+    if not (sys.platform == "darwin" and getattr(sys, "frozen", False)):
+        # The Mac app has its icon in the Dock from the bundle, in the size of the others there.
+        app.setWindowIcon(app_icon())
 
     # What the program saved under its former name comes first: the language is read next.
     taken_over = take_over_old_data()

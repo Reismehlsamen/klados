@@ -59,6 +59,7 @@ from core.align.sources import AlignSource
 from core.model.alphabet import IUPAC_BASES
 
 MAFFT_FOLDER: Final = "mafft-win"
+HOMEBREW_PATH: Final = "/opt/homebrew/bin:/usr/local/bin"  # Apple silicon, Intel
 INPUT_NAME: Final = "input.fasta"
 DEFAULT_TIMEOUT: Final = 600.0
 MIN_SEQUENCES: Final = 2
@@ -147,6 +148,9 @@ def find_mafft(configured: Path | None = None, bundled: Sequence[Path] = ()) -> 
         if root is not None:
             return MafftProgram(root / "mafft.bat", root)
     found = shutil.which("mafft")
+    if found is None and sys.platform == "darwin":
+        # A program started from the Finder has the search path of the system, not Homebrew's.
+        found = shutil.which("mafft", path=HOMEBREW_PATH)
     if found and not (sys.platform == "win32" and found.lower().endswith(".bat")):
         return MafftProgram(Path(found))
     return None

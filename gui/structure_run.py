@@ -48,9 +48,13 @@ def _tr(text: str) -> str:
 
 
 def _fold_program() -> Path:
-    """Where the installer puts the fold program: in a folder next to the packaged Klados."""
+    """Where the installer puts the fold program: in a folder next to the packaged Klados, on
+    macOS in the resources of the app."""
+    folder = Path(sys.executable).resolve().parent
+    if sys.platform == "darwin":
+        folder = folder.parent / "Resources"
     suffix = ".exe" if sys.platform == "win32" else ""
-    return Path(sys.executable).resolve().parent / FOLD_PROGRAM / f"{FOLD_PROGRAM}{suffix}"
+    return folder / FOLD_PROGRAM / f"{FOLD_PROGRAM}{suffix}"
 
 
 def is_available() -> bool:

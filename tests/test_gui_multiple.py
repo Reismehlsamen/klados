@@ -68,6 +68,7 @@ def test_the_records_of_other_tabs_are_offered(window: MainWindow, qapp) -> None
 
 def test_without_mafft_the_tab_says_so(window: MainWindow, tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setenv("PATH", str(tmp_path))
+    monkeypatch.setattr("core.align.multiple.HOMEBREW_PATH", str(tmp_path))
     multiple = window.show_multiple_alignment()
     multiple.session.set_program_path(str(tmp_path / "missing"))
     multiple.add_text(">a\nACGTACGTAC\n>b\nACGTTACGTAC\n")
@@ -368,6 +369,7 @@ def test_a_failed_run_leaves_the_edited_alignment(opened, tmp_path: Path, monkey
     opened.slide_selection(-1)
     edited = _rows(opened)
     monkeypatch.setenv("PATH", str(tmp_path))
+    monkeypatch.setattr("core.align.multiple.HOMEBREW_PATH", str(tmp_path))
     opened.session.set_program_path(str(tmp_path / "missing"))
     assert not opened.align()
     assert _rows(opened) == edited

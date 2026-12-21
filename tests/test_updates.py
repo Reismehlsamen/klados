@@ -16,6 +16,11 @@ def release(tag: str, *assets: dict) -> dict:
     return {"tag_name": tag, "html_url": f"https://example.org/{tag}", "assets": list(assets)}
 
 
+@pytest.fixture(autouse=True)
+def windows(monkeypatch):
+    monkeypatch.setattr(updates, "ASSET_SUFFIX", "-setup.exe")
+
+
 def setup_asset(digest: str | None = f"sha256:{DIGEST}") -> dict:
     return {
         "name": "Klados-0.3.0-setup.exe",
@@ -47,6 +52,13 @@ def test_no_update_without_a_newer_setup_that_has_a_digest(answer):
     assert update_from_release(answer, "0.2.0") is None
 
 
+def test_a_mac_takes_the_disk_image_only(monkeypatch):
+    monkeypatch.setattr(updates, "ASSET_SUFFIX", "-macos-arm64.dmg")
+    image = setup_asset() | {"name": "Klados-0.3.0-macos-arm64.dmg"}
+    assert update_from_release(release("v0.3.0", setup_asset(), image), "0.2.0") is not None
+    assert update_from_release(release("v0.3.0", setup_asset()), "0.2.0") is None
+
+
 @pytest.mark.parametrize("answer", [{"message": "Not Found"}, [], {"tag_name": 3}])
 def test_an_answer_that_is_no_release_is_an_error(answer):
     with pytest.raises(ValueError):
@@ -68,7 +80,7 @@ def test_update_settings_default_to_checking_and_asking():
 
 def test_the_check_at_start_runs_once_a_day(window, monkeypatch):
     checks = []
-    monkeypatch.setattr(update_commands, "can_install", lambda: True)
+    monkeypatch.setattr(update_commands, "is_packaged", lambda: True)
     monkeypatch.setattr(window.updater, "check", lambda: checks.append(1))
     window.check_for_updates_at_start()
     window.check_for_updates_at_start()

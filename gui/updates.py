@@ -29,6 +29,8 @@ from core import __version__
 from gui.appinfo import APP_NAME
 
 LATEST_RELEASE = "https://api.github.com/repos/Reismehlsamen/klados/releases/latest"
+# What a release brings for this system; a release without it is no update here.
+ASSET_SUFFIX = "-macos-arm64.dmg" if sys.platform == "darwin" else "-setup.exe"
 TIMEOUT_MS = 30_000  # without data for so long; a download may take longer in all
 
 _Error = QNetworkReply.NetworkError
@@ -37,7 +39,7 @@ _Error = QNetworkReply.NetworkError
 @dataclass(frozen=True)
 class Update:
     version: str  # without the "v" of the tag
-    url: str  # of the setup
+    url: str  # of the setup; on a Mac, of the disk image
     sha256: str  # its digest, as hex
     page: str  # the release on GitHub
 
@@ -56,7 +58,7 @@ def update_from_release(release: object, current: str = __version__) -> Update |
             return None
         for asset in release["assets"]:
             kind, _, digest = (asset.get("digest") or "").partition(":")
-            if asset["name"].endswith("-setup.exe") and kind == "sha256" and digest:
+            if asset["name"].endswith(ASSET_SUFFIX) and kind == "sha256" and digest:
                 return Update(version, asset["browser_download_url"], digest, release["html_url"])
     except (AttributeError, KeyError, TypeError) as exc:
         raise ValueError("not a release") from exc
@@ -67,10 +69,14 @@ def matches(data: bytes, sha256: str) -> bool:
     return hashlib.sha256(data).hexdigest() == sha256.lower()
 
 
+def is_packaged() -> bool:
+    return bool(getattr(sys, "frozen", False))
+
+
 def can_install() -> bool:
-    """Only the installed Windows program can replace itself; run from source, Klados only
-    says that there is a newer version."""
-    return sys.platform == "win32" and bool(getattr(sys, "frozen", False))
+    """Only the installed Windows program can replace itself; on a Mac and run from source,
+    Klados only says that there is a newer version."""
+    return sys.platform == "win32" and is_packaged()
 
 
 def setup_path(update: Update) -> Path:
