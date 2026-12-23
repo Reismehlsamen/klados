@@ -8,10 +8,21 @@ Reading is forgiving where nothing can go wrong and strict where it could: blank
 line breaks inside a sequence are dropped, but an entry with anything other than IUPAC
 DNA codes, an empty sequence or no name is left out with a warning, never guessed at.
 Two primers may have the same name (lists grow over years); the names are only shown.
+
+The same list goes in and out of a spreadsheet as CSV, with one column per field a
+:class:`~core.model.primer.Primer` carries: ``name``, ``sequence`` and ``description``.
+Length and Tm are no columns; both are computed, and the Tm belongs to the conditions it
+was computed under. The first row names the columns, which may stand in any order, may
+be spelled in any case and may have others among them; ``description`` may be missing. A
+file without such a row is refused rather than read by position. Columns are separated by
+commas or by semicolons, as a German Excel writes them; written are commas and a byte
+order mark, which is what makes Excel read the file as UTF-8.
 """
 
 from __future__ import annotations
 
+import csv
+import io
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -22,6 +33,9 @@ from core.messages import Message
 from core.model.primer import Primer
 
 LINE_LENGTH = 70
+
+#: The columns of the CSV form of the list, in the order they are written.
+CSV_COLUMNS = ("name", "sequence", "description")
 
 
 @dataclass(frozen=True, slots=True)
@@ -78,6 +92,54 @@ def primers_to_fasta(primers: Sequence[Primer]) -> str:
     return "\n".join(parts) + ("\n" if parts else "")
 
 
+def primers_from_csv(text: str, source: str = "the primer list") -> PrimerList:
+    """Read primers from CSV text; see the module header for the columns."""
+    text = text.lstrip("\ufeff")
+    rows = list(csv.reader(io.StringIO(text), delimiter=_delimiter(text)))
+    header = [cell.strip().lower() for cell in rows[0]] if rows else []
+    columns = {name: header.index(name) for name in CSV_COLUMNS if name in header}
+    if "name" not in columns or "sequence" not in columns:
+        return PrimerList((), (Message("primers.csv_no_header", source=source),))
+
+    primers: list[Primer] = []
+    warnings: list[str] = []
+    for number, row in enumerate(rows[1:], start=2):
+        if not any(cell.strip() for cell in row):
+            continue  # a blank row, as a spreadsheet leaves at the end
+        values = {
+            name: row[index].strip() if index < len(row) else ""
+            for name, index in columns.items()
+        }
+        try:
+            primers.append(
+                Primer(
+                    values["name"],
+                    "".join(values["sequence"].split()),
+                    values.get("description", ""),
+                )
+            )
+        except ValueError as exc:
+            warnings.append(
+                Message("primers.csv_row_left_out", source=source, row=number, reason=str(exc))
+            )
+    return PrimerList(tuple(primers), tuple(warnings))
+
+
+def primers_to_csv(primers: Sequence[Primer]) -> str:
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(CSV_COLUMNS)
+    for primer in primers:
+        writer.writerow([primer.name, primer.sequence, primer.description])
+    return out.getvalue()
+
+
+def _delimiter(text: str) -> str:
+    """What separates the columns, read off the header row."""
+    first = text.partition("\n")[0]
+    return ";" if first.count(";") > first.count(",") else ","
+
+
 def read_primer_list(path: Path | str) -> PrimerList:
     """Read a primer list. A file that does not exist is an empty list.
 
@@ -87,18 +149,36 @@ def read_primer_list(path: Path | str) -> PrimerList:
     path = Path(path)
     if not path.exists():
         return PrimerList(())
+    return primers_from_fasta(_read_text(path), path.name)
+
+
+def read_primer_csv(path: Path | str) -> PrimerList:
+    """Read primers from a CSV file. Raises ``SequenceFileError``."""
+    path = Path(path)
+    return primers_from_csv(_read_text(path), path.name)
+
+
+def _read_text(path: Path) -> str:
     try:
-        text = path.read_text(encoding="utf-8-sig")
+        return path.read_text(encoding="utf-8-sig")
     except (OSError, UnicodeDecodeError) as exc:
         raise SequenceFileError(f"Cannot read {path.name}: {exc}.") from exc
-    return primers_from_fasta(text, path.name)
 
 
 def write_primer_list(path: Path | str, primers: Sequence[Primer]) -> None:
     """Write a primer list, replacing the file. Raises ``SequenceFileError``."""
-    path = Path(path)
+    _write(Path(path), primers_to_fasta(primers))
+
+
+def write_primer_csv(path: Path | str, primers: Sequence[Primer]) -> None:
+    """Write primers as CSV, replacing the file. Raises ``SequenceFileError``."""
+    # The byte order mark is for Excel, which otherwise reads a CSV as Windows-1252.
+    _write(Path(path), "\ufeff" + primers_to_csv(primers))
+
+
+def _write(path: Path, text: str) -> None:
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
     except OSError as exc:
         raise SequenceFileError(f"Cannot write {path.name}: {exc}.") from exc
-    write_text_atomically(path, primers_to_fasta(primers))
+    write_text_atomically(path, text)

@@ -54,8 +54,11 @@ from core.model.alphabet import normalize_nucleotides, reverse_complement
 WATER = 18.0153
 HPO3 = 79.9799
 
-_GC = frozenset("GCS")
-_AT = frozenset("ATUW")
+#: The codes that certainly mean G or C, and those that certainly mean A or T. Every
+#: other code could be either; it leaves the fraction. ``core.analysis.gc`` counts with
+#: these same two sets, so the rule lives here alone.
+GC_CODES = frozenset("GCS")
+AT_CODES = frozenset("ATUW")
 # Order in which base counts are listed: the four bases, then the ambiguity codes.
 _COUNT_ORDER = "ACGTURYSWKMBDHVN"
 
@@ -131,8 +134,8 @@ def gc_content(sequence: str) -> GcContent:
         ValueError: if the sequence is not a nucleotide sequence.
     """
     sequence = normalize_nucleotides(sequence)
-    gc = sum(sequence.count(code) for code in _GC)
-    counted = gc + sum(sequence.count(code) for code in _AT)
+    gc = sum(sequence.count(code) for code in GC_CODES)
+    counted = gc + sum(sequence.count(code) for code in AT_CODES)
     return GcContent(gc=gc, counted=counted, ignored=len(sequence) - counted)
 
 

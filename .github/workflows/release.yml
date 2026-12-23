@@ -1,0 +1,54 @@
+name: Release
+
+# A version tag tests Klados on Windows, builds the setup from exactly that commit and
+# attaches it to a draft release. The draft stays invisible, also to the update check of
+# Klados, until it is published by hand, once the setup was tried and the disk image for
+# the Mac was added.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.repository == 'Reismehlsamen/klados'
+    runs-on: windows-latest
+    env:
+      # Windows uses its native Qt platform: the offscreen one has no fonts there.
+      QT_QPA_PLATFORM: windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -e ".[dev]" "ViennaRNA>=2.8"
+      - run: ruff check .
+      - run: pytest
+
+  windows-setup:
+    needs: test
+    runs-on: windows-latest
+    permissions:
+      contents: write # for the draft release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -e ".[build]"
+      - run: choco install innosetup --no-progress -y
+      # Builds the application folder, starts the packaged program once, then builds
+      # the setup program.
+      - run: python installer/build.py --installer
+      - name: Attach the setup to a draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        # The name comes from core/__init__.py; a tag of another version finds no file.
+        run: |
+          gh release create "$TAG" "installer/Output/Klados-${TAG#v}-setup.exe" \
+            --draft --verify-tag --title "Klados ${TAG#v}" --notes "Draft"

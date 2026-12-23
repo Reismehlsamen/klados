@@ -33,6 +33,8 @@ alignment needs, does not come with it; with [Homebrew](https://brew.sh), `brew 
 - **Files:** reads GenBank, FASTA, EMBL, SnapGene and Clone Manager sequence files, Sanger
   chromatograms (`.ab1`) and FASTQ reads; saves as GenBank or FASTA. One tab per file. Nothing is dropped silently: what
   cannot be kept is reported as a warning.
+- **Folders:** search a folder of sequence files for names, features or bases; annotate or convert all its
+  files in one run.
 - **Views:** circular and linear map, double-stranded sequence view with features and translation,
   feature table; printing, and a map editor to adjust colours, type and labels before exporting the map as
   PNG, SVG or PDF. Stays fluid up to about 200 kb.
@@ -40,8 +42,9 @@ alignment needs, does not come with it; with [Homebrew](https://brew.sh), `brew 
   libraries (a standard library cut from public GenBank records is included).
 - **Restriction analysis:** enzymes from REBASE, Dam/Dcm methylation, virtual digest and gel with
   markers, custom enzyme sets and markers.
-- **ORFs, composition, translation** of features.
-- **Primers:** primer list of the lab, binding sites on the map, primer design, Tm (SantaLucia
+- **ORFs, composition, translation** of features, a check for broken reading frames, and the GC content
+  along the sequence.
+- **Primers:** primer list of the lab (import and export as CSV), binding sites on the map, primer design, Tm (SantaLucia
   1998), hairpins and dimers with Primer3 under the buffer of a polymerase profile; annealing temperature,
   mis-priming check on the whole template, sequencing primers along a construct.
 - **Cloning:** primers for restriction cloning (with protective bases), Gibson/HiFi overlaps and

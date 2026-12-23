@@ -53,6 +53,7 @@ def test_main_window_has_the_tool_tabs(window: MainWindow) -> None:
         "enzymes",
         "primers",
         "orfs",
+        "frames",
         "alignments",
         "history",
     ]
@@ -66,6 +67,25 @@ def test_primers_have_no_enzyme_tab(loaded: MainWindow) -> None:
     assert window.tool_panel.current_key() == "features"
     window.set_record_kind(window.current_index, RecordKind.SEQUENCE)
     assert window.tool_panel.is_available(window.enzymes_panel)
+
+
+def test_the_frames_tab_lists_a_cds_that_lost_its_reading_frame(
+    window: MainWindow, reference_dir
+) -> None:
+    window.load_file(reference_dir / "pBR322_J01749.1.gb")
+    assert window.tool_panel.is_available(window.frames_panel)
+    assert window.frame_model.rowCount() == 0
+    record = window.current_record
+    assert record is not None
+    tet = next(f for f in record.features if f.label == "tet")
+    inside = tet.location.segments[0].start + 3  # one base out of tet shifts its frame
+    window.selection.select_range(inside, inside + 1)
+    window.delete_selection()
+    assert window.frame_model.rowCount() == 2  # the length and a stop codon that follows
+    assert window.frame_model.data(window.frame_model.index(0, 0)) == "tet"
+    assert "multiple of three" in window.frame_model.data(window.frame_model.index(0, 2))
+    window.frame_view.clicked.emit(window.frame_model.index(0, 0))
+    assert window.selection.location == window.frame_model.problem(0).location
 
 
 def test_tool_tab_is_kept_per_file(window: MainWindow, reference_dir) -> None:

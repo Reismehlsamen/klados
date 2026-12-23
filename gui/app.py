@@ -102,6 +102,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     window.show_where_it_was()
     if arguments.file is not None:
         window.open_path(arguments.file)
+    window.offer_whats_new_at_start()  # before the check, which leaves its own trace
     window.check_for_updates_at_start()
     return app.exec()
 

@@ -27,6 +27,7 @@ from core.analysis import (
     find_cut_sites,
     rebase_enzymes,
 )
+from core.analysis.frames import FrameProblem
 from core.analysis.orf import Orf, OrfSettings
 from core.analysis.record_analysis import AnalysisSettings, RecordAnalysis, analyse
 from core.model import SequenceRecord
@@ -167,6 +168,11 @@ class Analysis(QObject):
     def open_frames(self) -> tuple[int, ...]:
         """Frames of a circular record without any stop codon, which have no ORF."""
         return self._result.open_frames
+
+    @property
+    def frame_problems(self) -> tuple[FrameProblem, ...]:
+        """CDS features of the record whose reading frame is broken."""
+        return self._result.frame_problems
 
     # ------------------------------------------------------------------ computing
 

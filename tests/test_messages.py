@@ -95,6 +95,8 @@ def test_every_code_is_used() -> None:
     }
     if not (ROOT / "core" / "cloning" / "gateway.py").exists():  # the public release
         constants |= {code for code in TEMPLATES if code.startswith("gateway.")}
+    if not (ROOT / "core" / "analysis" / "codon.py").exists():  # likewise
+        constants |= {code for code in TEMPLATES if code.startswith("codon.")}
     assert set(TEMPLATES) - constants == set()
 
 

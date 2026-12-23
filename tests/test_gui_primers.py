@@ -14,7 +14,7 @@ import pytest
 from PySide6.QtCore import QEvent, QLocale, QPointF, Qt
 from PySide6.QtGui import QMouseEvent
 from PySide6.QtPrintSupport import QPrinter
-from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import QDialog, QFileDialog, QMessageBox, QWidget
 
 from core.analysis import RecordKind
 from core.analysis.polymerase import (
@@ -37,8 +37,10 @@ from gui.primer_dialogs import (
     PrimerSettingsPage,
     report_text,
 )
+from gui.primer_manage import PrimersDialog
 from gui.sequence_paint import primer_site_of_bar
 from gui.settings import binding_rules, polymerase_profile_name, primer_sites_shown
+from gui.tabs.manage import ManageTab
 
 REFERENCE = Path(__file__).parent / "reference"
 PBR322 = read_file(REFERENCE / "pBR322_J01749.1.gb").records[0].sequence
@@ -390,3 +392,174 @@ def test_editing_an_own_profile_keeps_its_pcr_program(pbr: MainWindow, tmp_path:
     assert edited.correction == pytest.approx(-1.0)
     pbr.polymerases.save_profile(edited)
     assert read_profiles(tmp_path / "Polymerase Profiles.json")[0].cycling == own.cycling
+
+
+def test_binding_in_open_records_agrees_with_a_search_of_each_record() -> None:
+    """The cross-file check (one PrimerChecker per record) against the plain search."""
+    from core.analysis.primer import find_all_binding_sites
+    from gui.primers import binding_in_records
+
+    puc = read_file(REFERENCE / "pUC19_L09137.2.gb").records[0]
+    pbr = read_file(REFERENCE / "pBR322_J01749.1.gb").records[0]
+    records = [("pUC19.gb", puc), ("pBR322.gb", pbr)]
+    primers = [TET_F, TET_R, NOWHERE, Primer("puc", puc.sequence[400:424])]
+    rules = BindingRules()
+
+    found = binding_in_records(records, primers, rules=rules)
+
+    for primer, hits in zip(primers, found, strict=True):
+        expected = [
+            (label, find_all_binding_sites(r.sequence, [primer.sequence], circular=r.is_circular))
+            for label, r in records
+        ]
+        expected = [(label, sites[0]) for label, sites in expected]
+        assert hits == [(label, tuple(sites)) for label, sites in expected if sites]
+    assert [label for label, _ in found[0]] == ["pBR322.gb"]  # tet-F is no pUC19 primer
+    assert found[0][0][1][0].location == Location.simple(85, 105)
+    assert found[2] == []  # binds nowhere
+    assert [label for label, _ in found[3]] == ["pUC19.gb"]
+
+
+def test_a_single_stranded_record_only_counts_sites_that_can_pair() -> None:
+    from gui.primers import binding_in_records
+
+    puc = read_file(REFERENCE / "pUC19_L09137.2.gb").records[0]
+    primers = [Primer("top", puc.sequence[400:424])]
+    assert binding_in_records([("ss", replace(puc, molecule_type="ss-DNA"))], primers) == [[]]
+
+
+@pytest.fixture
+def primers_page(pbr: MainWindow) -> PrimersDialog:
+    """The management page of the primer list, with pBR322 open and three primers."""
+    pbr.primer_list_action.trigger()
+    return pbr.show_manage("primers")
+
+
+def test_the_manage_page_lists_the_primers_and_shows_one(
+    pbr: MainWindow, primers_page: PrimersDialog
+) -> None:
+    page = primers_page
+    assert isinstance(pbr._shown_task, ManageTab)
+    assert [page.list.item(row).text() for row in range(page.list.count())] == [
+        "tet-F",
+        "nowhere",
+        "tet-R",
+    ]
+    page.select_index(0)
+    assert page.current_index() == 0
+    assert page.heading.text() == "tet-F"
+    assert "20 nt" in page.chips.text()
+    assert page.description_label.text() == "start of tet"
+    assert page.sequence_label.text() == TET_F.sequence
+
+
+def test_the_manage_page_adds_edits_and_deletes_primers(
+    pbr: MainWindow, primers_page: PrimersDialog, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def accept(dialog: PrimerDialog) -> int:
+        dialog.name_edit.setText("new-F")
+        dialog.sequence_edit.setPlainText("ACGTACGTACGTACGTACGT")
+        return int(QDialog.DialogCode.Accepted)
+
+    monkeypatch.setattr(PrimerDialog, "exec", accept)
+    primers_page.new_button.click()
+    assert [p.name for p in pbr.primer_list()] == ["tet-F", "nowhere", "tet-R", "new-F"]
+    assert primers_page.list.count() == 4
+
+    primers_page.select_index(1)
+    primers_page.edit_button.click()
+    assert [p.name for p in pbr.primer_list()] == ["tet-F", "new-F", "tet-R", "new-F"]
+
+    monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: QMessageBox.StandardButton.Yes)
+    primers_page.select_index(1)
+    primers_page.delete_button.click()
+    assert [p.name for p in pbr.primer_list()] == ["tet-F", "tet-R", "new-F"]
+
+
+def test_the_manage_page_exports_and_imports_the_list_as_csv(
+    pbr: MainWindow, primers_page: PrimersDialog, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    path = tmp_path / "Primers.csv"
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *a, **k: (str(path), ""))
+    primers_page.export_button.click()
+    assert path.read_text(encoding="utf-8-sig").splitlines()[0] == "name,sequence,description"
+
+    pbr.remove_primers([0, 1, 2])
+    assert pbr.primer_list() == []
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *a, **k: (str(path), ""))
+    primers_page.import_button.click()
+    assert pbr.primer_list() == [TET_F, NOWHERE, TET_R]
+    assert primers_page.list.count() == 3
+
+
+def test_the_manage_page_shows_where_a_primer_binds_in_the_open_files(
+    pbr: MainWindow, primers_page: PrimersDialog
+) -> None:
+    page = primers_page
+    page.select_index(0)
+    assert page.binding_label.text() == ""  # nothing is run before it is asked for
+    page.check_button.click()
+    assert "pBR322_J01749.1.gb" in page.binding_label.text()
+    assert "→ 105" in page.binding_label.text()
+    page.select_index(1)  # nowhere
+    assert "none of the open files" in page.binding_label.text()
+    pbr.remove_primers([2])  # a change to the list makes the result stale
+    assert page.binding_label.text() == ""
+
+
+@pytest.fixture
+def two_records(window: MainWindow, tmp_path: Path, qapp) -> MainWindow:
+    """A file of two records, the second shown by nobody yet, and a primer for each."""
+    window.primer_library.set_path(tmp_path / "Primers.fasta")
+    path = tmp_path / "two.fasta"
+    path.write_text(f">one\n{PBR322[:300]}\n>two\n{PBR322[1000:1300]}\n", encoding="utf-8")
+    window.load_file(path)
+    window.add_primers([Primer("in-one", PBR322[:20]), Primer("in-two", PBR322[1000:1020])])
+    qapp.processEvents()
+    return window
+
+
+def test_the_check_looks_in_the_record_each_file_shows(two_records: MainWindow, qapp) -> None:
+    page = two_records.show_manage("primers")
+    two_records.show_file(two_records.open_files.files[0])
+    two_records.header.record_combo.setCurrentIndex(1)  # the second record, as the user picks it
+    qapp.processEvents()
+
+    page.check_open_files()
+    page.select_index(1)
+    assert "two.fasta" in page.binding_label.text()
+    page.select_index(0)  # binds the first record, which is not the one shown
+    assert "none of the open files" in page.binding_label.text()
+
+
+def test_the_binding_result_is_dropped_when_another_record_is_shown(
+    two_records: MainWindow, qapp
+) -> None:
+    page = two_records.show_manage("primers")
+    two_records.show_file(two_records.open_files.files[0])
+    page.check_open_files()
+    page.select_index(0)
+    assert "two.fasta" in page.binding_label.text()
+
+    two_records.header.record_combo.setCurrentIndex(1)
+    qapp.processEvents()
+    assert page.binding_label.text() == ""
+
+
+def test_an_import_says_how_many_primers_it_added(
+    pbr: MainWindow, primers_page: PrimersDialog, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    path = tmp_path / "Primers.csv"
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *a, **k: (str(path), ""))
+    primers_page.export_button.click()
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *a, **k: (str(path), ""))
+    primers_page.import_button.click()
+    assert primers_page.message.text() == "3 primer(s) added to the list."
+    assert len(pbr.primer_list()) == 6  # import adds, it does not replace
+
+
+def test_a_stale_place_in_the_list_is_no_crash(pbr: MainWindow) -> None:
+    pbr.remove_primers([0, 1, 2])
+    pbr.edit_primer(0)  # nothing to edit, and no exception
+    pbr.delete_primer(0)
+    assert pbr.primer_list() == []

@@ -1,5 +1,5 @@
-"""Updates: the check at start, "Help > Check for Updates" and the setup run when Klados
-closes (``gui/updates.py``).
+"""Updates: the check at start, what is new after an update, "Help > Check for Updates"
+and the setup run when Klados closes (``gui/updates.py``).
 
 A part of the main window (``MainWindow`` inherits it); its methods use the window's
 state as ``self``.
@@ -10,14 +10,25 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
-from PySide6.QtCore import QUrl
+from PySide6.QtCore import QLocale, QUrl
 from PySide6.QtGui import QAction, QDesktopServices
-from PySide6.QtWidgets import QMessageBox
+from PySide6.QtWidgets import QLabel, QMessageBox
 
 from core import __version__
 from gui.appinfo import APP_NAME
-from gui.settings import last_update_check, save_last_update_check, update_settings
+from gui.dialog_frame import StepDialog, page
+from gui.i18n import resolve_language
+from gui.settings import (
+    language,
+    last_started_version,
+    last_update_check,
+    save_last_started_version,
+    save_last_update_check,
+    update_settings,
+)
 from gui.updates import Update, Updater, is_packaged, run_setup
+
+WHATS_NEW = {"en": "https://klados.eu/releases", "de": "https://klados.eu/versionen"}
 
 
 class UpdateCommands:
@@ -40,6 +51,27 @@ class UpdateCommands:
 
     def _update_menu_items(self) -> list[tuple[str, QAction | None]]:
         return [("help", self.check_updates_action), ("help", None)]
+
+    def offer_whats_new_at_start(self) -> None:
+        """Once, at the first start after an update; not when run from source."""
+        if not is_packaged():
+            return
+        previous = last_started_version()
+        save_last_started_version(__version__)
+        # Versions before this one saved no version, but the day of their last check.
+        updated = previous != __version__ if previous else bool(last_update_check())
+        if not updated:
+            return
+        dialog = StepDialog(
+            self.tr("{0} Was Updated to Version {1}").format(APP_NAME, __version__), self
+        )
+        body, _layout = page(QLabel(self.tr("Would you like to see what is new?")))
+        dialog.add_step("", body, next_text=self.tr("See What's New"))
+        dialog.cancel_button.setText(self.tr("Close"))
+        if dialog.exec():
+            QDesktopServices.openUrl(
+                QUrl(WHATS_NEW[resolve_language(language(), QLocale.system())])
+            )
 
     def check_for_updates_at_start(self) -> None:
         """At most once a day, if the settings allow it; not when run from source."""

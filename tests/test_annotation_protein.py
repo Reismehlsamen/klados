@@ -154,8 +154,10 @@ def test_annotating_adds_a_cds_and_marks_what_is_annotated_already():
     assert detect_proteins(other, [ProteinLibrary("Test", (GFP,))])[0].already_annotated
 
 
-# Name in the standard DNA library -> name in the standard protein library. The DNA entries
-# come from GenBank, the proteins from Swiss-Prot: an independent cross-check of both.
+# Name in the standard DNA library -> name in the standard protein library. Where the
+# protein comes from Swiss-Prot, the two are an independent cross-check of each other; for
+# the engineered fluorescent proteins both levels come from the same deposit of their
+# authors, so there the test only keeps the two libraries in step.
 _COUNTERPARTS = {
     "AmpR": "AmpR",
     "KanR (Tn903)": "KanR (Tn903)",
@@ -163,7 +165,24 @@ _COUNTERPARTS = {
     "CmR": "CmR",
     "lacI": "lacI",
     "luc": "luc",
-    "EGFP": "GFP",
+    "GFP": "GFP",
+    "DsRed": "DsRed",
+    "TcR": "TcR",
+    "HygR": "HygR",
+    "PuroR": "PuroR",
+    "BleoR/ZeoR": "BleoR/ZeoR",
+    "BlastR": "BlastR",
+    "GST": "GST",
+    "araC": "araC",
+    "EGFP": "EGFP",
+    "mRFP1": "mRFP1",
+    "mCherry": "mCherry",
+    "mOrange": "mOrange",
+    "tdTomato": "tdTomato",
+    "mTurquoise2": "mTurquoise2",
+    "mNeonGreen": "mNeonGreen",
+    "mKate2": "mKate2",
+    "mScarlet": "mScarlet",
 }
 
 
@@ -187,9 +206,9 @@ def test_standard_protein_finds_the_standard_dna_cds(dna_name, protein_name):
 
 def test_standard_proteins_carry_their_source():
     library = standard_proteins()
-    assert len(library.entries) == 11
+    assert len(library.entries) == 34
     assert "CC BY 4.0" in library.attribution
-    assert all(e.source.startswith("UniProtKB/Swiss-Prot ") for e in library.entries)
+    assert all(e.source.startswith(("UniProtKB/Swiss-Prot ", "GenBank ")) for e in library.entries)
 
 
 def test_invalid_input_is_refused():

@@ -4,8 +4,10 @@ import hashlib
 
 import pytest
 
+from core import __version__
 from gui import update_commands, updates
-from gui.settings import save_update_settings, settings, update_settings
+from gui.dialog_frame import StepDialog
+from gui.settings import save_update_settings, set_language, settings, update_settings
 from gui.updates import Update, matches, remove_old_setups, update_from_release, version_numbers
 
 SETUP = b"setup"
@@ -89,6 +91,43 @@ def test_the_check_at_start_runs_once_a_day(window, monkeypatch):
     settings().setValue("updates/last_check", "")
     window.check_for_updates_at_start()
     assert checks == [1]
+
+
+@pytest.mark.parametrize(
+    ("language", "page"),
+    [("en", "https://klados.eu/releases"), ("de", "https://klados.eu/versionen")],
+)
+@pytest.mark.parametrize(
+    ("last_version", "last_check", "offered"),
+    [
+        ("", "", False),  # a fresh installation
+        ("", "2026-12-01", True),  # updated from a version that saved none
+        ("0.0.1", "", True),
+        (__version__, "2026-12-01", False),
+    ],
+)
+def test_whats_new_is_offered_once_after_an_update(
+    window, monkeypatch, last_version, last_check, offered, language, page
+):
+    boxes, pages = [], []
+
+    def show_news(dialog):
+        boxes.append(dialog)
+        dialog.next_button.click()
+        return dialog.result()
+
+    monkeypatch.setattr(update_commands, "is_packaged", lambda: True)
+    monkeypatch.setattr(StepDialog, "exec", show_news)
+    monkeypatch.setattr(
+        update_commands.QDesktopServices, "openUrl", lambda url: pages.append(url.toString())
+    )
+    set_language(language)
+    settings().setValue("updates/last_version", last_version)
+    settings().setValue("updates/last_check", last_check)
+    window.offer_whats_new_at_start()
+    window.offer_whats_new_at_start()
+    assert len(boxes) == offered
+    assert pages == [page] * offered
 
 
 def test_help_menu_offers_the_check(window):

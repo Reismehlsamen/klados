@@ -6,7 +6,8 @@ the enzymes that pass the cut filter, ORFs and the lanes of the virtual digest.
 also outside the main thread. Given the analysis of the record before an edit,
 :func:`analyse` redoes only what the edit or the changed settings touch: cut sites are
 searched again near the change only (``CutSiteSearch``), ORFs only when the sequence or
-the ORF settings changed, digests are cut from the cut sites already found.
+the ORF settings changed, the reading frames of the CDS features only when the sequence or
+the features changed, digests are cut from the cut sites already found.
 
 Which records are analysed:
 
@@ -24,6 +25,7 @@ from dataclasses import dataclass, field
 
 from core.analysis.classify import RecordKind
 from core.analysis.digest import Digest, digest_from_cuts
+from core.analysis.frames import FrameProblem, check_frames
 from core.analysis.orf import Orf, OrfSettings, find_orfs_and_open_frames
 from core.analysis.restriction import (
     CutFilter,
@@ -74,6 +76,7 @@ class RecordAnalysis:
     the enzymes that pass the cut filter with how often they cut, and ``shown_cuts``
     their cuts. ``open_frames`` names the frames of a circle without any stop codon,
     which therefore have no ORF (numbered as ``core.analysis.translation.FRAMES``).
+    ``frame_problems`` are the CDS features that no longer read in frame.
     """
 
     record: SequenceRecord | None
@@ -86,6 +89,7 @@ class RecordAnalysis:
     orfs: tuple[Orf, ...] = ()
     open_frames: tuple[int, ...] = ()
     digests: tuple[Digest, ...] = ()
+    frame_problems: tuple[FrameProblem, ...] = ()
 
     @property
     def cuts_apply(self) -> bool:
@@ -151,7 +155,17 @@ def analyse(
 
     orfs, open_frames = _orfs(record, kind, settings, previous)
     return RecordAnalysis(
-        record, kind, settings, search, cut_sites, listed, shown, orfs, open_frames, digests
+        record,
+        kind,
+        settings,
+        search,
+        cut_sites,
+        listed,
+        shown,
+        orfs,
+        open_frames,
+        digests,
+        _frame_problems(record, previous),
     )
 
 
@@ -196,6 +210,20 @@ def _orfs(
     ):
         return previous.orfs, previous.open_frames
     return find_record_orfs(record, settings.orfs)
+
+
+def _frame_problems(
+    record: SequenceRecord, previous: RecordAnalysis | None
+) -> tuple[FrameProblem, ...]:
+    if (
+        previous is not None
+        and previous.record is not None
+        and previous.record.sequence == record.sequence
+        and previous.record.features == record.features
+        and previous.record.topology is record.topology
+    ):
+        return previous.frame_problems
+    return check_frames(record)
 
 
 def find_record_orfs(

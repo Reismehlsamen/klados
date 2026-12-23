@@ -90,7 +90,7 @@ def test_choosing_a_category_keeps_the_focus(window: MainWindow, qapp) -> None:
         pos=categories.visualRect(categories.model().index(3, 0)).center(),
     )
     qapp.processEvents()
-    assert tab.stack.currentWidget() is tab.pages["profiles"]
+    assert tab.stack.currentWidget() is tab.pages["primers"]  # the fourth category
     assert qapp.focusWidget() is categories
 
 

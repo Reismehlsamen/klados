@@ -4,6 +4,10 @@ The list is one FASTA file in the per-user application data folder, on Windows
 ``%APPDATA%\\Klados\\Primers.fasta`` (format in core/io/primers.py). Every change is a
 plain method here and is written to disk at once; the dialogs only collect input.
 Primers are known by their position in the list, because names may repeat.
+
+:func:`binding_in_records` answers the other question about the list: where a primer binds
+in several records at once, one index per record. It is used by the management page
+(``gui/primer_manage.py``) and needs no window, so it is tested on its own.
 """
 
 from __future__ import annotations
@@ -13,14 +17,41 @@ from pathlib import Path
 
 from PySide6.QtCore import QObject, QStandardPaths, Signal
 
+from core.analysis.primer import BindingRules, BindingSite
+from core.analysis.primer_check import PrimerChecker
 from core.io import SequenceFileError
 from core.io.primers import read_primer_list, write_primer_list
-from core.model import Primer
+from core.model import Primer, SequenceRecord, Strand
 
 
 def default_primer_list_path() -> Path:
     base = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.AppDataLocation)
     return Path(base) / "Primers.fasta"
+
+
+def binding_in_records(
+    records: Sequence[tuple[str, SequenceRecord]],
+    primers: Sequence[Primer],
+    rules: BindingRules | None = None,
+) -> list[list[tuple[str, tuple[BindingSite, ...]]]]:
+    """For each primer, the records it binds in and where, both in the order given.
+
+    Each record is indexed once (``PrimerChecker``) and every primer run through it: the
+    table of panel C answers this for the record on screen, this for several records at
+    once. On a single-stranded molecule only the sites that can pair count, as there.
+    """
+    found: list[list[tuple[str, tuple[BindingSite, ...]]]] = [[] for _ in primers]
+    for label, record in records:
+        checker = PrimerChecker(record.sequence, circular=record.is_circular, rules=rules)
+        for index, primer in enumerate(primers):
+            sites = tuple(
+                site
+                for site in checker.check(primer.sequence).sites
+                if not (record.is_single_stranded and site.strand is Strand.FORWARD)
+            )
+            if sites:
+                found[index].append((label, sites))
+    return found
 
 
 class PrimerLibrary(QObject):

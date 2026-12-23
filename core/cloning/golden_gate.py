@@ -617,6 +617,7 @@ def plan_golden_gate(
         except AssemblyError as error:
             problems.append(str(error))
     if product is not None:
+        warnings.extend(product.warnings)  # nicks and broken reading frames
         left = count_sites(
             product.record.sequence,
             enzyme,

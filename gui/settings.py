@@ -435,6 +435,7 @@ def save_map_lines_shown(shown: bool) -> None:
 _UPDATE_CHECK_KEY = "updates/check_at_start"
 _UPDATE_INSTALL_KEY = "updates/install"
 _UPDATE_LAST_CHECK_KEY = "updates/last_check"
+_UPDATE_LAST_VERSION_KEY = "updates/last_version"
 # Ask before installing an update, or install it when Klados closes.
 UPDATE_INSTALL_MODES = ("ask", "on_exit")
 
@@ -460,3 +461,12 @@ def last_update_check() -> str:
 
 def save_last_update_check(day: str) -> None:
     settings().setValue(_UPDATE_LAST_CHECK_KEY, day)
+
+
+def last_started_version() -> str:
+    """The version that ran at the last start, or ``""``."""
+    return str(settings().value(_UPDATE_LAST_VERSION_KEY, ""))
+
+
+def save_last_started_version(version: str) -> None:
+    settings().setValue(_UPDATE_LAST_VERSION_KEY, version)

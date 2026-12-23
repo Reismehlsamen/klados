@@ -245,6 +245,14 @@ TEMPLATES: dict[str, str] = {
     "primers.text_before_first_entry": QT_TRANSLATE_NOOP(
         "Message", "{source}, line {line}: text before the first '>' ignored."
     ),
+    "primers.csv_no_header": QT_TRANSLATE_NOOP(
+        "Message",
+        "{source}: the first row must name the columns, among them 'name' and 'sequence'; "
+        "nothing was read.",
+    ),
+    "primers.csv_row_left_out": QT_TRANSLATE_NOOP(
+        "Message", "{source}, row {row} left out: {reason}."
+    ),
     "library.skipped": QT_TRANSLATE_NOOP("Message", "Skipped {reason}"),
     "library.skipped_in_record": QT_TRANSLATE_NOOP("Message", "Skipped in {record}: {reason}"),
     "library.partial_feature": QT_TRANSLATE_NOOP(
@@ -325,6 +333,14 @@ TEMPLATES: dict[str, str] = {
         "{first} and {second} are too far apart on {record}: the shortest product would be "
         "{size} bp, and products up to {limit} bp are simulated",
     ),
+    # The reading frame of a CDS (core/analysis/frames.py)
+    "frame.length": QT_TRANSLATE_NOOP(
+        "Message", "its length is not a multiple of three, {extra} base(s) left over"
+    ),
+    "frame.inner_stop": QT_TRANSLATE_NOOP("Message", "there is a stop codon inside it"),
+    "frame.no_start": QT_TRANSLATE_NOOP(
+        "Message", "it does not begin with a start codon, but with {codon}"
+    ),
     # Joining parts by their ends (core/cloning/construct.py, ligation.py)
     "construct.single_stranded": QT_TRANSLATE_NOOP(
         "Message", "{record}: only double-stranded DNA can be digested"
@@ -334,6 +350,14 @@ TEMPLATES: dict[str, str] = {
     ),
     "construct.nick": QT_TRANSLATE_NOOP(
         "Message", "{left} | {right}: only one strand has a 5' phosphate, one nick stays open"
+    ),
+    "construct.frame_broken": QT_TRANSLATE_NOOP(
+        "Message", "the reading frame of {feature} ({location}) is broken: {problem}"
+    ),
+    "construct.frame_junction": QT_TRANSLATE_NOOP(
+        "Message",
+        "the reading frame of {feature} ({location}) is broken: {problem}; "
+        "the junction {junction} lies inside it",
     ),
     "construct.too_many_parts": QT_TRANSLATE_NOOP(
         "Message", "at most {most} parts can be joined at once"
@@ -586,10 +610,78 @@ TEMPLATES: dict[str, str] = {
     "gateway.sites_too_close": QT_TRANSLATE_NOOP(
         "Message", "{record}: {first} and {second} leave no bases on one of their sides"
     ),
+    # Annotating and converting a folder (core/batch.py)
+    "batch.name_taken": QT_TRANSLATE_NOOP(
+        "Message",
+        "{file}: another file of this folder would be written as {name} as well; "
+        "neither of them was written.",
+    ),
     "gateway.carries_ccdb": QT_TRANSLATE_NOOP(
         "Message",
         "carries ccdB: this molecule does not grow in ordinary E. coli, only in a "
         "ccdB-resistant strain",
+    ),
+    # The folder index (core/index.py)
+    "index.folder_missing": QT_TRANSLATE_NOOP(
+        "Message", "The folder {folder} is not there; the index is left as it is."
+    ),
+    "index.file_unreadable": QT_TRANSLATE_NOOP(
+        "Message", "{file} could not be read and is not in the index ({reason})"
+    ),
+    "index.no_database": QT_TRANSLATE_NOOP(
+        "Message", "The index {file} cannot be opened ({reason})."
+    ),
+    "index.no_full_text": QT_TRANSLATE_NOOP(
+        "Message",
+        "This copy of SQLite cannot search text (FTS5 is missing), so a folder cannot be "
+        "indexed ({reason}).",
+    ),
+    # Codon optimisation (core/analysis/codon.py)
+    "codon.not_a_cds": QT_TRANSLATE_NOOP(
+        "Message", "{feature} is not a CDS, so it has no codons to rewrite."
+    ),
+    "codon.cds_in_pieces": QT_TRANSLATE_NOOP(
+        "Message",
+        "{feature} lies in more than one piece; only a coding sequence in one piece can be "
+        "rewritten.",
+    ),
+    "codon.cds_incomplete": QT_TRANSLATE_NOOP(
+        "Message",
+        "{feature} has an open end (< or >), so its protein is only a part; it cannot be "
+        "rewritten.",
+    ),
+    "codon.cds_offset": QT_TRANSLATE_NOOP(
+        "Message",
+        "{feature} starts at base {start} of its own span (/codon_start), not at the first; "
+        "only a coding sequence that begins with its first codon can be rewritten.",
+    ),
+    "codon.cds_not_in_threes": QT_TRANSLATE_NOOP(
+        "Message", "{feature} is {length} bases long, which is not a whole number of codons."
+    ),
+    "codon.cds_ambiguous": QT_TRANSLATE_NOOP(
+        "Message",
+        "{feature} holds bases other than A, C, G and T ({bases}); a codon cannot be chosen "
+        "for them.",
+    ),
+    "codon.code_differs": QT_TRANSLATE_NOOP(
+        "Message",
+        "{feature} reads with genetic code {code}, {host} with code {host_code}; the two do "
+        "not share the same synonymous codons.",
+    ),
+    "codon.sites_already_there": QT_TRANSLATE_NOOP(
+        "Message",
+        "{sites} already cut in this coding sequence and still do; rewriting codons does not "
+        "take a site away.",
+    ),
+    "codon.site_introduced": QT_TRANSLATE_NOOP(
+        "Message",
+        "{enzyme} would cut at {position} in the rewritten {feature} and did not before; "
+        "nothing was changed. Please report this.",
+    ),
+    "codon.protein_changed": QT_TRANSLATE_NOOP(
+        "Message",
+        "The rewritten {feature} would code for another protein than the original "
+        "(first difference at residue {residue}); nothing was changed. Please report this.",
     ),
 }
 

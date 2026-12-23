@@ -420,6 +420,27 @@
     </message>
 </context>
 <context>
+    <name>BatchCommands</name>
+    <message>
+        <location filename="../batch_commands.py" line="+19"/>
+        <source>Annotate or Convert Fol&amp;der...</source>
+        <translation>&amp;Ordner annotieren oder umwandeln...</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Annotate every sequence file of a folder from your libraries, or write them all in one format</source>
+        <translation>Jede Sequenzdatei eines Ordners aus den eigenen Bibliotheken annotieren oder alle in ein Format schreiben</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+28"/>
+        <source>%n file(s) written</source>
+        <translation>
+            <numerusform>%n Datei geschrieben</numerusform>
+            <numerusform>%n Dateien geschrieben</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>BatchDesignDialog</name>
     <message>
         <location filename="../primer_plan_dialogs.py" line="+216"/>
@@ -560,6 +581,272 @@
     </message>
 </context>
 <context>
+    <name>BatchDialog</name>
+    <message>
+        <location filename="../batch_dialog.py" line="+106"/>
+        <source>Annotate or Convert a Folder</source>
+        <translation>Ordner annotieren oder umwandeln</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <location line="+89"/>
+        <source>Browse...</source>
+        <translation>Durchsuchen...</translation>
+    </message>
+    <message>
+        <location line="-86"/>
+        <location line="+110"/>
+        <source>File</source>
+        <translation>Datei</translation>
+    </message>
+    <message>
+        <location line="-110"/>
+        <location line="+65"/>
+        <source>Format</source>
+        <translation>Format</translation>
+    </message>
+    <message>
+        <location line="-61"/>
+        <location line="+5"/>
+        <source>Folder</source>
+        <translation>Ordner</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Every file of the folder whose name ends in a format Klados reads is listed: GenBank, FASTA, EMBL, SnapGene, Clone Manager, ABI chromatograms and plain sequence text. Files in subfolders are not touched.</source>
+        <translation>Aufgeführt ist jede Datei des Ordners, deren Name auf ein Format endet, das Klados liest: GenBank, FASTA, EMBL, SnapGene, Clone Manager, ABI-Chromatogramme und reiner Sequenztext. Dateien in Unterordnern werden nicht angefasst.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Annotate from feature libraries</source>
+        <translation>Aus Feature-Bibliotheken annotieren</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>{0} ({1} entries)</source>
+        <translation>{0} ({1} Einträge)</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Minimum identity</source>
+        <translation>Mindestidentität</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Minimum coverage</source>
+        <translation>Mindestabdeckung</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Write every file as</source>
+        <translation>Jede Datei schreiben als</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>What to do</source>
+        <translation>Was tun</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Annotating adds every hit above the thresholds that is not annotated already; single files let you pick the hits, a folder does not. Without a format each file keeps its own, and only a file that gained a feature is written at all; formats Klados cannot write are reported. FASTA stores no features.</source>
+        <translation>Annotiert wird jeder Treffer über den Schwellen, der nicht schon annotiert ist; bei einer einzelnen Datei wählt man die Treffer aus, bei einem Ordner nicht. Ohne Format behält jede Datei ihr eigenes, und geschrieben wird nur, was ein Feature bekommen hat; Formate, die Klados nicht schreiben kann, werden gemeldet. FASTA speichert keine Features.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Into another folder</source>
+        <translation>In einen anderen Ordner</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Back into the same files</source>
+        <translation>Zurück in dieselben Dateien</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Where it goes</source>
+        <translation>Wohin</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Into another folder the files of the chosen folder stay as they are, and a file of the same name in the target folder is replaced. Back into the same files there is no way back: what is written over is gone. Files open in Klados are left out of that, because saving their tab would undo the result.</source>
+        <translation>In einen anderen Ordner bleiben die Dateien des gewählten Ordners, wie sie sind; eine gleichnamige Datei im Zielordner wird ersetzt. Zurück in dieselben Dateien gibt es keinen Weg zurück: Was überschrieben wird, ist weg. Dateien, die in Klados offen sind, bleiben dabei außen vor, weil das Speichern ihres Reiters das Ergebnis wieder aufheben würde.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Run</source>
+        <translation>Starten</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Records</source>
+        <translation>Datensätze</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Features</source>
+        <translation>Features</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Written as</source>
+        <translation>Geschrieben als</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Problem</source>
+        <translation>Problem</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Report</source>
+        <translation>Bericht</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>One line per file: how many records it holds, how many features were added and what it was written as. A file that could not be read or written says why and was left as it is.</source>
+        <translation>Eine Zeile je Datei: wie viele Datensätze sie enthält, wie viele Features hinzukamen und als was sie geschrieben wurde. Eine Datei, die nicht gelesen oder geschrieben werden konnte, nennt den Grund und blieb, wie sie war.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <location line="+45"/>
+        <source>Choose a folder with sequence files.</source>
+        <translation>Einen Ordner mit Sequenzdateien wählen.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Choose annotating, a format, or both.</source>
+        <translation>Annotieren, ein Format oder beides wählen.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Tick at least one library.</source>
+        <translation>Mindestens eine Bibliothek anhaken.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location line="+190"/>
+        <source>Choose the folder to write into.</source>
+        <translation>Den Ordner wählen, in den geschrieben wird.</translation>
+    </message>
+    <message>
+        <location line="-185"/>
+        <source>That is the folder you chose. Pick another one, or choose writing back into the same files.</source>
+        <translation>Das ist der gewählte Ordner. Einen anderen wählen oder zurück in dieselben Dateien schreiben.</translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Open in Klados; annotate it in its tab.</source>
+        <translation>In Klados offen; im eigenen Reiter annotieren.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Reading...</source>
+        <translation>Lesen...</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <location line="+60"/>
+        <source>Unsaved changes of its tab are not included.</source>
+        <translation>Ungespeicherte Änderungen ihres Reiters sind nicht enthalten.</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+18"/>
+        <source>%n file(s) written</source>
+        <translation>
+            <numerusform>%n Datei geschrieben</numerusform>
+            <numerusform>%n Dateien geschrieben</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+1"/>
+        <source>%n feature(s) added</source>
+        <translation>
+            <numerusform>%n Feature hinzugefügt</numerusform>
+            <numerusform>%n Features hinzugefügt</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source>%n file(s) with a problem</source>
+        <translation>
+            <numerusform>%n Datei mit einem Problem</numerusform>
+            <numerusform>%n Dateien mit einem Problem</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Stopped after {0} of {1} files.</source>
+        <translation>Nach {0} von {1} Dateien angehalten.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Folder of sequence files</source>
+        <translation>Ordner mit Sequenzdateien</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+23"/>
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n Datei</numerusform>
+            <numerusform>%n Dateien</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>{0} and {1} more</source>
+        <translation>{0} und {1} weitere</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Not a sequence file: {0}</source>
+        <translation>Keine Sequenzdatei: {0}</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Folder to write into</source>
+        <translation>Ordner, in den geschrieben wird</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+33"/>
+        <source>%n file(s) will be written in the folder you chose.</source>
+        <translation>
+            <numerusform>%n Datei wird in den gewählten Ordner geschrieben.</numerusform>
+            <numerusform>%n Dateien werden in den gewählten Ordner geschrieben.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) will be written over, in the folder you chose.</source>
+        <translation type="vanished">
+            <numerusform>%n Datei wird im gewählten Ordner überschrieben.</numerusform>
+            <numerusform>%n Dateien werden im gewählten Ordner überschrieben.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+2"/>
+        <source>%n file(s) will be written to {0}.</source>
+        <translation>
+            <numerusform>%n Datei wird nach {0} geschrieben.</numerusform>
+            <numerusform>%n Dateien werden nach {0} geschrieben.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+4"/>
+        <source>%n file(s) there will be replaced.</source>
+        <translation>
+            <numerusform>%n Datei dort wird ersetzt.</numerusform>
+            <numerusform>%n Dateien dort werden ersetzt.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>CloningDialogs</name>
     <message>
         <location filename="../cloning_dialogs.py" line="-566"/>
@@ -681,6 +968,272 @@
         <location line="+7"/>
         <source>Mutagenesis Primers</source>
         <translation>Mutagenese-Primer</translation>
+    </message>
+</context>
+<context>
+    <name>CodonCommands</name>
+    <message>
+        <location filename="../codon_commands.py" line="+22"/>
+        <source>&amp;Optimise Codons...</source>
+        <translation>&amp;Codons optimieren...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Rewrite a coding sequence for an expression host, protein unchanged</source>
+        <translation>Eine codierende Sequenz für einen Wirt umschreiben, das Protein bleibt</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Open a file first.</source>
+        <translation>Zuerst eine Datei öffnen.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This record has no coding sequence to rewrite.</source>
+        <translation>Dieser Datensatz hat keine codierende Sequenz zum Umschreiben.</translation>
+    </message>
+</context>
+<context>
+    <name>CodonDialog</name>
+    <message>
+        <location filename="../codon_dialog.py" line="+59"/>
+        <source>Optimise Codons</source>
+        <translation>Codons optimieren</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Keep the sites of {0} out</source>
+        <translation>Stellen von {0} heraushalten</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Coding sequence</source>
+        <translation>Codierende Sequenz</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Expression host</source>
+        <translation>Wirt</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Sequence</source>
+        <translation>Sequenz</translation>
+    </message>
+    <message>
+        <source>Every codon after the first is replaced by the synonymous codon this host uses most often, which gives the sequence the highest codon adaptation index (Sharp &amp; Li 1987) the host table allows. The first codon stays: a start codon is not chosen for its amino acid. The protein is compared residue for residue afterwards, stop included, and a result that differs is not offered at all.
+
+Klados cannot know whether the result expresses better in this host. It says what it changed and what it checked, and nothing beyond that.
+
+The tables are counted from the coding sequences of the NCBI records named under the host; no table of a third party is used. A coding sequence has to be readable in codons: one piece, both ends closed, /codon_start 1, a whole number of codons and no ambiguous base.</source>
+        <translation type="vanished">Jedes Codon nach dem ersten wird durch das synonyme Codon ersetzt, das dieser Wirt am häufigsten benutzt; das gibt der Sequenz den höchsten Codon-Adaptationsindex (Sharp &amp; Li 1987), den die Wirtstabelle hergibt. Das erste Codon bleibt stehen: ein Startcodon ist nicht nach seiner Aminosäure gewählt. Danach wird das Protein Rest für Rest verglichen, samt Stopp, und ein Ergebnis, das abweicht, wird gar nicht angeboten.
+
+Klados weiß nicht, ob das Ergebnis in diesem Wirt besser exprimiert. Es sagt, was es geändert und was es geprüft hat, und nichts darüber hinaus.
+
+Die Tabellen sind aus den codierenden Sequenzen der NCBI-Einträge gezählt, die unter dem Wirt stehen; keine Tabelle eines Dritten geht ein. Eine codierende Sequenz muss sich in Codons lesen lassen: ein Stück, beide Enden geschlossen, /codon_start 1, ganze Codons und keine mehrdeutige Base.</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Rewrite</source>
+        <translation>Umschreiben</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Codons changed</source>
+        <translation>Geänderte Codons</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Codon adaptation index</source>
+        <translation>Codon-Adaptationsindex</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Host</source>
+        <translation>Wirt</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Check Hairpins</source>
+        <translation>Haarnadeln prüfen</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Name of the new record</source>
+        <translation>Name des neuen Datensatzes</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>What changed</source>
+        <translation>Was sich ändert</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Checks</source>
+        <translation>Prüfungen</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Result</source>
+        <translation>Ergebnis</translation>
+    </message>
+    <message>
+        <source>The numbers say what was done, not how well it will work. The codon adaptation index is 1.0 for a sequence made only of the host&apos;s favourite codons; the value before it shows how far the original was from that.
+
+A restriction site that was already in this coding sequence stays: rewriting codons does not take a site away. A site that would have come up is removed by giving a codon another synonym of the same amino acid.
+
+The hairpin check folds the coding sequence before and after with ViennaRNA at {temperature:g} °C and names every hairpin of the result whose stem has at least {pairs} base pairs and that the original did not have there. It needs ViennaRNA, which Klados does not require, and it folds at most {most} bases; where it cannot run, nothing is claimed about hairpins.
+
+Saving writes a new file. The record on screen is left as it is.</source>
+        <translation type="vanished">Die Zahlen sagen, was getan wurde, nicht wie gut es wirken wird. Der Codon-Adaptationsindex ist 1,0 für eine Sequenz nur aus den Lieblingscodons des Wirts; der Wert davor zeigt, wie weit das Original davon entfernt war.
+
+Eine Schnittstelle, die in dieser codierenden Sequenz schon stand, bleibt: Codons umzuschreiben nimmt keine Stelle weg. Eine Stelle, die hinzugekommen wäre, wird entfernt, indem ein Codon ein anderes Synonym derselben Aminosäure bekommt.
+
+Die Haarnadel-Prüfung faltet die codierende Sequenz vorher und nachher mit ViennaRNA bei {temperature:g} °C und nennt jede Haarnadel des Ergebnisses, deren Stamm mindestens {pairs} Basenpaare hat und die das Original dort nicht hatte. Sie braucht ViennaRNA, das Klados nicht verlangt, und faltet höchstens {most} Basen; wo sie nicht laufen kann, wird über Haarnadeln nichts behauptet.
+
+Beim Speichern entsteht eine neue Datei. Der Datensatz auf dem Bildschirm bleibt, wie er ist.</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Save as New File</source>
+        <translation>Als neue Datei speichern</translation>
+    </message>
+    <message>
+        <source>{0} counted from {1} coding sequences of {2}</source>
+        <translation type="vanished">{0}, gezählt aus {1} codierenden Sequenzen von {2}</translation>
+    </message>
+    <message>
+        <location line="+66"/>
+        <location line="+29"/>
+        <source>This record has no coding sequence.</source>
+        <translation>Dieser Datensatz hat keine codierende Sequenz.</translation>
+    </message>
+    <message>
+        <location line="-21"/>
+        <source>{0} codons, {1} of them with a synonym to choose from.</source>
+        <translation>{0} Codons, davon {1} mit einem synonymen Codon zur Wahl.</translation>
+    </message>
+    <message>
+        <location line="+45"/>
+        <source>{0} of {1}</source>
+        <translation>{0} von {1}</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{0} before, {1} after</source>
+        <translation>{0} vorher, {1} nachher</translation>
+    </message>
+    <message>
+        <source>{0} of {1} codons changed, for {2}.</source>
+        <translation type="vanished">{0} von {1} Codons geändert, für {2}.</translation>
+    </message>
+    <message>
+        <source>Codon adaptation index {0} before, {1} after.</source>
+        <translation type="vanished">Codon-Adaptationsindex vorher {0}, nachher {1}.</translation>
+    </message>
+    <message>
+        <location line="-199"/>
+        <source>Every codon after the first is replaced by the synonymous codon this host uses most often, which gives the sequence the highest codon adaptation index (Sharp &amp; Li 1987) the host table allows. The first codon stays: a start codon is not chosen for its amino acid. The protein is compared residue for residue afterwards, stop included, and a result that differs is not offered at all.
+
+Klados cannot know whether the result expresses better in this host. It says what it changed and what it checked, and nothing beyond that.
+
+The tables are counted from the coding sequences of the NCBI records named under the host; no table of a third party is used. Every annotated coding sequence counts the same, so they are tables of average usage, not of highly expressed genes. That shows: over all coding sequences of E. coli K-12 the commonest isoleucine codon is ATT, while a table counted from highly expressed genes puts ATC first, so a result from here differs from one of a tool that uses such a table. Which genes count as highly expressed is a threshold Klados cannot source, so it says what its table is instead.
+
+A coding sequence has to be readable in codons: one piece, both ends closed, /codon_start 1, a whole number of codons and no ambiguous base.</source>
+        <translation>Jedes Codon nach dem ersten wird durch das synonyme Codon ersetzt, das dieser Wirt am häufigsten benutzt; das gibt der Sequenz den höchsten Codon-Adaptationsindex (Sharp &amp; Li 1987), den die Tabelle des Wirts zulässt. Das erste Codon bleibt stehen: Ein Startcodon ist nicht nach seiner Aminosäure gewählt. Das Protein wird danach Rest für Rest verglichen, samt Stopp, und ein Ergebnis, das abweicht, wird gar nicht erst angeboten.
+
+Klados kann nicht wissen, ob sich das Ergebnis in diesem Wirt besser exprimieren lässt. Es sagt, was es geändert und was es geprüft hat, und nichts darüber hinaus.
+
+Die Tabellen sind aus den codierenden Sequenzen der NCBI-Einträge gezählt, die unter dem Wirt stehen; keine Tabelle eines Dritten wird verwendet. Jedes annotierte CDS zählt gleich viel, es sind also Tabellen der durchschnittlichen Nutzung, nicht der hoch exprimierten Gene. Das ist zu sehen: Über alle codierenden Sequenzen von E. coli K-12 ist ATT das häufigste Isoleucin-Codon, während eine Tabelle aus hoch exprimierten Genen ATC vorn hat; ein Ergebnis von hier weicht darum von dem eines Werkzeugs mit einer solchen Tabelle ab. Welche Gene als hoch exprimiert gelten, ist eine Schwelle, für die Klados keinen Beleg hat, und so sagt es stattdessen, was seine Tabelle ist.
+
+Eine codierende Sequenz muss sich in Codons lesen lassen: ein Stück, beide Enden geschlossen, /codon_start 1, ganze Codons und keine mehrdeutige Base.</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <source>The numbers say what was done, not how well it will work. The codon adaptation index is 1.0 for a sequence made only of the host&apos;s favourite codons; the value before it shows how far the original was from that.
+
+A restriction site that was already in this coding sequence stays: rewriting codons does not take a site away. A site that would have come up is removed by giving a codon another synonym of the same amino acid.
+
+The hairpin check folds the coding sequence before and after with ViennaRNA at {temperature:g} °C and names every hairpin of the result whose stem has at least {pairs} base pairs and is longer than any stem the original had there. It compares the length of the stem, not its stability: a fold carries one energy for the whole structure and none per hairpin. It needs ViennaRNA, which Klados does not require, and it folds at most {most} bases; where it cannot run, nothing is claimed about hairpins.
+
+Saving writes a new file. The record on screen is left as it is.</source>
+        <translation>Die Zahlen sagen, was getan wurde, nicht wie gut es wirkt. Der Codon-Adaptationsindex ist 1,0 für eine Sequenz, die nur aus den Lieblingscodons des Wirts besteht; der Wert davor zeigt, wie weit das Original davon entfernt war.
+
+Eine Schnittstelle, die schon in dieser codierenden Sequenz lag, bleibt: Codons umzuschreiben nimmt keine Stelle weg. Eine Stelle, die hinzugekommen wäre, wird entfernt, indem ein Codon ein anderes Synonym derselben Aminosäure bekommt.
+
+Die Haarnadel-Prüfung faltet die codierende Sequenz vorher und nachher mit ViennaRNA bei {temperature:g} °C und nennt jede Haarnadel des Ergebnisses, deren Stamm mindestens {pairs} Basenpaare hat und länger ist als jeder Stamm, den das Original dort hatte. Verglichen wird die Länge des Stamms, nicht seine Stabilität: Eine Faltung trägt eine Energie für die ganze Struktur und keine je Haarnadel. Sie braucht ViennaRNA, das Klados nicht voraussetzt, und faltet höchstens {most} Basen; wo sie nicht laufen kann, wird über Haarnadeln nichts behauptet.
+
+Das Speichern schreibt eine neue Datei. Der Datensatz auf dem Bildschirm bleibt, wie er ist.</translation>
+    </message>
+    <message>
+        <location line="+78"/>
+        <source>{0}: average usage, counted from all {1} coding sequences of {2}</source>
+        <translation>{0}: durchschnittliche Nutzung, aus allen {1} codierenden Sequenzen von {2} gezählt</translation>
+    </message>
+    <message>
+        <location line="+72"/>
+        <source>Protein: unchanged, {0} residues including the stop.</source>
+        <translation>Protein: unverändert, {0} Reste samt Stopp.</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Restriction sites: not checked, no enzymes were chosen.</source>
+        <translation>Schnittstellen: nicht geprüft, es wurden keine Enzyme gewählt.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Restriction sites: none of {0} was introduced.</source>
+        <translation>Schnittstellen: keine aus {0} ist hinzugekommen.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{0} codons took another synonym for that, which is why the index is below 1.000.</source>
+        <translation>{0} Codons haben dafür ein anderes Synonym bekommen, darum liegt der Index unter 1,000.</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Hairpins: not checked, ViennaRNA is not installed.</source>
+        <translation>Haarnadeln: nicht geprüft, ViennaRNA ist nicht installiert.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Hairpins: not checked, {0} bases are more than the {1} that can be folded.</source>
+        <translation>Haarnadeln: nicht geprüft, {0} Basen sind mehr als die {1}, die sich falten lassen.</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Hairpins: not checked yet; folding both sequences takes {0}.</source>
+        <translation>Haarnadeln: noch nicht geprüft; beide Sequenzen zu falten dauert {0}.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Hairpins: the whole coding sequence folds at {0} kcal/mol before and {1} after.</source>
+        <translation>Haarnadeln: die ganze codierende Sequenz faltet vorher bei {0} kcal/mol, nachher bei {1}.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>No new hairpin with a stem of {0} base pairs or more.</source>
+        <translation>Keine neue Haarnadel mit einem Stamm von {0} Basenpaaren oder mehr.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>New hairpin at {0}-{1} of the coding sequence, stem {2} base pairs.</source>
+        <translation>Neue Haarnadel bei {0}-{1} der codierenden Sequenz, Stamm {2} Basenpaare.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Folding the original coding sequence...</source>
+        <translation>Die ursprüngliche codierende Sequenz wird gefaltet...</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Folding the rewritten coding sequence...</source>
+        <translation>Die umgeschriebene codierende Sequenz wird gefaltet...</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>The hairpin check did not run: {0}</source>
+        <translation>Die Haarnadel-Prüfung lief nicht: {0}</translation>
     </message>
 </context>
 <context>
@@ -1873,6 +2426,124 @@ Doppelklick auf einen Qualifier, um ihn zu ändern.</translation>
     </message>
 </context>
 <context>
+    <name>FolderCommands</name>
+    <message>
+        <location filename="../folder_commands.py" line="+25"/>
+        <source>Searc&amp;h Folder...</source>
+        <translation>Ordner durc&amp;hsuchen...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Search the files of a folder</source>
+        <translation>Die Dateien eines Ordners durchsuchen</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>&amp;Choose Folder to Search...</source>
+        <translation>Zu durchsuchenden Ordner &amp;wählen...</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>&amp;Read Folder Again</source>
+        <translation>Ordner &amp;neu einlesen</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Read what has changed in the folder</source>
+        <translation>Einlesen, was sich im Ordner geändert hat</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>Cannot search a folder</source>
+        <translation>Ordner lässt sich nicht durchsuchen</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Choose Folder to Search</source>
+        <translation>Zu durchsuchenden Ordner wählen</translation>
+    </message>
+</context>
+<context>
+    <name>FolderTab</name>
+    <message>
+        <location filename="../tabs/folder.py" line="+49"/>
+        <source>Folder</source>
+        <translation>Ordner</translation>
+    </message>
+    <message>
+        <location line="+101"/>
+        <source>No folder read yet</source>
+        <translation>Noch kein Ordner eingelesen</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Bases</source>
+        <translation>Basen</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Name, description, feature or bases</source>
+        <translation>Name, Beschreibung, Feature oder Basen</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Search</source>
+        <translation>Suchen</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Read a folder, then search its files by text or by bases.</source>
+        <translation>Einen Ordner einlesen, dann seine Dateien nach Text oder Basen durchsuchen.</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+16"/>
+        <source>%n file(s) in the index</source>
+        <translation>
+            <numerusform>%n Datei im Index</numerusform>
+            <numerusform>%n Dateien im Index</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source>and %n more file(s)</source>
+        <translation>
+            <numerusform>und %n weitere Datei</numerusform>
+            <numerusform>und %n weitere Dateien</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Not a sequence. Search the text instead?</source>
+        <translation>Keine Sequenz. Stattdessen den Text durchsuchen?</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+6"/>
+        <source>more than %n record(s) found</source>
+        <translation>
+            <numerusform>mehr als %n Datensatz gefunden</numerusform>
+            <numerusform>mehr als %n Datensätze gefunden</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3"/>
+        <source>%n record(s) found</source>
+        <translation>
+            <numerusform>%n Datensatz gefunden</numerusform>
+            <numerusform>%n Datensätze gefunden</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Not found</source>
+        <translation>Nicht gefunden</translation>
+    </message>
+</context>
+<context>
     <name>FragmentTableModel</name>
     <message>
         <location filename="../fragment_table.py" line="+29"/>
@@ -1908,6 +2579,24 @@ Doppelklick auf einen Qualifier, um ihn zu ändern.</translation>
         <location line="+6"/>
         <source>not cut</source>
         <translation>nicht geschnitten</translation>
+    </message>
+</context>
+<context>
+    <name>FrameTableModel</name>
+    <message>
+        <location filename="../frame_table.py" line="+20"/>
+        <source>Feature</source>
+        <translation>Feature</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Location</source>
+        <translation>Position</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Problem</source>
+        <translation>Problem</translation>
     </message>
 </context>
 <context>
@@ -2082,6 +2771,83 @@ Doppelklick auf einen Qualifier, um ihn zu ändern.</translation>
         <location line="+19"/>
         <source>Gateway BP cloning</source>
         <translation>Gateway-BP-Klonierung</translation>
+    </message>
+</context>
+<context>
+    <name>GcCommands</name>
+    <message>
+        <location filename="../gc_commands.py" line="+23"/>
+        <source>GC &amp;Curve...</source>
+        <translation>&amp;GC-Kurve...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Show the GC content along the molecule in a sliding window</source>
+        <translation>Den GC-Gehalt entlang des Moleküls in einem gleitenden Fenster zeigen</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Open a file first.</source>
+        <translation>Zuerst eine Datei öffnen.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The record is shorter than {0} bases.</source>
+        <translation>Der Datensatz ist kürzer als {0} Basen.</translation>
+    </message>
+</context>
+<context>
+    <name>GcTab</name>
+    <message>
+        <location filename="../tabs/gc.py" line="+43"/>
+        <source>GC Content</source>
+        <translation>GC-Gehalt</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <location line="+10"/>
+        <source> bp</source>
+        <translation> bp</translation>
+    </message>
+    <message>
+        <location line="-7"/>
+        <source>How many bases each point of the curve covers. Starts at a hundredth of the molecule (50 to 1000 bases); below 50 a fraction is mostly sampling noise.</source>
+        <translation>Wie viele Basen jeder Punkt der Kurve abdeckt. Beginnt bei einem Hundertstel des Moleküls (50 bis 1000 Basen); unter 50 ist ein Anteil vor allem Rauschen der Stichprobe.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>How far the window moves from one point to the next. A fifth of the window by default, so neighbouring windows share four fifths of their bases.</source>
+        <translation>Wie weit das Fenster von einem Punkt zum nächsten rückt. Vorgabe ist ein Fünftel des Fensters, sodass benachbarte Fenster vier Fünftel ihrer Basen teilen.</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Point at the curve to read a window; click to select it</source>
+        <translation>Auf die Kurve zeigen, um ein Fenster abzulesen; Klick wählt seine Basen aus</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Window</source>
+        <translation>Fenster</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Step</source>
+        <translation>Schritt</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>A curve needs at least {0} bases; this record has {1}.</source>
+        <translation>Eine Kurve braucht mindestens {0} Basen; dieser Datensatz hat {1}.</translation>
+    </message>
+    <message>
+        <location line="+62"/>
+        <source>Whole molecule: {0}</source>
+        <translation>Ganzes Molekül: {0}</translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <source>{0} · window {1} bp, step {2} bp</source>
+        <translation>{0} · Fenster {1} bp, Schritt {2} bp</translation>
     </message>
 </context>
 <context>
@@ -2433,7 +3199,7 @@ Zu klein, um auf diesem Gel sichtbar zu sein.</translation>
 <context>
     <name>HistoryPanel</name>
     <message>
-        <location filename="../history_table.py" line="+128"/>
+        <location filename="../history_table.py" line="+130"/>
         <source>History</source>
         <translation>Historie</translation>
     </message>
@@ -2451,7 +3217,7 @@ Zu klein, um auf diesem Gel sichtbar zu sein.</translation>
 <context>
     <name>HistoryTableModel</name>
     <message>
-        <location line="-102"/>
+        <location line="-103"/>
         <source>#</source>
         <translation>#</translation>
     </message>
@@ -2492,6 +3258,11 @@ Zu klein, um auf diesem Gel sichtbar zu sein.</translation>
     </message>
     <message>
         <location line="+1"/>
+        <source>Codon optimisation</source>
+        <translation>Codon-Optimierung</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Recombination</source>
         <translation>Rekombination</translation>
     </message>
@@ -2529,6 +3300,44 @@ Zu klein, um auf diesem Gel sichtbar zu sein.</translation>
         <location line="+2"/>
         <source>Changed outside {0}</source>
         <translation>Außerhalb von {0} geändert</translation>
+    </message>
+</context>
+<context>
+    <name>HitTableModel</name>
+    <message>
+        <location filename="../tabs/folder.py" line="-168"/>
+        <source>File</source>
+        <translation>Datei</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Record</source>
+        <translation>Datensatz</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Length (bp)</source>
+        <translation>Länge (bp)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Form</source>
+        <translation>Form</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Match</source>
+        <translation>Treffer</translation>
+    </message>
+    <message>
+        <location line="+45"/>
+        <source>circular</source>
+        <translation>zirkulär</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>linear</source>
+        <translation>linear</translation>
     </message>
 </context>
 <context>
@@ -3110,14 +3919,14 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
     </message>
     <message>
         <location line="+10"/>
-        <location line="+97"/>
+        <location line="+102"/>
         <location line="+57"/>
-        <location line="+193"/>
+        <location line="+194"/>
         <source>Vector</source>
         <translation>Vektor</translation>
     </message>
     <message>
-        <location line="-343"/>
+        <location line="-349"/>
         <source>Add Insert</source>
         <translation>Insert hinzufügen</translation>
     </message>
@@ -3166,28 +3975,32 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>Zwei Enden passen, wenn beide glatt sind oder beide 5&apos;-Überhänge oder beide 3&apos;-Überhänge gleicher Länge mit komplementären Basen. Beim Auffüllen ergänzt eine Polymerase mit dNTPs (Klenow, T4-DNA-Polymerase) einen 5&apos;-Überhang: Das Ende wird glatt, die Überhangbasen bleiben als Doppelstrang. Beim Abbauen verschwindet der Überhang (T4-DNA-Polymerase bei 3&apos;-Überhängen, Mung-Bean-Nuklease bei beiden): Das Ende wird glatt, die Basen fehlen. Ein glattes Ende passt zu jedem anderen glatten Ende, darum ergeben glatte Ligationen viele Produkte. Ein Teil mit zwei glatten Enden kann stattdessen einen 3&apos;-Überhang aus einer Base bekommen: ein A, wie Taq und andere Polymerasen ohne Korrekturlesen es an ein PCR-Produkt hängen, oder ein T, wie ihn ein dafür gebauter Vektor trägt (TA-Klonierung, und TOPO, wo eine Topoisomerase dieselben Enden ohne Ligase verbindet). Ein T-Ende passt nicht zu einem zweiten T-Ende, ein solcher Vektor kann sich also nicht selbst schließen; ein Basenpaar je Naht ligiert aber schlecht mit T4-DNA-Ligase.</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>Product</source>
         <translation>Produkt</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Orientation</source>
         <translation>Orientierung</translation>
     </message>
     <message>
-        <location line="+0"/>
-        <location line="+40"/>
+        <location line="+1"/>
+        <location line="+42"/>
         <source>Length (bp)</source>
         <translation>Länge (bp)</translation>
     </message>
     <message>
-        <location line="-40"/>
         <source>Nicks</source>
-        <translation>Nicks</translation>
+        <translation type="vanished">Nicks</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-41"/>
+        <source>Warnings</source>
+        <translation>Warnungen</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>Products</source>
         <translation>Produkte</translation>
     </message>
@@ -3240,12 +4053,12 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <location line="+15"/>
         <location line="+15"/>
         <location line="+9"/>
-        <location line="+195"/>
+        <location line="+196"/>
         <source>Insert {0}</source>
         <translation>Insert {0}</translation>
     </message>
     <message>
-        <location line="-188"/>
+        <location line="-189"/>
         <source>no fragment</source>
         <translation>kein Fragment</translation>
     </message>
@@ -3355,7 +4168,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>revers</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>none</source>
         <translation>keine</translation>
     </message>
@@ -3363,7 +4176,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../main_window.py" line="+471"/>
+        <location filename="../main_window.py" line="+485"/>
         <location line="+6"/>
         <source>Cannot open file</source>
         <translation>Datei kann nicht geöffnet werden</translation>
@@ -3456,7 +4269,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>{0} AS kopiert</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+14"/>
         <source>set by hand</source>
         <translation>von Hand gesetzt</translation>
     </message>
@@ -3481,7 +4294,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>Im Leseraster {0} ringsum kein Stoppcodon: dort kein ORF</translation>
     </message>
     <message>
-        <location line="+391"/>
+        <location line="+411"/>
         <source>Design Primers</source>
         <translation>Primer entwerfen</translation>
     </message>
@@ -3541,7 +4354,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>Das Protein des gewählten Features oder der gewählten Basen zeigen</translation>
     </message>
     <message>
-        <location line="+339"/>
+        <location line="+348"/>
         <source>Feature</source>
         <translation>Feature</translation>
     </message>
@@ -3574,7 +4387,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>{0} AS</translation>
     </message>
     <message>
-        <location line="-373"/>
+        <location line="-378"/>
         <source>&amp;Primers</source>
         <translation>&amp;Primer</translation>
     </message>
@@ -3583,7 +4396,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation type="vanished">Ali&amp;gnments</translation>
     </message>
     <message>
-        <location line="+217"/>
+        <location line="+222"/>
         <source>circular</source>
         <translation>zirkulär</translation>
     </message>
@@ -3593,7 +4406,7 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>linear</translation>
     </message>
     <message>
-        <location line="-833"/>
+        <location line="-855"/>
         <source>Map</source>
         <translation>Karte</translation>
     </message>
@@ -3604,12 +4417,12 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
     </message>
     <message>
         <location line="+6"/>
-        <location line="+744"/>
+        <location line="+766"/>
         <source>Sequence</source>
         <translation>Sequenz</translation>
     </message>
     <message>
-        <location line="-724"/>
+        <location line="-746"/>
         <source>Features</source>
         <translation>Features</translation>
     </message>
@@ -3654,7 +4467,17 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>Kein ORF unter den ORF-Einstellungen.</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+13"/>
+        <source>Frames</source>
+        <translation>Leseraster</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Every CDS reads in frame.</source>
+        <translation>Jedes CDS hat ein intaktes Leseraster.</translation>
+    </message>
+    <message>
+        <location line="+37"/>
         <source>Start page ({0})</source>
         <translation>Startseite ({0})</translation>
     </message>
@@ -3965,12 +4788,12 @@ Features, die schon zu Sequenzen hinzugefügt wurden, bleiben, wo sie sind.</tra
         <translation>Über &amp;Qt</translation>
     </message>
     <message>
-        <location line="+109"/>
+        <location line="+113"/>
         <source>&amp;File</source>
         <translation>&amp;Datei</translation>
     </message>
     <message>
-        <location line="+609"/>
+        <location line="+614"/>
         <source>Selection</source>
         <translation>Auswahl</translation>
     </message>
@@ -4022,7 +4845,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Ein eigenes Programm; es darf nur kostenlos weitergegeben werden.</translation>
     </message>
     <message>
-        <location line="-1249"/>
+        <location line="-1258"/>
         <source>Open &amp;Recent</source>
         <translation>&amp;Zuletzt geöffnet</translation>
     </message>
@@ -4057,7 +4880,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>Ändern</translation>
     </message>
     <message>
-        <location line="+190"/>
+        <location line="+194"/>
         <source>&amp;Edit</source>
         <translation>&amp;Bearbeiten</translation>
     </message>
@@ -4070,12 +4893,12 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation type="vanished">En&amp;zyme</translation>
     </message>
     <message>
-        <location line="-188"/>
+        <location line="-192"/>
         <source>&amp;Names of Isoschizomers</source>
         <translation>Namen &amp;der Isoschizomere</translation>
     </message>
     <message>
-        <location line="+189"/>
+        <location line="+193"/>
         <source>&amp;View</source>
         <translation>&amp;Ansicht</translation>
     </message>
@@ -4100,13 +4923,13 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
         <translation>&amp;Hilfe</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+43"/>
         <source>Open a file first.</source>
         <extracomment>The actions that need a file shown; the rest of their state comes and goes.</extracomment>
         <translation>Zuerst eine Datei öffnen.</translation>
     </message>
     <message>
-        <location line="+120"/>
+        <location line="+124"/>
         <source>Primer</source>
         <translation>Primer</translation>
     </message>
@@ -4292,7 +5115,7 @@ Proteinsequenzen aus UniProtKB/Swiss-Prot, The UniProt Consortium (CC BY 4.0).</
 <context>
     <name>ManageTab</name>
     <message>
-        <location filename="../tabs/manage.py" line="+33"/>
+        <location filename="../tabs/manage.py" line="+34"/>
         <source>Manage</source>
         <translation>Verwalten</translation>
     </message>
@@ -5892,6 +6715,16 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
     </message>
     <message>
         <location line="+3"/>
+        <source>{source}: the first row must name the columns, among them &apos;name&apos; and &apos;sequence&apos;; nothing was read.</source>
+        <translation>{source}: Die erste Zeile muss die Spalten benennen, darunter &apos;name&apos; und &apos;sequence&apos;; nichts gelesen.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{source}, row {row} left out: {reason}.</source>
+        <translation>{source}, Zeile {row} ausgelassen: {reason}.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
         <source>Skipped {reason}</source>
         <translation>Übersprungen: {reason}</translation>
     </message>
@@ -6052,6 +6885,21 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
     </message>
     <message>
         <location line="+6"/>
+        <source>its length is not a multiple of three, {extra} base(s) left over</source>
+        <translation>seine Länge ist kein Vielfaches von drei, {extra} Base(n) bleiben übrig</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>there is a stop codon inside it</source>
+        <translation>es enthält ein Stoppcodon mittendrin</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>it does not begin with a start codon, but with {codon}</source>
+        <translation>es beginnt nicht mit einem Startcodon, sondern mit {codon}</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>{record}: only double-stranded DNA can be digested</source>
         <translation>{record}: Nur doppelsträngige DNA lässt sich verdauen</translation>
     </message>
@@ -6067,6 +6915,16 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
     </message>
     <message>
         <location line="+3"/>
+        <source>the reading frame of {feature} ({location}) is broken: {problem}</source>
+        <translation>das Leseraster von {feature} ({location}) ist zerstört: {problem}</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>the reading frame of {feature} ({location}) is broken: {problem}; the junction {junction} lies inside it</source>
+        <translation>das Leseraster von {feature} ({location}) ist zerstört: {problem}; die Naht {junction} liegt darin</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>at most {most} parts can be joined at once</source>
         <translation>höchstens {most} Teile lassen sich auf einmal verbinden</translation>
     </message>
@@ -6481,16 +7339,95 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
         <translation>{record}: {first} und {second} lassen auf einer Seite keine Base übrig</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
+        <source>{file}: another file of this folder would be written as {name} as well; neither of them was written.</source>
+        <translation>{file}: Eine andere Datei dieses Ordners würde ebenfalls als {name} geschrieben; keine der beiden wurde geschrieben.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>carries ccdB: this molecule does not grow in ordinary E. coli, only in a ccdB-resistant strain</source>
         <translation>trägt ccdB: Dieses Molekül wächst nicht in gewöhnlichem E. coli, nur in einem ccdB-resistenten Stamm</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>The folder {folder} is not there; the index is left as it is.</source>
+        <translation>Den Ordner {folder} gibt es nicht; der Index bleibt, wie er ist.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{file} could not be read and is not in the index ({reason})</source>
+        <translation>{file} konnte nicht gelesen werden und steht nicht im Index ({reason})</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The index {file} cannot be opened ({reason}).</source>
+        <translation>Der Index {file} lässt sich nicht öffnen ({reason}).</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>This copy of SQLite cannot search text (FTS5 is missing), so a folder cannot be indexed ({reason}).</source>
+        <translation>Dieses SQLite kann keinen Text durchsuchen (FTS5 fehlt), ein Ordner lässt sich damit nicht indizieren ({reason}).</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>{feature} is not a CDS, so it has no codons to rewrite.</source>
+        <translation>{feature} ist kein CDS und hat darum keine Codons zum Umschreiben.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{feature} lies in more than one piece; only a coding sequence in one piece can be rewritten.</source>
+        <translation>{feature} liegt in mehr als einem Stück; umgeschrieben wird nur eine codierende Sequenz in einem Stück.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{feature} has an open end (&lt; or &gt;), so its protein is only a part; it cannot be rewritten.</source>
+        <translation>{feature} hat ein offenes Ende (&lt; oder &gt;), sein Protein ist also nur ein Teil; es lässt sich nicht umschreiben.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{feature} starts at base {start} of its own span (/codon_start), not at the first; only a coding sequence that begins with its first codon can be rewritten.</source>
+        <translation>{feature} beginnt bei Base {start} seiner eigenen Spanne (/codon_start), nicht bei der ersten; umgeschrieben wird nur eine codierende Sequenz, die mit ihrem ersten Codon anfängt.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{feature} is {length} bases long, which is not a whole number of codons.</source>
+        <translation>{feature} ist {length} Basen lang, das sind keine ganzen Codons.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>{feature} holds bases other than A, C, G and T ({bases}); a codon cannot be chosen for them.</source>
+        <translation>{feature} enthält andere Basen als A, C, G und T ({bases}); dafür lässt sich kein Codon wählen.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{feature} reads with genetic code {code}, {host} with code {host_code}; the two do not share the same synonymous codons.</source>
+        <translation>{feature} liest mit dem genetischen Code {code}, {host} mit Code {host_code}; die beiden haben nicht dieselben synonymen Codons.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{sites} already cut in this coding sequence and still do; rewriting codons does not take a site away.</source>
+        <translation>{sites} schneiden in dieser codierenden Sequenz schon und tun es weiter; Codons umzuschreiben nimmt keine Stelle weg.</translation>
+    </message>
+    <message>
+        <source>{enzyme} already cuts at {position} in this coding sequence and still does; rewriting codons does not take a site away.</source>
+        <translation type="vanished">{enzyme} schneidet in dieser codierenden Sequenz schon bei {position} und tut es weiter; Codons umzuschreiben nimmt keine Stelle weg.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>{enzyme} would cut at {position} in the rewritten {feature} and did not before; nothing was changed. Please report this.</source>
+        <translation>{enzyme} würde im umgeschriebenen {feature} bei {position} schneiden und tat es vorher nicht; nichts wurde geändert. Bitte melden.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>The rewritten {feature} would code for another protein than the original (first difference at residue {residue}); nothing was changed. Please report this.</source>
+        <translation>Das umgeschriebene {feature} würde für ein anderes Protein codieren als das ursprüngliche (erster Unterschied bei Rest {residue}); nichts wurde geändert. Bitte melden.</translation>
     </message>
     <message>
         <source>the stretch lies in more than one CDS, so there is more than one protein to keep</source>
         <translation type="vanished">der Abschnitt liegt in mehr als einem CDS, es wäre also mehr als ein Protein zu erhalten</translation>
     </message>
     <message>
-        <location line="-37"/>
+        <location line="-105"/>
         <source>{enzyme} already cuts in this stretch</source>
         <translation>{enzyme} schneidet in diesem Abschnitt bereits</translation>
     </message>
@@ -8169,7 +9106,7 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
 <context>
     <name>PrimerCommands</name>
     <message>
-        <location filename="../primer_commands.py" line="+100"/>
+        <location filename="../primer_commands.py" line="+101"/>
         <source>{0}: annealed part, {1} nt</source>
         <translation>{0}: gebundener Teil, {1} nt</translation>
     </message>
@@ -8189,7 +9126,7 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
         <translation>Nicht als Primer übernommen, zu lang oder keine DNA: {0}</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+92"/>
         <source>Select the region to amplify first.</source>
         <translation>Zuerst den zu amplifizierenden Bereich auswählen.</translation>
     </message>
@@ -8212,6 +9149,16 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
         <location line="+2"/>
         <source>Show where the primers of the list bind, in the map and the sequence</source>
         <translation>Zeigen, wo die Primer der Liste binden, in Karte und Sequenz</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Primer Li&amp;st...</source>
+        <translation>Primerli&amp;ste...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The whole primer list: add, change, import and export</source>
+        <translation>Die ganze Primerliste: anlegen, ändern, importieren und exportieren</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -8319,7 +9266,7 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
         <translation>Die gewählte Primer-Bindestelle als Feature primer_bind annotieren</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+24"/>
         <source>Binding</source>
         <translation>Bindung</translation>
     </message>
@@ -8344,17 +9291,17 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
         <translation>Kein Primer zu zeigen. Primer kommen aus der Primerliste, oder neue entwerfen.</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+36"/>
         <source>New Primer</source>
         <translation>Neuer Primer</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <source>Edit Primer</source>
         <translation>Primer bearbeiten</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+14"/>
         <source>Delete Primer</source>
         <translation>Primer löschen</translation>
     </message>
@@ -8364,7 +9311,7 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
         <translation>{0} aus der Primerliste entfernen?</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+24"/>
         <source>Import Primers</source>
         <translation>Primer importieren</translation>
     </message>
@@ -8753,15 +9700,20 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
         <translation>Tm des gebundenen Teils ({0} nt, erste Zyklen) / des ganzen Primers (spätere Zyklen)</translation>
     </message>
     <message>
-        <location line="+25"/>
         <source>+{0} more</source>
-        <translation>+{0} weitere</translation>
+        <translation type="vanished">+{0} weitere</translation>
     </message>
 </context>
 <context>
     <name>Primers</name>
     <message>
-        <location filename="../primer_style.py" line="+55"/>
+        <location filename="../primer_style.py" line="+57"/>
+        <source>+{0} more</source>
+        <extracomment>How many sites of one primer are named before the rest are only counted.</extracomment>
+        <translation>+{0} weitere</translation>
+    </message>
+    <message>
+        <location line="+18"/>
         <source>forward</source>
         <translation>vorwärts</translation>
     </message>
@@ -8794,6 +9746,112 @@ Exportieren gibt einen Stil als Datei an Kollegen weiter; Importieren fügt die 
         <location line="+1"/>
         <source>Found from the primer list; not annotated in the record</source>
         <translation>Aus der Primerliste gefunden; im Datensatz nicht annotiert</translation>
+    </message>
+</context>
+<context>
+    <name>PrimersDialog</name>
+    <message>
+        <location filename="../primer_manage.py" line="+45"/>
+        <source>Primers</source>
+        <translation>Primer</translation>
+    </message>
+    <message>
+        <source>The lab&apos;s primer list, a FASTA file that every change is written to at once. Import and export read and write a CSV with the columns name, sequence and description; a row that is no primer is left out with a note. Check Open Files looks for every primer of the list in the record each open file shows.</source>
+        <translation type="vanished">Die Primerliste des Labors, eine FASTA-Datei, in die jede Änderung sofort geschrieben wird. Import und Export lesen und schreiben ein CSV mit den Spalten name, sequence und description; eine Zeile, die kein Primer ist, bleibt mit einem Hinweis draußen. „Offene Dateien prüfen“ sucht jeden Primer der Liste in dem Datensatz, den jede offene Datei zeigt.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The lab&apos;s primer list, a FASTA file that every change is written to at once. Import and export read and write a CSV with the columns name, sequence and description; a row that is no primer is left out with a note; a row that is one is added to the list, which import never replaces. Check Open Files looks for every primer of the list in the record each open file shows.</source>
+        <translation>Die Primerliste des Labors, eine FASTA-Datei, in die jede Änderung sofort geschrieben wird. Import und Export lesen und schreiben ein CSV mit den Spalten name, sequence und description; eine Zeile, die kein Primer ist, bleibt mit einem Hinweis draußen, eine, die einer ist, kommt zur Liste hinzu — der Import ersetzt sie nie. „Offene Dateien prüfen“ sucht jeden Primer der Liste in dem Datensatz, den jede offene Datei zeigt.</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>New Primer</source>
+        <extracomment>Per primer the open files it binds in, None while nothing has been checked.</extracomment>
+        <translation>Neuer Primer</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Edit</source>
+        <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Delete</source>
+        <translation>Löschen</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Import CSV</source>
+        <translation>CSV importieren</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Export CSV</source>
+        <translation>CSV exportieren</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Check Open Files</source>
+        <translation>Offene Dateien prüfen</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Look for every primer of the list in the open files</source>
+        <translation>Jeden Primer der Liste in den offenen Dateien suchen</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Where it binds</source>
+        <translation>Wo er bindet</translation>
+    </message>
+    <message>
+        <location line="+34"/>
+        <source>No primer in the list yet.</source>
+        <translation>Noch kein Primer in der Liste.</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>{0} nt</source>
+        <translation>{0} nt</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Import Primers</source>
+        <translation>Primer importieren</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>CSV files (*.csv);;All files (*)</source>
+        <translation>CSV-Dateien (*.csv);;Alle Dateien (*)</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+6"/>
+        <source>%n primer(s) added to the list.</source>
+        <translation>
+            <numerusform>%n Primer zur Liste hinzugefügt.</numerusform>
+            <numerusform>%n Primer zur Liste hinzugefügt.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Export Primers</source>
+        <translation>Primer exportieren</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV-Dateien (*.csv)</translation>
+    </message>
+    <message>
+        <location line="+40"/>
+        <source>No file to look in.</source>
+        <translation>Keine Datei, in der gesucht werden könnte.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Binds in none of the open files.</source>
+        <translation>Bindet in keiner der offenen Dateien.</translation>
     </message>
 </context>
 <context>
@@ -10232,7 +11290,7 @@ Das dauert {4}. Die Faltung läuft im Hintergrund und lässt sich abbrechen.</tr
 <context>
     <name>StructureRun</name>
     <message>
-        <location filename="../structure_run.py" line="+99"/>
+        <location filename="../structure_run.py" line="+103"/>
         <source>less than a second</source>
         <translation>weniger als eine Sekunde</translation>
     </message>
@@ -10556,9 +11614,29 @@ Das dauert {4}. Die Faltung läuft im Hintergrund und lässt sich abbrechen.</tr
 <context>
     <name>UpdateCommands</name>
     <message>
-        <location filename="../update_commands.py" line="+38"/>
+        <location filename="../update_commands.py" line="+49"/>
         <source>Check for &amp;Updates...</source>
         <translation>Nach &amp;Updates suchen...</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>{0} Was Updated to Version {1}</source>
+        <translation>{0} wurde auf Version {1} aktualisiert</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Would you like to see what is new?</source>
+        <translation>Möchten Sie sehen, was neu ist?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>See What&apos;s New</source>
+        <translation>Neuerungen anzeigen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Close</source>
+        <translation>Schließen</translation>
     </message>
     <message>
         <location line="+15"/>
@@ -10626,7 +11704,7 @@ Das dauert {4}. Die Faltung läuft im Hintergrund und lässt sich abbrechen.</tr
 <context>
     <name>Updater</name>
     <message>
-        <location filename="../updates.py" line="+135"/>
+        <location filename="../updates.py" line="+141"/>
         <source>no answer in time</source>
         <translation>keine Antwort in angemessener Zeit</translation>
     </message>
@@ -10809,7 +11887,7 @@ Das dauert {4}. Die Faltung läuft im Hintergrund und lässt sich abbrechen.</tr
 <context>
     <name>_PartBox</name>
     <message>
-        <location filename="../ligation_dialog.py" line="-441"/>
+        <location filename="../ligation_dialog.py" line="-447"/>
         <source>Choose Enzymes...</source>
         <extracomment>Inserts a ligation takes. Blunt ends fit everywhere, so more parts make ``(n - 1)! * 2 ** (n - 1)`` products (``core/cloning/construct.py``).</extracomment>
         <translation>Enzyme wählen...</translation>
@@ -10896,7 +11974,7 @@ Das dauert {4}. Die Faltung läuft im Hintergrund und lässt sich abbrechen.</tr
 <context>
     <name>app</name>
     <message>
-        <location filename="../app.py" line="+90"/>
+        <location filename="../app.py" line="+92"/>
         <source>Some settings and data of the former version could not be taken over:
 
 {0}</source>
@@ -10905,7 +11983,7 @@ Das dauert {4}. Die Faltung läuft im Hintergrund und lässt sich abbrechen.</tr
 {0}</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+36"/>
         <source>An unexpected error occurred. The program keeps running, but please save your work under a new name and report the details below.</source>
         <translation>Ein unerwarteter Fehler ist aufgetreten. Das Programm läuft weiter; bitte die Arbeit unter neuem Namen speichern und die Einzelheiten unten melden.</translation>
     </message>

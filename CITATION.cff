@@ -1,0 +1,22 @@
+# No version here: Zenodo takes it from the release.
+cff-version: 1.2.0
+message: "If you use Klados in your work, please cite it as below."
+type: software
+title: "Klados: desktop software for molecular cloning"
+abstract: >-
+  Desktop software for molecular cloning and sequence analysis: plasmid maps, restriction
+  analysis with virtual gels, primer design, cloning and PCR simulation, and comparison of
+  Sanger reads with the expected sequence. Builds on Biopython, Primer3, ViennaRNA and MAFFT.
+authors:
+  - family-names: Abel
+    given-names: Paul
+license: GPL-3.0-or-later
+repository-code: "https://github.com/Reismehlsamen/klados"
+url: "https://klados.eu"
+keywords:
+  - molecular cloning
+  - plasmid
+  - primer design
+  - restriction analysis
+  - Sanger sequencing
+  - bioinformatics

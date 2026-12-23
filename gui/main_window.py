@@ -109,6 +109,8 @@ from gui import tabs as task_kinds
 from gui.alignment_history import AlignmentHistory
 from gui.analysis import Analysis
 from gui.appinfo import APP_NAME
+from gui.batch_commands import BatchCommands
+from gui.codon_commands import CodonCommands
 from gui.command_palette import CommandPalette, Find
 from gui.commands import SEPARATOR, CommandRegistry
 from gui.composition_text import (
@@ -139,7 +141,10 @@ from gui.figure_panel import FigurePanel
 from gui.file_tabs import TabRow
 from gui.file_tree import FileTree
 from gui.find_bar import FEATURE_MODE, FindBar
+from gui.folder_commands import FolderCommands
+from gui.frame_table import FrameTableModel
 from gui.gateway_commands import GatewayCommands
+from gui.gc_commands import GcCommands
 from gui.history_table import HistoryPanel
 from gui.i18n import message_text
 from gui.icons import icon
@@ -200,15 +205,19 @@ class MainWindow(
     PrimerCommands,
     LigationCommands,
     GatewayCommands,
+    CodonCommands,
     PcrCommands,
     DigestCommands,
+    GcCommands,
     SequencingCommands,
     PairwiseCommands,
     MultipleCommands,
     StructureCommands,
     MapEditorCommands,
     FigureCommands,
+    BatchCommands,
     LibraryCommands,
+    FolderCommands,
     UpdateCommands,
     QMainWindow,
 ):
@@ -241,19 +250,24 @@ class MainWindow(
         self._build_primer_actions()
         self._build_ligation_actions()
         self._build_gateway_actions()
+        self._build_codon_actions()
         self._build_pcr_actions()
         self._build_digest_actions()
+        self._build_gc_actions()
         self._build_sequencing_actions()
         self._build_pairwise_actions()
         self._build_multiple_actions()
         self._build_structure_actions()
         self._build_map_editor_actions()
         self._build_figure_actions()
+        self._build_batch_actions()
         self._build_library_actions()
+        self._build_folder_actions()
         self._build_update_actions()
         self._build_central_widget()
         for update in (
             self.update_digest_actions,
+            self.update_folder_actions,
             self.update_multiple_actions,
             self.update_structure_actions,
         ):
@@ -840,7 +854,10 @@ class MainWindow(
         file = self.open_files.current
         if file is None:
             return Classification(RecordKind.SEQUENCE, "")
-        index = self.current_index if index is None else index
+        return self.record_kind_of(file, self.current_index if index is None else index)
+
+    def record_kind_of(self, file: OpenFile, index: int) -> Classification:
+        """What a record of any open file is taken to be, current or not."""
         if index in file.kind_overrides:
             return Classification(file.kind_overrides[index], self.tr("set by hand"))
         return classify(file.document.records[index], file.path.name)
@@ -1066,6 +1083,13 @@ class MainWindow(
         self.enzymes_panel.set_info(QLocale().toString(len(listed)))
         self.orf_model.set_orfs(self.analysis.orfs)
         self.orfs_panel.set_info(QLocale().toString(len(self.analysis.orfs)))
+        problems = self.analysis.frame_problems
+        self.frame_model.set_problems(problems)
+        self.frames_panel.set_info(QLocale().toString(len(problems)))
+        # Nothing to say where no CDS is annotated.
+        has_cds = record is not None and any(f.type == "CDS" for f in record.features)
+        self.tool_panel.set_available(self.frames_panel, has_cds)
+        self.codon_action.setEnabled(has_cds and self.codon_action.isVisible())
         self.history_panel.show_history(record.history if record else ())
         self._filter_enzyme_table()
         self._show_analysis_in_views()
@@ -1319,12 +1343,25 @@ class MainWindow(
         self.orfs_panel.add_tool(tool_button(self.show_orfs_action, text=True))
         self.orfs_panel.add_tool(tool_button(self.add_orf_action))
 
+        self.frame_model = FrameTableModel(self)
+        self.frame_view = QTableView()
+        self.frame_view.setModel(self.frame_model)
+        style_table(self.frame_view, characters=MAX_CHARACTERS_WIDE)
+        self.frame_view.clicked.connect(
+            lambda index: self.selection.select_location(
+                self.frame_model.problem(index.row()).location
+            )
+        )
+        self.frames_panel = Panel(self.tr("Frames"), self.frame_view)
+        EmptyHint(self.frame_view, self.tr("Every CDS reads in frame."))
+
         # Panel C: the tables, beside map and sequence or, on a laptop, over them.
         self.tool_panel = ToolPanel()
         self.tool_panel.add_panel("features", self.features_panel)
         self.tool_panel.add_panel("enzymes", self.enzymes_panel)
         self.tool_panel.add_panel("primers", self.primers_panel)
         self.tool_panel.add_panel("orfs", self.orfs_panel)
+        self.tool_panel.add_panel("frames", self.frames_panel)
         self._build_alignments_panel()
         self.tool_panel.add_panel("alignments", self.alignments_panel)
         self.history_panel = HistoryPanel()
@@ -1795,15 +1832,19 @@ class MainWindow(
             *self._map_editor_menu_items(),
             *self._figure_menu_items(),
             *self._digest_menu_items(),
+            *self._gc_menu_items(),
             *self._structure_menu_items(),
             *self._primer_menu_items(),
             *self._ligation_menu_items(),
             *self._gateway_menu_items(),
+            *self._codon_menu_items(),
             *self._pcr_menu_items(),
             *self._sequencing_menu_items(),
             *self._pairwise_menu_items(),
             *self._multiple_menu_items(),
+            *self._batch_menu_items(),
             *self._library_menu_items(),
+            *self._folder_menu_items(),
             *self._update_menu_items(),
             *own_tail,
         ]
@@ -1848,6 +1889,7 @@ class MainWindow(
             self.annotate_action,
             self.add_to_library_action,
             self.digest_action,
+            self.gc_action,
             self.ligation_action,
             self.gateway_action,
             self.pcr_action,
@@ -1860,7 +1902,10 @@ class MainWindow(
         conditions.addAction(self.enzyme_sets_action)
         self.commands = CommandRegistry()
         no_file = lambda: self.tr("Open a file first.")  # noqa: E731
-        self.commands.add_menus(self.menuBar(), dict.fromkeys(self._file_actions, no_file))
+        reasons = dict.fromkeys(self._file_actions, no_file)
+        reasons[self.gc_action] = self.why_no_gc_curve  # a record can also be too short
+        reasons[self.codon_action] = self._why_no_codons
+        self.commands.add_menus(self.menuBar(), reasons)
         self._register_digest_commands()
         self._register_multiple_commands()
         self._register_structure_commands()
@@ -1881,6 +1926,7 @@ class MainWindow(
         has_document = document is not None
         for action in self._file_actions:
             action.setEnabled(has_document)
+        self.gc_action.setEnabled(self.why_no_gc_curve() is None)
         group = self.open_files.undo_group
         self.undo_action.setEnabled(group.canUndo())
         self.redo_action.setEnabled(group.canRedo())

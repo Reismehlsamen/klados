@@ -155,6 +155,7 @@ _LINE_ICONS = {
         '<path d="M9.5 20.5v-9M14.5 20.5v-9"/><path d="M9.5 11.5a4 4 0 1 1 5 0"/>'
         '<path d="M9.5 14.5h5M9.5 17.5h5" stroke-width="1"/>'
     ),
+    "curve": '<path d="M4 4.5v15h16"/><path d="M4 14.5c3 0 3.2-7 6.4-7s3 8.5 6 5.5 2.2-4 3.6-4"/>',
 }
 
 # The program's own symbol: a plasmid ring with three features on it.

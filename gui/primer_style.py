@@ -8,6 +8,7 @@ where the polymerase starts.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from PySide6.QtCore import QCoreApplication, QLocale
@@ -36,6 +37,25 @@ class PrimerSite:
     @property
     def location(self) -> Location:
         return self.site.location
+
+
+#: How many sites of one primer are named before the rest are only counted.
+SITES_NAMED = 4
+
+
+def sites_text(sites: Sequence[BindingSite]) -> str:
+    """Where the 3' ends lie, with an arrow for the direction: ``→ 105, ← 1256``. A site
+    with mismatches is marked with a star, and beyond the first few sites only counted."""
+    if not sites:
+        return "\u2013"
+    parts = []
+    for site in sites[:SITES_NAMED]:
+        arrow = "\u2192" if site.strand is Strand.FORWARD else "\u2190"
+        note = "*" if site.mismatches else ""
+        parts.append(f"{arrow} {QLocale().toString(site.three_prime_end)}{note}")
+    if len(sites) > SITES_NAMED:
+        parts.append(_tr("+{0} more").format(QLocale().toString(len(sites) - SITES_NAMED)))
+    return ", ".join(parts)
 
 
 def primer_site_label(mark: PrimerSite) -> str:

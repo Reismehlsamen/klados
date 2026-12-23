@@ -33,6 +33,7 @@ from core.analysis.primer import (
 from core.analysis.primer_check import PairCheck, SiteCheck
 from core.analysis.primer_plan import CheckedDesign, design_checked_pcr_primers
 from core.io import SequenceFileError, read_file
+from core.io.primers import read_primer_csv, write_primer_csv
 from core.model import Primer, SequenceRecord, Strand, parse_bases
 from gui.icons import icon
 from gui.panel import EmptyHint, Panel, tool_button
@@ -169,6 +170,23 @@ class PrimerCommands:
             )
         self._show_messages(tuple(messages))
         return len(primers)
+
+    def import_primers_csv(self, path: Path) -> int:
+        """Add the primers of a CSV file to the list; returns how many. What could not be
+        read is shown as a message.
+
+        Raises:
+            SequenceFileError: if the file cannot be read or the list cannot be written.
+        """
+        result = read_primer_csv(path)
+        if result.primers:
+            self.add_primers(list(result.primers))
+        self._show_messages(result.warnings)
+        return len(result.primers)
+
+    def export_primers_csv(self, path: Path) -> None:
+        """Write the whole primer list as CSV. Raises ``SequenceFileError``."""
+        write_primer_csv(path, self.primer_list())
 
     def add_open_primers_to_list(self) -> int:
         """Add the records of the open file that are primers; returns how many."""
@@ -390,7 +408,11 @@ class PrimerCommands:
         self.show_primers_action.setToolTip(
             self.tr("Show where the primers of the list bind, in the map and the sequence")
         )
-        self.new_primer_action = self._action(self.tr("&New Primer..."), self._new_primer)
+        self.primer_list_action = self._action(self.tr("Primer Li&st..."), self._manage_primers)
+        self.primer_list_action.setToolTip(
+            self.tr("The whole primer list: add, change, import and export")
+        )
+        self.new_primer_action = self._action(self.tr("&New Primer..."), self.new_primer)
         self.new_primer_action.setToolTip(self.tr("Add a primer to the primer list"))
         self.edit_primer_action = self._action(self.tr("&Edit Primer..."), self._edit_primer)
         self.edit_primer_action.setToolTip(self.tr("Edit the selected primer"))
@@ -443,6 +465,7 @@ class PrimerCommands:
             self.tr("Annotate the selected primer site as a primer_bind feature")
         )
         for action, name in (
+            (self.primer_list_action, "primer"),
             (self.new_primer_action, "add"),
             (self.edit_primer_action, "edit"),
             (self.delete_primer_action, "delete"),
@@ -489,6 +512,7 @@ class PrimerCommands:
         primers = [
             self.show_primers_action,
             None,
+            self.primer_list_action,
             self.new_primer_action,
             self.edit_primer_action,
             self.delete_primer_action,
@@ -505,7 +529,8 @@ class PrimerCommands:
         ]
         return [("primers", a) for a in primers] + [("cloning", a) for a in self._cloning_actions]
 
-    def _new_primer(self) -> None:
+    def new_primer(self) -> None:
+        """Ask for a primer and put it at the end of the primer list."""
         dialog = PrimerDialog(self.tr("New Primer"), None, self)
         dialog.sequence_edit.setPlainText(self.selected_sequence())
         if dialog.exec() == QDialog.DialogCode.Accepted:
@@ -513,30 +538,48 @@ class PrimerCommands:
             self._try_primer_change(lambda: self.add_primers([primer]))
         dialog.deleteLater()
 
-    def _edit_primer(self) -> None:
-        row = self._selected_primer_row()
-        if row is None:
+    def edit_primer(self, index: int) -> None:
+        """Ask for the primer at this place of the list and save what was changed. A
+        place the list no longer has is ignored."""
+        primers = self.primer_list()
+        if not 0 <= index < len(primers):
             return
-        index = self.primer_model.primer_index(row)
-        dialog = PrimerDialog(self.tr("Edit Primer"), self.primer_model.primer(row), self)
+        dialog = PrimerDialog(self.tr("Edit Primer"), primers[index], self)
         if dialog.exec() == QDialog.DialogCode.Accepted:
             primer = dialog.primer()
             self._try_primer_change(lambda: self.replace_primer(index, primer))
         dialog.deleteLater()
 
-    def _delete_primer(self) -> None:
-        row = self._selected_primer_row()
-        if row is None:
+    def delete_primer(self, index: int) -> None:
+        """Remove the primer at this place of the list, after asking. A place the list no
+        longer has is ignored."""
+        primers = self.primer_list()
+        if not 0 <= index < len(primers):
             return
-        primer = self.primer_model.primer(row)
         answer = QMessageBox.question(
             self,
             self.tr("Delete Primer"),
-            self.tr("Remove {0} from the primer list?").format(primer.name),
+            self.tr("Remove {0} from the primer list?").format(primers[index].name),
         )
         if answer == QMessageBox.StandardButton.Yes:
-            index = self.primer_model.primer_index(row)
             self._try_primer_change(lambda: self.remove_primers([index]))
+
+    def _edit_primer(self) -> None:
+        row = self._selected_primer_row()
+        if row is not None:
+            self.edit_primer(self.primer_model.primer_index(row))
+
+    def _delete_primer(self) -> None:
+        row = self._selected_primer_row()
+        if row is not None:
+            self.delete_primer(self.primer_model.primer_index(row))
+
+    def _manage_primers(self) -> None:
+        self.primer_library.reload()
+        self.show_manage("primers")
+        problems = self.primer_library.problems()
+        if problems:
+            self._show_messages(tuple(problems))
 
     def _choose_and_import_primers(self) -> None:
         path, _ = QFileDialog.getOpenFileName(

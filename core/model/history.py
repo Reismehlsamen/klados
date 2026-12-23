@@ -51,6 +51,8 @@ OPERATION_ASSEMBLE = "assemble"
 OPERATION_PCR = "pcr"
 # A product of a recombination, Gateway BP or LR (core.cloning.gateway).
 OPERATION_RECOMBINE = "recombine"
+
+OPERATION_OPTIMISE = "optimise-codons"
 # Edits of bases (core.model.edit).
 OPERATION_INSERT = "insert"
 OPERATION_DELETE = "delete"

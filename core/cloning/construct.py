@@ -81,6 +81,7 @@ from dataclasses import dataclass, replace
 from itertools import pairwise
 
 from core.analysis.digest import Digest, Fragment
+from core.analysis.frames import check_frames
 from core.analysis.restriction import CutSite, EndKind, find_cut_sites
 from core.messages import Message
 from core.model.alphabet import complement, normalize_nucleotides, reverse_complement
@@ -536,6 +537,10 @@ class Placed:
     start: int
 
 
+def _covers(location: Location, position: int) -> bool:
+    return any(s.start <= position < s.end for s in location.segments)
+
+
 @dataclass(frozen=True, slots=True)
 class Junction:
     """Where two parts meet: the bases they share and how many strands stay open."""
@@ -562,11 +567,56 @@ class Product:
 
     @property
     def warnings(self) -> tuple[str, ...]:
-        return tuple(
+        nicks = [
             Message("construct.nick", left=j.left, right=j.right)
             for j in self.junctions
             if j.open_strands == 1
-        )
+        ]
+        return (*nicks, *self._frame_warnings())
+
+    def _frame_warnings(self) -> list[Message]:
+        """What no longer reads in frame, with the junction inside it where there is one."""
+        warnings = []
+        for problem in check_frames(self.record):
+            label = problem.feature.label
+            where = problem.location.to_insdc()
+            junction = self._junction_inside(problem.location)
+            if junction is None:
+                warnings.append(
+                    Message(
+                        "construct.frame_broken",
+                        feature=label,
+                        location=where,
+                        problem=problem.message,
+                    )
+                )
+            else:
+                warnings.append(
+                    Message(
+                        "construct.frame_junction",
+                        feature=label,
+                        location=where,
+                        problem=problem.message,
+                        junction=f"{junction.left} | {junction.right}",
+                    )
+                )
+        return warnings
+
+    def _junction_inside(self, location: Location) -> Junction | None:
+        """The first junction that lies inside ``location``: the bases on both sides of it
+        belong to the feature, so the junction may have shifted its frame.
+
+        ``Junction`` holds no position; it is taken from ``placed``, whose starts run along
+        the junctions: junction *i* sits where the part after it begins, the one that closes
+        a ring at the origin.
+        """
+        length = len(self.record)
+        starts = [placed.start for placed in self.placed]
+        for index, junction in enumerate(self.junctions):
+            at = starts[index + 1] if index + 1 < len(starts) else 0
+            if _covers(location, (at - 1) % length) and _covers(location, at % length):
+                return junction
+        return None
 
 
 def assemble(

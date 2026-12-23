@@ -6,8 +6,8 @@ from typing import Any
 
 from PySide6.QtCore import QAbstractTableModel, QLocale, QModelIndex, QObject, Qt
 
-from core.model import Primer, Strand
-from gui.primer_style import PrimerSite, tm_text
+from core.model import Primer
+from gui.primer_style import PrimerSite, sites_text, tm_text
 
 
 class PrimerTableModel(QAbstractTableModel):
@@ -70,7 +70,7 @@ class PrimerTableModel(QAbstractTableModel):
             if column == self.COLUMN_NAME:
                 return primer.name
             if column == self.COLUMN_SITES:
-                return self._sites_text(sites)
+                return sites_text([mark.site for mark in sites])
             if column == self.COLUMN_TM:
                 # With a 5' tail: the annealed part (first cycles), then the whole primer.
                 if sites and sites[0].site.tail:
@@ -101,19 +101,3 @@ class PrimerTableModel(QAbstractTableModel):
         ):
             return Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
         return None
-
-    def _sites_text(self, sites: list[PrimerSite]) -> str:
-        """Where the 3' ends lie, with an arrow for the direction: ``→ 105, ← 1256``."""
-        if not sites:
-            return "\u2013"
-        parts = []
-        for mark in sites[:4]:
-            arrow = "→" if mark.site.strand is Strand.FORWARD else "←"
-            position = mark.site.three_prime_end
-            note = ""
-            if mark.site.mismatches:
-                note = "*"
-            parts.append(f"{arrow} {QLocale().toString(position)}{note}")
-        if len(sites) > 4:
-            parts.append(self.tr("+{0} more").format(QLocale().toString(len(sites) - 4)))
-        return ", ".join(parts)

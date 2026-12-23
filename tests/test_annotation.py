@@ -462,7 +462,9 @@ def test_standard_library_is_traceable_and_consistent():
         if entry.type == "CDS":
             protein = translate(entry.sequence, 11)
             assert len(entry.sequence) % 3 == 0, entry.name
-            assert protein.endswith("*") and protein.count("*") == 1, entry.name
+            # One reading frame, with no stop codon inside it. The record of mScarlet
+            # ends before the stop codon, so an entry may end without one.
+            assert protein.count("*") == (1 if protein.endswith("*") else 0), entry.name
 
 
 def _translated(sequence, entry):
@@ -508,3 +510,42 @@ def test_standard_library_finds_each_of_its_entries():
     # Some entries lie inside others of the same type (a primer site inside a gene is
     # a different type, so it is kept): every entry must be found at its own place.
     assert at_place == set(places)
+
+
+# What the standard library has to find in the reference plasmids. pUC19 lies the other
+# way round in L09137.2 than in M77789.2, and it is a submission of its own: the parts
+# have to be found in both, whatever their numbering. The entries of the lac operon come
+# from another record (J01636.1), those of the origin and of bla from pUC19 and pGL3.
+_IN_REFERENCE_PLASMIDS = {
+    "pUC19_M77789.2.gb": [
+        ("CAP binding site", "94..131"),
+        ("lac promoter", "132..177"),
+        ("lac operator", "178..198"),
+        ("lacZ-alpha", "286..435"),
+        ("AmpR", "885..1745"),
+        ("ori", "1952..2506"),
+    ],
+    "pUC19_L09137.2.gb": [
+        ("lacZ-alpha", "complement(250..399)"),
+        ("lac operator", "complement(487..507)"),
+        ("lac promoter", "complement(508..553)"),
+        ("CAP binding site", "complement(554..591)"),
+        ("ori", "complement(865..1419)"),
+        ("AmpR", "complement(1626..2486)"),
+    ],
+    "pBR322_J01749.1.gb": [
+        ("TcR", "86..1276"),
+        ("RVprimer4", "complement(702..721)"),
+        ("rop", "1915..2106"),
+        ("ori", "complement(2532..3086)"),
+        ("AmpR", "complement(3293..4153)"),
+    ],
+}
+
+
+@pytest.mark.parametrize(("file_name", "expected"), _IN_REFERENCE_PLASMIDS.items())
+def test_standard_library_annotates_the_reference_plasmids(reference_dir, file_name, expected):
+    record = read_file(reference_dir / file_name).records[0]
+    found = detect_features(record, [standard_library()])
+    assert [(d.entry.name, d.location.to_insdc()) for d in found] == expected
+    assert all(d.identity >= 0.99 and d.coverage == 1.0 for d in found)

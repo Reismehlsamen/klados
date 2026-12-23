@@ -297,7 +297,12 @@ class LigationDialog(StepDialog):
 
         self.advice_label = hint()
         self.products_table = result_table(
-            [self.tr("Product"), self.tr("Orientation"), self.tr("Length (bp)"), self.tr("Nicks")]
+            [
+                self.tr("Product"),
+                self.tr("Orientation"),
+                self.tr("Length (bp)"),
+                self.tr("Warnings"),
+            ]
         )
         self.products_table.itemSelectionChanged.connect(self._show_nicks)
         self.nicks_label = hint()
@@ -545,11 +550,12 @@ class LigationDialog(StepDialog):
                 f"{roles[placed.name]} {reversed_ if placed.flipped else forward}"
                 for placed in product.placed[1 if ring else 0 :]
             ]
+            warnings = product.warnings  # a property: it checks the reading frames anew
             cells = (
                 self._kind_text(item.kind),
                 ", ".join(turned) or self.tr("none"),
                 _count(len(product.record)),
-                str(len(product.warnings)) if product.warnings else "-",
+                str(len(warnings)) if warnings else "-",
             )
             for column, text in enumerate(cells):
                 self.products_table.setItem(row, column, QTableWidgetItem(text))

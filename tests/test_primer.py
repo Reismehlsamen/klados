@@ -557,3 +557,55 @@ def test_many_primers_at_once_give_the_same_sites_as_one_at_a_time() -> None:
         together = find_all_binding_sites(template, primers, circular=circular)
         for primer, sites in zip(primers, together, strict=True):
             assert sites == find_binding_sites(template, primer, circular=circular)
+
+
+def test_primer_lists_round_trip_through_csv(tmp_path: Path) -> None:
+    from core.io.primers import read_primer_csv, write_primer_csv
+    from core.model import Primer
+
+    path = tmp_path / "list" / "Primers.csv"
+    primers = [Primer("M13-fwd", "GTAAAACGACGGCCAGT", "universal, 5' of lacZ"), Primer("t", "ACGT")]
+    write_primer_csv(path, primers)
+    text = path.read_text(encoding="utf-8-sig")
+    assert text.splitlines()[0] == "name,sequence,description"
+    assert path.read_bytes().startswith(b"\xef\xbb\xbf")  # so Excel reads umlauts
+    assert read_primer_csv(path).primers == tuple(primers)
+
+
+def test_csv_columns_are_found_by_their_header_in_any_order(tmp_path: Path) -> None:
+    from core.io.primers import read_primer_csv
+
+    path = tmp_path / "from excel.csv"
+    path.write_text("Sequence;Length;NAME\nacgt acgt;8;ok\n\n", encoding="utf-8")
+    result = read_primer_csv(path)
+    assert [(p.name, p.sequence, p.description) for p in result.primers] == [("ok", "ACGTACGT", "")]
+    assert result.warnings == ()
+
+
+def test_csv_rows_that_are_no_primer_are_left_out_with_a_warning(tmp_path: Path) -> None:
+    from core.io.primers import read_primer_csv
+
+    path = tmp_path / "Primers.csv"
+    path.write_text(
+        "name,sequence,description\n"
+        "ok,ACGTACGT,fine\n"
+        "empty,,\n"
+        "bad,ACGTXX,\n"
+        ",ACGTACGT,no name\n"
+        "rna,ACGU,\n",
+        encoding="utf-8",
+    )
+    result = read_primer_csv(path)
+    assert [p.name for p in result.primers] == ["ok"]
+    assert len(result.warnings) == 4
+    assert "row 3" in result.warnings[0] and "row 6" in result.warnings[3]
+
+
+def test_a_csv_without_a_header_row_is_refused(tmp_path: Path) -> None:
+    from core.io.primers import read_primer_csv
+
+    path = tmp_path / "Primers.csv"
+    path.write_text("M13-fwd,GTAAAACGACGGCCAGT\nM13-rev,CAGGAAACAGCTATGAC\n", encoding="utf-8")
+    result = read_primer_csv(path)
+    assert result.primers == ()
+    assert [warning.code for warning in result.warnings] == ["primers.csv_no_header"]
